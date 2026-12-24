@@ -88,7 +88,7 @@ mod tests {
 
     #[test]
     fn an_unreadable_list_is_neither_replaced_nor_deleted() {
-        let f = std::env::temp_dir().join(format!("winrust-bar-displays-{}.txt", std::process::id()));
+        let f = std::env::temp_dir().join(format!("novawin-bar-displays-{}.txt", std::process::id()));
         let _ = std::fs::remove_file(&f);
         set_hidden_at(&f, A, true).unwrap();
         assert_eq!(std::fs::read_to_string(&f).unwrap(), format!("{A}\n"), "a missing file is created");

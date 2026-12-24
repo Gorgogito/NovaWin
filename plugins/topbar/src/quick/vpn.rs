@@ -60,7 +60,7 @@ fn close_mullvad(cli: &std::path::Path) {
         }
     }
     if let Some(w) = mullvad_window() {
-        winrust_common::proc::kill_exe(&w);
+        novawin_common::proc::kill_exe(&w);
     }
     if running(MULLVAD_DAEMON) {
         quiet(&system32("net.exe"), &["stop", MULLVAD_SERVICE]); // returns once it has stopped

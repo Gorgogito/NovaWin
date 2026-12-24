@@ -1,11 +1,11 @@
 //! The mod store window: its own window (Start's banner, `mods` in the search card), drawn by hand like the search card
-//! in the WinRust style. A title bar to drag, a search box (just type), tabs (all / checked / installed), a two-column
+//! in the NovaWin style. A title bar to drag, a search box (just type), tabs (all / checked / installed), a two-column
 //! grid of mod cards with Install / Remove, and links to the mods folder and to "make your own".
 //! Lives in rs-launcher's process: installing goes through the same flow as before (download → show what it does →
 //! confirm → save, `mod_got`), and the hotkeys stay registered on the launcher's own window.
 use super::*;
 use windows_sys::Win32::Graphics::GdiPlus::{CombineModeReplace, GdipSetClipRectI};
-use winrust_common::{mods::{self, Entry}, t, tf};
+use novawin_common::{mods::{self, Entry}, t, tf};
 
 // logical pixels, multiplied by the screen scale when drawn
 const SW: i32 = 940;

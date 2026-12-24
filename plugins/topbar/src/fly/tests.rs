@@ -101,7 +101,7 @@ mod fly_tests {
 
     #[test]
     fn outputs_mark_the_default_and_distinguish_identical_names() {
-        use winrust_common::audio::Dev;
+        use novawin_common::audio::Dev;
         let devices = ["LG", "USB", "LG"].map(|name| name.to_string());
         let devices: Vec<_> = devices.into_iter().enumerate().map(|(i, name)| Dev { name, id: i.to_string(), default: i == 2 }).collect();
         let items = super::output_items(&devices);

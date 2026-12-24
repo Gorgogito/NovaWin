@@ -60,7 +60,7 @@ pub(crate) fn set_keep_windows_search(keep: bool) -> Result<(), String> {
         let running = run("taskkill", &["/f", "/im", "rs-launcher.exe"]).is_ok();
         let r = if keep { give_back_windows_search(&j) } else { block_windows_search(&j) };
         if running {
-            let _ = winrust_common::launch::program(&prog_dir().join("rs-launcher.exe").to_string_lossy());
+            let _ = novawin_common::launch::program(&prog_dir().join("rs-launcher.exe").to_string_lossy());
         }
         r?;
     }
@@ -117,7 +117,7 @@ pub(crate) fn install() -> Result<(), String> {
         }
         // with the desktop user's normal token (launch::program): started from here it would inherit admin rights, and
         // every file opened from search would run elevated too.
-        let _ = winrust_common::launch::program(&dst.to_string_lossy());
+        let _ = novawin_common::launch::program(&dst.to_string_lossy());
         if !keep {
             block_windows_search(&j)?;
         }

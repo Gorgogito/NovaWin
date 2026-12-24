@@ -10,7 +10,7 @@ documented Win32 or WinRT calls only: no `reg.exe`, no shell, no strings run as 
 | File or directory under `src/` | What |
 |---|---|
 | `main.rs`, `types.rs`, `state.rs`, `wndproc.rs`, `events.rs` | entry point and CLI helpers; shared UI/command types; `App` state and constants; main window procedure and its longer arms |
-| `rows/` (`mod`, `devices`, `system`, `pages`, `winrust_updates`, `winrust_apply`) | row builders for every page and WinRust updater status/apply rows |
+| `rows/` (`mod`, `devices`, `system`, `pages`, `novawin_updates`, `novawin_apply`) | row builders for every page and NovaWin updater status/apply rows |
 | `overview/` (`mod`, `layout`, `state`, `paint`) | the first view: cards with the most used controls, on live data read in a thread |
 | `sidebar.rs`, `chrome.rs` | the sidebar with its search and badges; the window's own caption buttons and scroll thumb |
 | `glass/` (`mod`, `back`), `fx.rs`, `frame.rs` | cards, sliders and switches, the backdrop behind them; animations and their pacing |
@@ -19,9 +19,9 @@ documented Win32 or WinRT calls only: no `reg.exe`, no shell, no strings run as 
 | `handlers.rs`, `input/` (`mod`, `nav`, `commands`) | window-procedure helpers; clicks, navigation, and command dispatch |
 | `labels/` (`mod`, `picker`), `prompts.rs`, `fields.rs` | formatted values, `ms-settings:` routing, and dropdown picker; text prompt and Wi-Fi dialogs; the text fields' key handling |
 | `find.rs` | what the sidebar's search finds: rows by the labels the pages have in memory; opens a result's page with the row in view and marked |
-| `sys.rs`, `look.rs`, `default_apps.rs` | registry reads/writes; WinRust style/appearance choices; default apps status |
+| `sys.rs`, `look.rs`, `default_apps.rs` | registry reads/writes; NovaWin style/appearance choices; default apps status |
 | `display/` (`mod`, `config`, `arrange`) | resolution, refresh rate, orientation, DisplayConfig topology/DPI/HDR, and monitor arrangement |
-| `audio.rs` | volume, mute, device lists (uses `winrust-common` feature `audio`) |
+| `audio.rs` | volume, mute, device lists (uses `novawin-common` feature `audio`) |
 | `net.rs`, `wifi/` (`mod`, `profile`), `hotspot.rs`, `bt/` (`mod`, `device`) | adapters, WLAN API and XML profiles, mobile hotspot, Bluetooth radios/pairing/audio |
 | `power.rs`, `power_mode.rs`, `disk.rs` | battery, power plan, lid/timeout actions; power mode row; drive info and free space |
 | `security/` (`mod`, `ops`, `wmi`, `defender`, `status`, `cards`, `icons`, `paint`, `rows`), `wu.rs` | Security Center, WMI/Defender CLI, security page cards/painting/rows; Windows Update Agent |

@@ -140,7 +140,7 @@ unsafe fn submit() {
 /// "Browse…": a file. The name follows it while it is empty.
 unsafe fn browse(win: HWND) {
     let label = t!("Все файлы", "All files", ja: "すべてのファイル", pt: "Todos os arquivos", zh: "所有文件", es: "Todos los archivos", de: "Alle Dateien", fr: "Tous les fichiers", tr: "Tüm dosyalar", tw: "所有檔案", ko: "모든 파일", uk: "Усі файли");
-    let Some(path) = winrust_picker::choose(win, &format!("{label}|*.*|"), || openwith::native_file(win, label, "*.*", title())) else { return };
+    let Some(path) = novawin_picker::choose(win, &format!("{label}|*.*|"), || openwith::native_file(win, label, "*.*", title())) else { return };
     let Some([target, _, name]) = DLG.with_borrow(|d| d.as_ref().map(|d| d.edits)) else { return };
     SetWindowTextW(target, w(&path.to_string_lossy()).as_ptr());
     if GetWindowTextLengthW(name) == 0 { SetWindowTextW(name, w(&default_name(&path, false)).as_ptr()); }
@@ -239,7 +239,7 @@ pub(super) unsafe fn ask(h: HWND, dir: &Path) -> Option<PathBuf> {
     SetFocus(edits[0]);
     let mut msg: MSG = std::mem::zeroed();
     while !DLG.with_borrow(|d| d.as_ref().is_none_or(|d| d.done)) {
-        if !winrust_common::msg::next(&mut msg) { PostQuitMessage(msg.wParam as i32); break; } // not ours: the program is quitting
+        if !novawin_common::msg::next(&mut msg) { PostQuitMessage(msg.wParam as i32); break; } // not ours: the program is quitting
         TranslateMessage(&msg);
         DispatchMessageW(&msg);
     }

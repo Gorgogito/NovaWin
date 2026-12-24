@@ -41,7 +41,7 @@ fn install_preview(args: Result<Vec<&str>, ()>) -> i32 {
     match writeln!(stdout, "{document}").and_then(|_| stdout.flush()) {
         Ok(()) => 0,
         Err(error) => {
-            eprintln!("{}", winrust_common::tf!("Could not write the install preview: {error}", "Could not write the install preview: {error}", tw: "無法輸出安裝預覽：{error}", uk: "Не вдалося записати попередній перегляд установлення: {error}", es: "No se pudo escribir la vista previa de instalación: {error}"));
+            eprintln!("{}", novawin_common::tf!("Could not write the install preview: {error}", "Could not write the install preview: {error}", tw: "無法輸出安裝預覽：{error}", uk: "Не вдалося записати попередній перегляд установлення: {error}", es: "No se pudo escribir la vista previa de instalación: {error}"));
             1
         }
     }
@@ -54,7 +54,7 @@ fn install_preview(args: Result<Vec<&str>, ()>) -> i32 {
 //   plugin-launcher uninstall <plugin>
 //   plugin-launcher rollback --yes
 //   plugin-launcher try [minutes]           (the bar for a while from a temporary folder, then everything as it was)
-//   plugin-launcher autoupdate               (what the WinRust-update task runs as SYSTEM: src/update)
+//   plugin-launcher autoupdate               (what the NovaWin-update task runs as SYSTEM: src/update)
 // Exit code 0 = done, 1 = failed, 2 = bad arguments or --yes missing. Run it from an elevated terminal: the manifest
 // demands admin, and from a normal one Windows opens a separate elevated console whose output is lost.
 
@@ -79,7 +79,7 @@ pub(crate) fn cli(args: &[String]) -> i32 {
         Box::new(std::io::stdout())
     } else {
         unsafe { AttachConsole(ATTACH_PARENT_PROCESS) };
-        winrust_common::utf8_console();
+        novawin_common::utf8_console();
         fs::OpenOptions::new().write(true).open("CONOUT$").map_or_else(|_| Box::new(std::io::sink()) as Box<dyn Write>, |f| Box::new(f))
     };
     let mut say = |s: &str| {
@@ -111,7 +111,7 @@ pub(crate) fn cli(args: &[String]) -> i32 {
         i18n::set_lang(l);
         say(&tf!("Язык: {}", "Language: {}", ja: "言語: {}", pt: "Idioma: {}", zh: "语言：{}", es: "Idioma: {}", de: "Sprache: {}", fr: "Langue\u{00a0}: {}", tr: "Dil: {}", tw: "語言：{}", ko: "언어: {}", uk: "Мова: {}", l.name()));
     }
-    let usage = t!("использование: plugin-launcher list | install <плагин>...|all --yes | update <плагин>|all | uninstall <плагин> | rollback --yes | try [минут] [--lang en|ru|ja|pt|zh|cs|es|de|fr|tr|zh-TW|ko|uk]", "usage: plugin-launcher list | install <plugin>...|all --yes | update <plugin>|all | uninstall <plugin> | rollback --yes | try [minutes] [--lang en|ru|ja|pt|zh|cs|es|de|fr|tr|zh-TW|ko|uk]", ja: "使い方: plugin-launcher list | install <プラグイン>...|all --yes | update <プラグイン>|all | uninstall <プラグイン> | rollback --yes [--lang en|ru|ja|pt|zh|cs|es|de|fr|tr|zh-TW|ko|uk]", pt: "uso: plugin-launcher list | install <plugin>...|all --yes | update <plugin>|all | uninstall <plugin> | rollback --yes [--lang en|ru|ja|pt|zh|cs|es|de|fr|tr|zh-TW|ko|uk]", zh: "用法：plugin-launcher list | install <插件>...|all --yes | update <插件>|all | uninstall <插件> | rollback --yes [--lang en|ru|ja|pt|zh|cs|es|de|fr|tr|zh-TW|ko|uk]", es: "uso: plugin-launcher list | install <plugin>...|all --yes | update <plugin>|all | uninstall <plugin> | rollback --yes | try [minutos] [--lang en|ru|ja|pt|zh|cs|es|uk]", de: "Verwendung: plugin-launcher list | install <Plugin>...|all --yes | update <Plugin>|all | uninstall <Plugin> | rollback --yes | try [Minuten] [--lang en|ru|ja|pt|zh|de|uk]", tw: "用法：plugin-launcher list | install <外掛程式>...|all --yes | update <外掛程式>|all | uninstall <外掛程式> | rollback --yes | try [分鐘] [--lang en|ru|ja|pt|zh|cs|es|de|fr|tr|zh-TW|ko|uk]", uk: "використання: plugin-launcher list | install <плагін>...|all --yes | update <плагін>|all | uninstall <плагін> | rollback --yes | try [хвилин] [--lang en|ru|ja|pt|zh|cs|es|de|fr|tr|zh-TW|ko|uk]");
+    let usage = t!("использование: plugin-launcher list | install <плагин>...|all --yes | update <плагин>|all | uninstall <плагин> | rollback --yes | try [минут] [--lang en|ru|ja|pt|zh|cs|es|de|fr|tr|zh-TW|ko|uk]", "usage: plugin-launcher list | install <plugin>...|all --yes | update <plugin>|all | uninstall <plugin> | rollback --yes | try [minutes] [--lang en|ru|ja|pt|zh|cs|es|de|fr|tr|zh-TW|ko|uk]", ja: "使い方: plugin-launcher list | install <プラグイン>...|all --yes | update <プラグイン>|all | uninstall <プラグイン> | rollback --yes [--lang en|ru|ja|pt|zh|cs|es|de|fr|tr|zh-TW|ko|uk]", pt: "uso: plugin-launcher list | install <plugin>...|all --yes | update <plugin>|all | uninstall <plugin> | rollback --yes [--lang en|ru|ja|pt|zh|cs|es|de|fr|tr|zh-TW|ko|uk]", zh: "用法：plugin-launcher list | install <插件>...|all --yes | update <插件>|all | uninstall <插件> | rollback --yes [--lang en|ru|ja|pt|zh|cs|es|de|fr|tr|zh-TW|ko|uk]", es: "uso: plugin-launcher list | install <plugin>...|all --yes | update <plugin>|all | uninstall <plugin> | rollback --yes | try [minutos] [--lang en|ru|ja|pt|zh|cs|es|de|fr|tr|zh-TW|ko|uk]", de: "Verwendung: plugin-launcher list | install <Plugin>...|all --yes | update <Plugin>|all | uninstall <Plugin> | rollback --yes | try [Minuten] [--lang en|ru|ja|pt|zh|de|uk]", tw: "用法：plugin-launcher list | install <外掛程式>...|all --yes | update <外掛程式>|all | uninstall <外掛程式> | rollback --yes | try [分鐘] [--lang en|ru|ja|pt|zh|cs|es|de|fr|tr|zh-TW|ko|uk]", uk: "використання: plugin-launcher list | install <плагін>...|all --yes | update <плагін>|all | uninstall <плагін> | rollback --yes | try [хвилин] [--lang en|ru|ja|pt|zh|cs|es|de|fr|tr|zh-TW|ko|uk]");
     let result = match words.as_slice() {
         ["list"] => {
             for p in PLUGINS {
@@ -220,8 +220,8 @@ pub(crate) fn cli(args: &[String]) -> i32 {
         ["autoupdate", "now"] => {
             let r = manual_check(|new| {
                 let old = current();
-                let prompt = tf!("Установить WinRust {new} вместо {old}? Локальные изменения будут заменены.", "Install WinRust {new} over {old}? This replaces local builds.", tw: "要將 WinRust 從 {old} 更新到 {new} 嗎？更新會覆蓋目前的客製版本。", uk: "Установити WinRust {new} замість {old}? Локальні збірки буде замінено.", es: "¿Instalar WinRust {new} sobre {old}? Esto reemplaza las compilaciones locales.");
-                unsafe { MessageBoxW(std::ptr::null_mut(), wide(&prompt).as_ptr(), wide("WinRust").as_ptr(), MB_YESNO | MB_DEFBUTTON2 | MB_ICONQUESTION) == IDYES }
+                let prompt = tf!("Установить NovaWin {new} вместо {old}? Локальные изменения будут заменены.", "Install NovaWin {new} over {old}? This replaces local builds.", tw: "要將 NovaWin 從 {old} 更新到 {new} 嗎？更新會覆蓋目前的客製版本。", uk: "Установити NovaWin {new} замість {old}? Локальні збірки буде замінено.", es: "¿Instalar NovaWin {new} sobre {old}? Esto reemplaza las compilaciones locales.");
+                unsafe { MessageBoxW(std::ptr::null_mut(), wide(&prompt).as_ptr(), wide("NovaWin").as_ptr(), MB_YESNO | MB_DEFBUTTON2 | MB_ICONQUESTION) == IDYES }
             });
             let text = match &r {
                 Ok(m) if m.is_empty() => t!("Всё актуально", "Up to date", ja: "最新です", pt: "Atualizado", zh: "已是最新", es: "Al día", de: "Auf dem neuesten Stand", fr: "À jour", tr: "Güncel", tw: "已是最新版本", ko: "최신 상태입니다", uk: "Усе актуально").to_string(),
@@ -229,7 +229,7 @@ pub(crate) fn cli(args: &[String]) -> i32 {
             };
             let wide = |s: &str| s.encode_utf16().chain([0]).collect::<Vec<u16>>();
             let icon = if r.is_ok() { MB_ICONINFORMATION } else { MB_ICONWARNING };
-            unsafe { MessageBoxW(std::ptr::null_mut(), wide(&text).as_ptr(), wide("WinRust").as_ptr(), icon) };
+            unsafe { MessageBoxW(std::ptr::null_mut(), wide(&text).as_ptr(), wide("NovaWin").as_ptr(), icon) };
             r
         }
         ["autoupdate", "on"] => set_autoupdate(true),

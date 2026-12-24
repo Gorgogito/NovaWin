@@ -1,11 +1,11 @@
-//! Shared %ProgramData%\WinRust file paths and atomic ACL-preserving reads/writes.
+//! Shared %ProgramData%\NovaWin file paths and atomic ACL-preserving reads/writes.
 use std::{
     io,
     path::{Path, PathBuf},
     sync::atomic::{AtomicU64, Ordering::Relaxed},
 };
 
-/// Every shared file under %ProgramData%\WinRust that non-elevated settings apps may update.
+/// Every shared file under %ProgramData%\NovaWin that non-elevated settings apps may update.
 pub const SHARED_FILES: &[&str] = &[
     "style.txt", "colors.txt", "side.txt", "autohide.txt", "bar-size.txt", "icon-size.txt",
     "bar-opacity.txt", "align-left.txt", "start-left.txt", "floating.txt", "themes.txt",
@@ -13,12 +13,12 @@ pub const SHARED_FILES: &[&str] = &[
     "windows-looks.txt", "tray-all.txt", "alttab-monitor.txt", "ui-font.txt", "corners.txt",
 ];
 
-/// %ProgramData%\WinRust, where shared look and bar settings live.
+/// %ProgramData%\NovaWin, where shared look and bar settings live.
 pub fn data_dir() -> Option<PathBuf> {
-    Some(PathBuf::from(crate::launch::program_data_dir()).join("WinRust"))
+    Some(PathBuf::from(crate::launch::program_data_dir()).join("NovaWin"))
 }
 
-/// %ProgramData%\WinRust\`name`.
+/// %ProgramData%\NovaWin\`name`.
 pub fn data_file(name: &str) -> Option<PathBuf> {
     data_dir().map(|d| d.join(name))
 }
@@ -165,7 +165,7 @@ pub(super) fn is_writable_in(dir: Option<&Path>, name: &str) -> bool {
     !path.exists() || std::fs::OpenOptions::new().append(true).open(&path).is_ok()
 }
 
-/// True when `name` under %ProgramData%\WinRust does not exist yet or can be opened for writing.
+/// True when `name` under %ProgramData%\NovaWin does not exist yet or can be opened for writing.
 pub fn is_writable(name: &str) -> bool {
     is_writable_in(data_dir().as_deref(), name)
 }

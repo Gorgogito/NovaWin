@@ -1,4 +1,4 @@
-//! A modal Win32 dialog with native keyboard navigation and WinRust-painted buttons.
+//! A modal Win32 dialog with native keyboard navigation and NovaWin-painted buttons.
 use super::*;
 use windows_sys::Win32::UI::{
     Controls::{DRAWITEMSTRUCT, ODS_FOCUS, ODS_SELECTED},
@@ -55,7 +55,7 @@ impl Prompt<'_> {
         let height = row + px(64);
         let x = self.work.left + (self.work.right - self.work.left - w) / 2;
         let y = self.work.top + (self.work.bottom - self.work.top - height) / 2;
-        SetWindowTextW(h, wide(&format!("WinRust — {}", self.text.lines().next().unwrap_or_default())).as_ptr());
+        SetWindowTextW(h, wide(&format!("NovaWin — {}", self.text.lines().next().unwrap_or_default())).as_ptr());
         if title_h == 0 || SetWindowPos(h, HWND_TOPMOST, x, y, w, height, SWP_NOACTIVATE) == 0 {
             return false;
         }
@@ -154,7 +154,7 @@ pub(crate) unsafe fn confirm(icon: &'static str, question: String, verb: &'stati
         Button { id: ACTION, label: verb, color: Some(if danger { (rgb(196, 48, 58), rgb(255, 255, 255)) } else { (pal().accent, on_accent()) }) },
     ];
     let icon = (icon, if danger { BAD } else { pal().accent });
-    ask_choice(BAR.load(Relaxed) as HWND, icon, "WinRust", &question, &buttons) == ACTION
+    ask_choice(BAR.load(Relaxed) as HWND, icon, "NovaWin", &question, &buttons) == ACTION
 }
 
 /// Asks with this dialog on the screen of the pointer and waits: the id of the button, or IDCANCEL (Esc, or no dialog).

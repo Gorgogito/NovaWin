@@ -46,7 +46,7 @@ fn new_file() -> Result<PathBuf, String> {
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let mut t: SYSTEMTIME = unsafe { zeroed() };
     unsafe { GetLocalTime(&mut t) };
-    let stem = shotcfg::file_name("Recording %Y-%m-%d %H-%M-%S", [t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond], "");
+    let stem = shotcfg::file_name(t!("Recording %Y-%m-%d %H-%M-%S", "Recording %Y-%m-%d %H-%M-%S", es: "Grabación %Y-%m-%d %H-%M-%S", tw: "螢幕錄製 %Y-%m-%d %H-%M-%S"), [t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond], "");
     (1..).map(|n| dir.join(if n == 1 { format!("{stem}.mp4") } else { format!("{stem} ({n}).mp4") })).find(|p| !p.exists()).ok_or_else(String::new)
 }
 
@@ -64,7 +64,7 @@ unsafe fn session(r: Rt, sound: bool) -> Result<Film, String> {
         result
     });
     let mut m: MSG = zeroed();
-    while winrust_common::msg::next(&mut m) {
+    while novawin_common::msg::next(&mut m) {
         TranslateMessage(&m);
         DispatchMessageW(&m);
     }

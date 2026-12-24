@@ -1,7 +1,7 @@
-//! The WinRust Store: manifests, the approved-project index, the deny list and submission helpers.
+//! The NovaWin Store: manifests, the approved-project index, the deny list and submission helpers.
 //!
-//! WinRust keeps no project data. A project carries its own `winrust.toml`, media and downloads in its
-//! repository; WinRust keeps only an index of approved projects and their file hashes.
+//! NovaWin keeps no project data. A project carries its own `novawin.toml`, media and downloads in its
+//! repository; NovaWin keeps only an index of approved projects and their file hashes.
 
 mod index;
 mod install;
@@ -29,7 +29,7 @@ pub const CATEGORIES: &[&str] = &[
     "Productivity",
 ];
 
-/// A project's manifest, read from `winrust.toml` in its repository.
+/// A project's manifest, read from `novawin.toml` in its repository.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Manifest {
     pub name: String,
@@ -45,7 +45,7 @@ pub struct Manifest {
 }
 
 impl Manifest {
-    /// Parse a `winrust.toml` text into a `Manifest`. Unknown keys are ignored.
+    /// Parse a `novawin.toml` text into a `Manifest`. Unknown keys are ignored.
     pub fn parse(text: &str) -> Result<Self, String> {
         let mut m = Manifest {
             name: String::new(),
@@ -292,7 +292,7 @@ permissions = ["network"]
     fn issue_tool_body_includes_versions() {
         let b = issue_tool_body("Bug", "it broke", "0.8.8", 22000, Some("log line"));
         assert!(b.contains("Type: Bug"));
-        assert!(b.contains("WinRust: 0.8.8"));
+        assert!(b.contains("NovaWin: 0.8.8"));
         assert!(b.contains("Windows build: 22000"));
         assert!(b.contains("log line"));
     }

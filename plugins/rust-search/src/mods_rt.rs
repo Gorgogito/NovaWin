@@ -1,9 +1,9 @@
 //! The mod runtime in rs-launcher: `every` / `at` timers, `on` events (windows, battery, clipboard, search card), `expand` text
-//! expansions, `search` rows and `widget`s (written to %LOCALAPPDATA%\WinRust\widgets.txt, which the topbar shows).
+//! expansions, `search` rows and `widget`s (written to %LOCALAPPDATA%\NovaWin\widgets.txt, which the topbar shows).
 //! Hooks and timers exist only while a loaded mod needs them, so a setup without mods costs nothing.
 use super::*;
 use script::{Host, Script};
-use winrust_common::tf;
+use novawin_common::tf;
 use std::{
     sync::{Arc, Mutex, atomic::{AtomicIsize, Ordering::Relaxed}},
     time::{Duration, Instant},
@@ -79,8 +79,8 @@ fn write_widgets() {
     let mut last = LAST.lock().unwrap();
     let mut w = WIDGETS.lock().unwrap().clone();
     w.sort_by_key(|x| (x.0, x.1));
-    let body = winrust_common::mods::format_widgets(w.iter().map(|x| x.2.as_str()));
-    if *last != body && winrust_common::mods::write_widgets(&body).is_ok() {
+    let body = novawin_common::mods::format_widgets(w.iter().map(|x| x.2.as_str()));
+    if *last != body && novawin_common::mods::write_widgets(&body).is_ok() {
         *last = body;
     }
 }

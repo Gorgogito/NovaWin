@@ -188,12 +188,12 @@ pub(super) unsafe extern "system" fn proc(hw: HWND, msg: u32, wp: WPARAM, lp: LP
             InvalidateRect(hw, null(), 0);
             0
         }
-        winrust_common::touch::WM_GESTURENOTIFY => {
-            winrust_common::touch::allow_vertical_pan(hw);
+        novawin_common::touch::WM_GESTURENOTIFY => {
+            novawin_common::touch::allow_vertical_pan(hw);
             DefWindowProcW(hw, msg, wp, lp)
         }
-        winrust_common::touch::WM_GESTURE => {
-            if let Some(dy) = winrust_common::touch::vertical_pan_logical(hw, lp, crate::sc(96).max(96) as u32) {
+        novawin_common::touch::WM_GESTURE => {
+            if let Some(dy) = novawin_common::touch::vertical_pan_logical(hw, lp, crate::sc(96).max(96) as u32) {
                 if dy != 0 {
                     HIST.with_borrow(|v| {
                         let (_, ph) = content_and_panel_h(v);

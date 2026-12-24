@@ -38,7 +38,7 @@ pub(super) unsafe fn repaint(hwnd: HWND, wdc: HDC, dc: HDC, bits: *mut u32, cr: 
     let glass = style().glass();
     let draw = || {
         let _frame = glass.then(|| liquid::frame(dc, bits, w, h));
-        let _pm = winrust_common::dwrite::premultiplied_scope(!glass && alpha < 255);
+        let _pm = novawin_common::dwrite::premultiplied_scope(!glass && alpha < 255);
         SetBkMode(dc, TRANSPARENT as i32);
         let old = SelectObject(dc, bar_fonts()[0]);
         widgets::paint(dc, x, inset, h - inset);

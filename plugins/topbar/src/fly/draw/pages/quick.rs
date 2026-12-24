@@ -90,7 +90,7 @@ pub(in crate::fly::draw) unsafe fn paint_quick(dc: HDC, k: Kind, w: i32, h: i32,
             g(Act::Mixer, RECT { top: mr.top + sc(2), bottom: mr.bottom - sc(2), ..mr }, card, mix(card, pal().text, 0.08), sc(36));
             SelectObject(dc, f_glyph);
             // Windows 11's own Volume mixer icon (sliders and a speaker); Segoe MDL2 Assets has only the sliders
-            let mixer = if winrust_common::style::icon_face() == "Segoe Fluent Icons" { "\u{F4C3}" } else { "\u{E9E9}" };
+            let mixer = if novawin_common::style::icon_face() == "Segoe Fluent Icons" { "\u{F4C3}" } else { "\u{E9E9}" };
             text(dc, mixer, mr, mix(pal().dim, pal().text, 0.5), DT_CENTER);
         }
         let row = rs.iter().find(|(_, a)| *a == Act::Outputs).unwrap().0;

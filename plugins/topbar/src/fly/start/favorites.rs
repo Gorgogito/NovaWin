@@ -48,7 +48,7 @@ pub(super) fn pin_name(p: &str) -> String {
     let stem = std::path::Path::new(p).file_stem().unwrap_or_default().to_string_lossy().to_string();
     let plain: String = stem.chars().take(1).flat_map(char::to_uppercase).chain(stem.chars().skip(1)).collect();
     if !p.to_lowercase().ends_with(".exe") {
-        return winrust_common::tables::start_name(&plain).to_owned();
+        return novawin_common::tables::start_name(&plain).to_owned();
     }
     let exe = p.to_lowercase();
     let known = unsafe { crate::mac::real_name(&exe, null_mut(), "") };

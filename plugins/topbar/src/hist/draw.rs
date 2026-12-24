@@ -71,7 +71,7 @@ pub(super) unsafe fn paint(hw: HWND) {
     let p = crate::pal();
     let light = crate::style().light();
     let bg = p.bg;
-    let card_bg = winrust_common::style::card();
+    let card_bg = novawin_common::style::card();
     let card_hover = if light { crate::mix(card_bg, p.accent, 0.06) } else { crate::mix(card_bg, p.text, 0.05) };
     let card_edge = if light { crate::mix(bg, p.line, 0.9) } else { crate::mix(card_bg, p.text, 0.08) };
 
@@ -79,10 +79,10 @@ pub(super) unsafe fn paint(hw: HWND) {
     crate::fill(dc, cr, outer_edge, 0);
     let inner_cr = RECT { left: 1, top: 1, right: (w - 1).max(1), bottom: (h - 1).max(1) };
     crate::fill(dc, inner_cr, bg, 0);
-    winrust_common::style::backdrop(dc, inner_cr, crate::sc(100) as f32 / 100.0);
+    novawin_common::style::backdrop(dc, inner_cr, crate::sc(100) as f32 / 100.0);
 
-    let ui = winrust_common::style::ui_face();
-    let ico = winrust_common::style::icon_face();
+    let ui = novawin_common::style::ui_face();
+    let ico = novawin_common::style::icon_face();
     let f_title = mk_font(15, FW_SEMIBOLD as i32, ui);
     let f_body = mk_font(13, FW_NORMAL as i32, ui);
     let f_small = mk_font(11, FW_NORMAL as i32, ui);
@@ -107,14 +107,14 @@ pub(super) unsafe fn paint(hw: HWND) {
     SelectObject(dc, f_glyph_lg);
     crate::text(dc, "\u{E77F}", rc(PAD_X, 30, PAD_X + 22, 56), p.accent, DT_CENTER);
     SelectObject(dc, f_title);
-    let title = winrust_common::t!("Буфер обмена", "Clipboard", ja: "クリップボード", pt: "Área de transferência", zh: "剪贴板", es: "Portapapeles", de: "Zwischenablage", fr: "Presse-papiers", tr: "Pano", tw: "剪貼簿", uk: "Буфер обміну");
+    let title = novawin_common::t!("Буфер обмена", "Clipboard", ja: "クリップボード", pt: "Área de transferência", zh: "剪贴板", es: "Portapapeles", de: "Zwischenablage", fr: "Presse-papiers", tr: "Pano", tw: "剪貼簿", uk: "Буфер обміну");
     crate::text(dc, title, rc(PAD_X + 26, 30, PANEL_W - PAD_X - 96, 56), p.text, DT_LEFT);
 
     HIST.with_borrow(|v| {
         if !v.is_empty() {
             let clr_rc = clear_btn_rect();
             let has_unpinned = v.iter().any(|e| !e.kept());
-            let clr_label = winrust_common::t!("Очистить всё", "Clear all", ja: "すべてクリア", pt: "Limpar tudo", zh: "全部清除", es: "Borrar todo", de: "Alle löschen", fr: "Tout effacer", tr: "Hepsini temizle", tw: "全部清除", uk: "Очистити все");
+            let clr_label = novawin_common::t!("Очистить всё", "Clear all", ja: "すべてクリア", pt: "Limpar tudo", zh: "全部清除", es: "Borrar todo", de: "Alle löschen", fr: "Tout effacer", tr: "Hepsini temizle", tw: "全部清除", uk: "Очистити все");
             let hot = has_unpinned && hover == Some(Hit::Clear);
             let cfill = if hot { crate::mix(card_bg, p.text, 0.08) } else { card_bg };
             draw_card_border(dc, clr_rc, cfill, card_edge, 1, crate::sc(6));
@@ -127,12 +127,12 @@ pub(super) unsafe fn paint(hw: HWND) {
             SelectObject(dc, f_glyph_lg);
             crate::text(dc, "\u{E77F}", rc(0, HEAD_H + 30, PANEL_W, HEAD_H + 62), p.dim, DT_CENTER);
             SelectObject(dc, f_title);
-            let empty_t = winrust_common::t!("Буфер обмена пуст", "Nothing here yet", ja: "履歴は空です", pt: "Nada aqui ainda", zh: "剪贴板为空", es: "El portapapeles está vacío", de: "Zwischenablage ist leer", fr: "Presse-papiers vide", tr: "Pano geçmişi boş", tw: "剪貼簿是空的", uk: "Буфер обміну порожній");
+            let empty_t = novawin_common::t!("Буфер обмена пуст", "Nothing here yet", ja: "履歴は空です", pt: "Nada aqui ainda", zh: "剪贴板为空", es: "El portapapeles está vacío", de: "Zwischenablage ist leer", fr: "Presse-papiers vide", tr: "Pano geçmişi boş", tw: "剪貼簿是空的", uk: "Буфер обміну порожній");
             crate::text(dc, empty_t, rc(PAD_X, HEAD_H + 66, PANEL_W - PAD_X, HEAD_H + 92), p.text, DT_CENTER);
             SelectObject(dc, f_small);
-            let empty_s = empty_hint(winrust_common::shortcuts::get(winrust_common::shortcuts::Action::BarSnip));
+            let empty_s = empty_hint(novawin_common::shortcuts::get(novawin_common::shortcuts::Action::BarSnip));
             let sr = rc(PAD_X + 12, HEAD_H + 96, PANEL_W - PAD_X - 12, HEAD_H + 146);
-            winrust_common::dwrite::draw_text(dc, &empty_s, sr, p.dim, DT_CENTER | DT_WORDBREAK | DT_NOPREFIX);
+            novawin_common::dwrite::draw_text(dc, &empty_s, sr, p.dim, DT_CENTER | DT_WORDBREAK | DT_NOPREFIX);
             return;
         }
 
@@ -163,14 +163,14 @@ pub(super) unsafe fn paint(hw: HWND) {
             match &entry.content {
                 Content::Text(s) => {
                     SelectObject(dc, f_body);
-                    winrust_common::dwrite::draw_text(dc, &preview_text(s), content_r, p.text, DT_LEFT | DT_TOP | DT_WORDBREAK | DT_END_ELLIPSIS | DT_NOPREFIX);
+                    novawin_common::dwrite::draw_text(dc, &preview_text(s), content_r, p.text, DT_LEFT | DT_TOP | DT_WORDBREAK | DT_END_ELLIPSIS | DT_NOPREFIX);
                 }
                 Content::Image { dib, w: iw, h: ih } => {
                     let img_area = RECT { bottom: content_r.bottom - crate::sc(16), ..content_r };
                     draw_dib_preview(dc, dib, *iw, *ih, img_area);
                     SelectObject(dc, f_small);
                     let dim_rc = RECT { top: content_r.bottom - crate::sc(15), ..content_r };
-                    let tag = winrust_common::t!("Изображение", "Image", ja: "画像", pt: "Imagem", zh: "图片", es: "Imagen", de: "Bild", fr: "Image", tr: "Görsel", tw: "圖片", uk: "Зображення");
+                    let tag = novawin_common::t!("Изображение", "Image", ja: "画像", pt: "Imagem", zh: "图片", es: "Imagen", de: "Bild", fr: "Image", tr: "Görsel", tw: "圖片", uk: "Зображення");
                     crate::text(dc, &format!("{tag} · {iw}×{ih}"), dim_rc, p.dim, DT_LEFT);
                 }
             }
@@ -199,9 +199,9 @@ pub(super) unsafe fn paint(hw: HWND) {
         crate::text(dc, lock, lock_rc, if entry.protected { p.accent } else { p.dim }, DT_CENTER);
         if lock_hot || pin_hot {
             let label = if lock_hot {
-                winrust_common::t!("Защита от очистки", "Keep on clear", zh: "防清空，保留原位", tw: "清除時保留", ja: "クリア時に残す", pt: "Manter ao limpar", cs: "Ponechat při vymazání", es: "Conservar al borrar", de: "Beim Leeren behalten", fr: "Garder à l’effacement", tr: "Temizlerken koru", ko: "지울 때 유지", uk: "Захист від очищення")
+                novawin_common::t!("Защита от очистки", "Keep on clear", zh: "防清空，保留原位", tw: "清除時保留", ja: "クリア時に残す", pt: "Manter ao limpar", cs: "Ponechat při vymazání", es: "Conservar al borrar", de: "Beim Leeren behalten", fr: "Garder à l’effacement", tr: "Temizlerken koru", ko: "지울 때 유지", uk: "Захист від очищення")
             } else {
-                winrust_common::t!("Закрепить вверху", "Pin to top", zh: "置顶并防清空", tw: "置頂並保留", ja: "先頭に固定", pt: "Fixar no topo", cs: "Připnout nahoru", es: "Fijar arriba", de: "Oben anheften", fr: "Épingler en haut", tr: "Üste sabitle", ko: "맨 위에 고정", uk: "Закріпити вгорі")
+                novawin_common::t!("Закрепить вверху", "Pin to top", zh: "置顶并防清空", tw: "置頂並保留", ja: "先頭に固定", pt: "Fixar no topo", cs: "Připnout nahoru", es: "Fijar arriba", de: "Oben anheften", fr: "Épingler en haut", tr: "Üste sabitle", ko: "맨 위에 고정", uk: "Закріпити вгорі")
             };
             let hint = RECT { left: content_r.left, right: content_r.right, ..lock_rc };
             crate::fill(dc, hint, p.text, crate::sc(6));

@@ -4,11 +4,11 @@ use std::{io::Write, path::Path};
 
 const MAX: u64 = 256 * 1024; // past this size the file starts anew
 
-/// Adds the crashes of this program to %LOCALAPPDATA%\WinRust\<name>-crash.log. Call it first in `main`.
+/// Adds the crashes of this program to %LOCALAPPDATA%\NovaWin\<name>-crash.log. Call it first in `main`.
 pub fn log_panics(name: &'static str) {
     std::panic::set_hook(Box::new(move |info| {
         if let Some(base) = std::env::var_os("LOCALAPPDATA") {
-            record(&Path::new(&base).join("WinRust").join(format!("{name}-crash.log")), info);
+            record(&Path::new(&base).join("NovaWin").join(format!("{name}-crash.log")), info);
         }
     }));
 }
@@ -27,7 +27,7 @@ pub fn record(file: &Path, what: &dyn std::fmt::Display) {
 #[cfg(test)]
 #[test]
 fn crashes_are_added_until_the_file_is_too_big() {
-    let file = std::env::temp_dir().join(format!("winrust-crash-{}", std::process::id())).join("x-crash.log");
+    let file = std::env::temp_dir().join(format!("novawin-crash-{}", std::process::id())).join("x-crash.log");
     record(&file, &"first");
     record(&file, &"second");
     let text = std::fs::read_to_string(&file).unwrap();

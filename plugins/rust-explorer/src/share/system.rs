@@ -1,7 +1,7 @@
 //! Native Windows 11 Share Sheet (ModernSharing COM + IOleWindow site).
 use std::{mem::size_of, path::PathBuf, ptr};
 use windows_sys::Win32::Foundation::HWND;
-use winrust_common::t;
+use novawin_common::t;
 use crate::sh;
 
 pub(super) fn show_system_share(h: HWND, paths: &[PathBuf]) -> std::result::Result<(), String> {

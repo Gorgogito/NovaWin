@@ -123,7 +123,7 @@ pub fn glass_file() -> Option<PathBuf> {
     data_file("glass.txt")
 }
 
-/// %ProgramData%\WinRust\oxid-welcome.txt: the welcome page of Oxid's settings has been shown.
+/// %ProgramData%\NovaWin\oxid-welcome.txt: the welcome page of Oxid's settings has been shown.
 pub fn welcome_file() -> Option<PathBuf> {
     data_file("oxid-welcome.txt")
 }
@@ -190,7 +190,7 @@ pub fn glass_text(c: &GlassCfg) -> String {
 
 static DOCK_APPS: Cached<Vec<String>> = Cached::new("dock-apps.txt", Vec::new());
 
-/// The apps (exe file names, lower case) that do the opposite of `GlassCfg::fill`: %ProgramData%\WinRust\dock-apps.txt,
+/// The apps (exe file names, lower case) that do the opposite of `GlassCfg::fill`: %ProgramData%\NovaWin\dock-apps.txt,
 /// one a line. Re-read once a second.
 pub fn dock_apps() -> Vec<String> {
     DOCK_APPS.get(|t| t.map(|t| t.lines().map(|s| s.trim().to_lowercase()).filter(|s| !s.is_empty()).collect()).unwrap_or_default())

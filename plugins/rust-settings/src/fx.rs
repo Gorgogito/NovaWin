@@ -41,7 +41,7 @@ impl Fx {
         self.dt = frame::step_dt(self.frame.map(|f| (now - f).as_secs_f32()), refresh_hz);
         self.frame = Some(now);
         self.moving = false;
-        self.still = !winrust_common::motion::enabled();
+        self.still = !novawin_common::motion::enabled();
         self.shown.get_or_insert(now);
     }
     /// Nothing moves any more: the next animation starts with one ordinary step.

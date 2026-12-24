@@ -34,7 +34,7 @@ pub fn text(path: &str) -> Option<String> {
     Some(t.to_lowercase())
 }
 
-/// The argument that turns a WinRust program into the filter process, see `serve_filter`.
+/// The argument that turns a NovaWin program into the filter process, see `serve_filter`.
 const FILTER_ARG: &str = "--filter-text";
 const FILTER_TIME: Duration = Duration::from_secs(20);
 

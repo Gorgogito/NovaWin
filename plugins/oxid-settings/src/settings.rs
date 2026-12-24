@@ -1,7 +1,7 @@
 use crate::accent::swatches;
 use crate::Glass;
 use rust_glass::prelude::*;
-use winrust_common::style as st;
+use novawin_common::style as st;
 
 impl Glass {
     /// The settings: a sidebar, the page it picks and the dock's preview under it.
@@ -16,7 +16,7 @@ impl Glass {
                 ui.space(8.0);
             }
             ui.heading("Oxid");
-            ui.secondary(t!("Liquid Glass для WinRust", "Liquid Glass for WinRust", zh: "WinRust 液态玻璃停靠栏", es: "Vidrio líquido para WinRust", tw: "適用於 WinRust 的液態玻璃", uk: "Liquid Glass для WinRust"));
+            ui.secondary(t!("Liquid Glass для NovaWin", "Liquid Glass for NovaWin", zh: "NovaWin 液态玻璃停靠栏", es: "Vidrio líquido para NovaWin", tw: "適用於 NovaWin 的液態玻璃", uk: "Liquid Glass для NovaWin"));
             ui.space(14.0);
             nav_list(ui, &mut self.page, &[(Icon::Drop, t!("Оформление", "Appearance", zh: "主题", es: "Apariencia", tw: "外觀", uk: "Оформлення")), (Icon::Grid, t!("Док", "Dock", zh: "停靠栏", es: "Dock", tw: "Dock", uk: "Док")), (Icon::Home, t!("Пуск и часы", "Start & Clock", zh: "开始菜单与时钟", es: "Inicio y reloj", tw: "開始與時鐘", uk: "Пуск і годинник"))]);
             ui.space(10.0);
@@ -93,9 +93,9 @@ impl Glass {
                         if font == 3 {
                             let name = st::custom_ui_font().unwrap_or_default();
                             if name.is_empty() {
-                                ui.caption(t!("Выберите шрифт в настройках WinRust (Персонализация → Оформление).", "Choose a custom font in WinRust Settings (Personalization → Appearance).", zh: "请在 WinRust 设置的「个性化 → 外观」中选择自定义字体。", es: "Elija una fuente personalizada en Configuración de WinRust (Personalización → Apariencia).", tw: "請在 WinRust 設定（個人化 → 外觀）中選擇自訂字型。", uk: "Виберіть шрифт у налаштуваннях WinRust (Персоналізація → Оформлення)."));
+                                ui.caption(t!("Выберите шрифт в настройках NovaWin (Персонализация → Оформление).", "Choose a custom font in NovaWin Settings (Personalization → Appearance).", zh: "请在 NovaWin 设置的「个性化 → 外观」中选择自定义字体。", es: "Elige una fuente personalizada en Configuración de NovaWin (Personalización → Apariencia).", tw: "請在 NovaWin 設定（個人化 → 外觀）中選擇自訂字型。", uk: "Виберіть шрифт у налаштуваннях NovaWin (Персоналізація → Оформлення)."));
                             } else {
-                                let note = format!("{}: {name}", t!("Выбрано в настройках WinRust", "Selected in WinRust Settings", zh: "已在 WinRust 设置中选择", es: "Seleccionada en Configuración de WinRust", tw: "已於 WinRust 設定中選取", uk: "Вибрано в налаштуваннях WinRust"));
+                                let note = format!("{}: {name}", t!("Выбрано в настройках NovaWin", "Selected in NovaWin Settings", zh: "已在 NovaWin 设置中选择", es: "Seleccionada en Configuración de NovaWin", tw: "已於 NovaWin 設定中選取", uk: "Вибрано в налаштуваннях NovaWin"));
                                 ui.caption(&note);
                             }
                         } else {
@@ -181,9 +181,9 @@ impl Glass {
                             });
                         }
                         ui.caption(if cfg.mostused {
-                            t!("По шесть приложений в строке: закреплённые в Пуске, затем часто открываемые. Если закреплено больше, добавляется строка. Правый клик по плитке закрепляет или открепляет её.", "Six apps a row: the ones pinned to Start, then the ones you open most. More pins than the rows hold add a row. Right-click a tile to pin it or take it off.", zh: "每行六个应用，先显示固定的应用，再显示常用应用。固定项超出时会自动增加行数。右击图标即可固定或取消固定。", es: "Seis aplicaciones por fila: las ancladas a Inicio y luego las que más abre. Más ancladas de las que caben en las filas añaden una fila. Haga clic derecho en un mosaico para anclarlo o quitarlo.", tw: "每列顯示六個應用程式：先顯示釘選至「開始」的項目，再顯示最常使用的項目。若釘選數量超過列數上限會自動增加一列。在磚塊上按右鍵可釘選或取消釘選。", uk: "По шість програм у рядку: закріплені в Пуску, а потім ті, що відкриваються найчастіше. Якщо закріплено більше, додається рядок. Правий клік по плитці закріплює або відкріплює її.")
+                            t!("По шесть приложений в строке: закреплённые в Пуске, затем часто открываемые. Если закреплено больше, добавляется строка. Правый клик по плитке закрепляет или открепляет её.", "Six apps a row: the ones pinned to Start, then the ones you open most. More pins than the rows hold add a row. Right-click a tile to pin it or take it off.", zh: "每行六个应用，先显示固定的应用，再显示常用应用。固定项超出时会自动增加行数。右击图标即可固定或取消固定。", es: "Seis aplicaciones por fila: las ancladas a Inicio y luego las que más abres. Más ancladas de las que caben en las filas agregan una fila. Haz clic derecho en un mosaico para anclarlo o quitarlo.", tw: "每列顯示六個應用程式：先顯示釘選至「開始」的項目，再顯示最常使用的項目。若釘選數量超過列數上限會自動增加一列。在磚塊上按右鍵可釘選或取消釘選。", uk: "По шість програм у рядку: закріплені в Пуску, а потім ті, що відкриваються найчастіше. Якщо закріплено більше, додається рядок. Правий клік по плитці закріплює або відкріплює її.")
                         } else {
-                            t!("По шесть приложений в строке: только закреплённые в Пуске. Если закреплено больше, добавляется строка. Правый клик по приложению в списке закрепляет его.", "Six apps a row: only the ones pinned to Start. More pins than the rows hold add a row. Right-click an app in the list to pin it.", zh: "每行六个应用，仅显示已固定到开始菜单的应用。固定项超出时会自动增加行数。右击列表中的应用即可固定。", es: "Seis aplicaciones por fila: solo las ancladas a Inicio. Más ancladas de las que caben en las filas añaden una fila. Haga clic derecho en una aplicación de la lista para anclarla.", tw: "每列顯示六個應用程式：僅顯示釘選至「開始」的項目。若釘選數量超過列數上限會自動增加一列。在清單中的應用程式按右鍵即可釘選。", uk: "По шість програм у рядку: лише закріплені в Пуску. Якщо закріплено більше, додається рядок. Правий клік по програмі у списку закріплює її.")
+                            t!("По шесть приложений в строке: только закреплённые в Пуске. Если закреплено больше, добавляется строка. Правый клик по приложению в списке закрепляет его.", "Six apps a row: only the ones pinned to Start. More pins than the rows hold add a row. Right-click an app in the list to pin it.", zh: "每行六个应用，仅显示已固定到开始菜单的应用。固定项超出时会自动增加行数。右击列表中的应用即可固定。", es: "Seis aplicaciones por fila: solo las ancladas a Inicio. Más ancladas de las que caben en las filas agregan una fila. Haz clic derecho en una aplicación de la lista para anclarla.", tw: "每列顯示六個應用程式：僅顯示釘選至「開始」的項目。若釘選數量超過列數上限會自動增加一列。在清單中的應用程式按右鍵即可釘選。", uk: "По шість програм у рядку: лише закріплені в Пуску. Якщо закріплено більше, додається рядок. Правий клік по програмі у списку закріплює її.")
                         });
                     });
                     section(ui, t!("Список приложений", "App list", zh: "应用列表", es: "Lista de aplicaciones", tw: "應用程式清單", uk: "Список програм"), |ui| {
@@ -193,12 +193,12 @@ impl Glass {
                             ui.add(Segmented::new(&mut pick, &[t!("Выкл", "Off", zh: "关闭", es: "Desactivado", tw: "關閉", uk: "Вимк"), "4", "6", "8"]).width(200.0));
                             cfg.recent = [0, 4, 6, 8][pick];
                         });
-                        ui.caption(if cfg.recent == 0 { t!("Список идёт по алфавиту.", "The list runs from A to Z.", zh: "按字母顺序显示应用。", es: "La lista va de la A a la Z.", tw: "清單會依字母順序排列。", uk: "Список іде за абеткою.") } else { t!("Сначала идут недавно установленные приложения (пока вы их не откроете), затем последние открытые. Остальные по алфавиту.", "Apps you just installed lead the list until you open them, then the ones you used last. The rest follows from A to Z.", zh: "尚未打开过的新安装应用排在最前，其次是最近使用的应用，其余应用按字母顺序排列。", es: "Las aplicaciones recién instaladas encabezan la lista hasta que las abre; luego, las usadas por última vez. El resto sigue de la A a la Z.", tw: "剛安裝的應用程式會排在最前面（直到開啟為止），其次是最近使用的項目，其餘則依字母順序排列。", uk: "Спочатку йдуть нещодавно встановлені програми (поки ви їх не відкриєте), далі — останні відкриті. Решта — за абеткою.") });
+                        ui.caption(if cfg.recent == 0 { t!("Список идёт по алфавиту.", "The list runs from A to Z.", zh: "按字母顺序显示应用。", es: "La lista va de la A a la Z.", tw: "清單會依字母順序排列。", uk: "Список іде за абеткою.") } else { t!("Сначала идут недавно установленные приложения (пока вы их не откроете), затем последние открытые. Остальные по алфавиту.", "Apps you just installed lead the list until you open them, then the ones you used last. The rest follows from A to Z.", zh: "尚未打开过的新安装应用排在最前，其次是最近使用的应用，其余应用按字母顺序排列。", es: "Las aplicaciones recién instaladas encabezan la lista hasta que las abres; luego, las usadas por última vez. El resto sigue de la A a la Z.", tw: "剛安裝的應用程式會排在最前面（直到開啟為止），其次是最近使用的項目，其餘則依字母順序排列。", uk: "Спочатку йдуть нещодавно встановлені програми (поки ви їх не відкриєте), далі — останні відкриті. Решта — за абеткою.") });
                         ui.separator();
                         SettingsRow::new(t!("Магазин модов", "Mod store", zh: "模组商店", es: "Tienda de mods", tw: "模組商店", uk: "Магазин модів")).icon(Icon::Download, Color::PURPLE).show(ui, |ui| {
                             ui.add(Toggle::new(&mut cfg.store));
                         });
-                        ui.caption(t!("Строка магазина модов WinRust вверху меню Пуск. Требует поиск WinRust.", "A row for WinRust's mod store at the top of Start. It needs WinRust's search.", zh: "在开始菜单顶部显示一行 WinRust 模组商店入口。需要安装 WinRust 搜索。", es: "Una fila para la tienda de mods de WinRust en la parte superior de Inicio. Necesita la búsqueda de WinRust.", tw: "在「開始」頂端顯示 WinRust 模組商店列。需搭配 WinRust 搜尋使用。", uk: "Рядок крамниці модів WinRust угорі меню «Пуск». Потребує пошуку WinRust."));
+                        ui.caption(t!("Строка магазина модов NovaWin вверху меню Пуск. Требует поиск NovaWin.", "A row for NovaWin's mod store at the top of Start. It needs NovaWin's search.", zh: "在开始菜单顶部显示一行 NovaWin 模组商店入口。需要安装 NovaWin 搜索。", es: "Una fila para la tienda de mods de NovaWin en la parte superior de Inicio. Necesita la búsqueda de NovaWin.", tw: "在「開始」頂端顯示 NovaWin 模組商店列。需搭配 NovaWin 搜尋使用。", uk: "Рядок крамниці модів NovaWin угорі меню «Пуск». Потребує пошуку NovaWin."));
                     });
                     section(ui, t!("Боковой список", "Side list", zh: "侧边栏", es: "Lista lateral", tw: "側邊清單", uk: "Бічний список"), |ui| {
                         ui.spacing = 4.0;
@@ -215,7 +215,7 @@ impl Glass {
                             ui.grid(2, 16.0, |ui, col| {
                                 for (i, link) in st::START_LINKS.iter().enumerate().filter(|(i, _)| (*i >= half) == (col == 1)) {
                                     let mut on = links & (1 << i) != 0;
-                                    ui.checkbox(&mut on, winrust_common::tables::extra(link.2, t!(link.1, link.2, ja: link.3, pt: link.4, zh: link.5)));
+                                    ui.checkbox(&mut on, novawin_common::tables::extra(link.2, t!(link.1, link.2, ja: link.3, pt: link.4, zh: link.5)));
                                     links = links & !(1 << i) | (on as u32) << i;
                                 }
                             });

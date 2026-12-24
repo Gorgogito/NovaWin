@@ -76,9 +76,9 @@ pub(crate) fn run(hwnd: HWND, act: KeyAction) {
 
 pub(crate) unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
     unsafe {
-        if msg == winrust_common::style::msg() {
+        if msg == novawin_common::style::msg() {
             frame::refresh(hwnd);
-            winrust_common::icons::apply(hwnd, 1);
+            novawin_common::icons::apply(hwnd, 1);
             return 0;
         }
         if let Some(r) = buttons::message(hwnd, msg, wp, lp) {
@@ -92,7 +92,7 @@ pub(crate) unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: 
         match msg {
             WM_CREATE => {
                 let dpi = GetDpiForSystem() as i32;
-                let f = CreateFontW(-(18 * dpi / 96), 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0, wide(winrust_common::style::sans_face()).as_ptr());
+                let f = CreateFontW(-(18 * dpi / 96), 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0, wide(novawin_common::style::sans_face()).as_ptr());
                 APP.with_borrow_mut(|a| (a.dpi, a.font) = (dpi, f as isize));
                 DragAcceptFiles(hwnd, 1);
                 0
@@ -134,7 +134,7 @@ pub(crate) unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: 
                             a.immediate_hq = true;
                             (a.img, a.note) = (Some(Arc::new(i)), String::new())
                         }
-                        Err(e) => (a.img, a.note) = (None, winrust_common::tf!("Не удалось открыть это изображение: {}", "Cannot open this picture: {}", ja: "この画像を開けません: {}", pt: "Não foi possível abrir esta imagem: {}", zh: "无法打开这张图片：{}", es: "No se puede abrir esta imagen: {}", de: "Dieses Bild kann nicht geöffnet werden: {}", fr: "Impossible d’ouvrir cette image : {}", tr: "Bu resim açılamadı: {}", tw: "無法開啟此圖片：{}", uk: "Не вдалося відкрити це зображення: {}", e)),
+                        Err(e) => (a.img, a.note) = (None, novawin_common::tf!("Не удалось открыть это изображение: {}", "Cannot open this picture: {}", ja: "この画像を開けません: {}", pt: "Não foi possível abrir esta imagem: {}", zh: "无法打开这张图片：{}", es: "No se puede abrir esta imagen: {}", de: "Dieses Bild kann nicht geöffnet werden: {}", fr: "Impossible d’ouvrir cette image : {}", tr: "Bu resim açılamadı: {}", tw: "無法開啟此圖片：{}", uk: "Не вдалося відкрити це зображення: {}", e)),
                     });
                     InvalidateRect(hwnd, null(), 0);
                     title(hwnd);
@@ -232,12 +232,12 @@ pub(crate) unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: 
                 title(hwnd);
                 0
             }
-            m if m == winrust_common::shortcuts::msg() => {
-                winrust_common::shortcuts::reload();
+            m if m == novawin_common::shortcuts::msg() => {
+                novawin_common::shortcuts::reload();
                 0
             }
             WM_KEYDOWN | WM_SYSKEYDOWN => {
-                use winrust_common::shortcuts::{current_mods, snapshot};
+                use novawin_common::shortcuts::{current_mods, snapshot};
                 if let Some(act) = photo_key_action(&snapshot(), wp as u32, current_mods()) {
                     run(hwnd, act);
                 }
@@ -258,8 +258,8 @@ pub(crate) unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: 
 pub(crate) enum KeyAction { Close, Next, Prev, First, Last, Delete, ActualSize, Fit, Rotate(bool) }
 
 /// Maps a key press in PhotoView to its action, keeping navigation alternatives free from other tools' shortcuts.
-pub(crate) fn photo_key_action(table: &winrust_common::shortcuts::Table, vk: u32, mods: u32) -> Option<KeyAction> {
-    use winrust_common::shortcuts::{ALL, Action, Tool};
+pub(crate) fn photo_key_action(table: &novawin_common::shortcuts::Table, vk: u32, mods: u32) -> Option<KeyAction> {
+    use novawin_common::shortcuts::{ALL, Action, Tool};
     let is = |a: Action| table[a as usize].matches(mods, vk);
     if vk == VK_ESCAPE as u32 && mods == 0 {
         return Some(KeyAction::Close);

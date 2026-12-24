@@ -21,7 +21,7 @@ pub(super) fn match_shell_hook(table: &i18n::shortcuts::Table, cur: u32, vk: u32
     .find_map(|(act, hook)| table[act as usize].matches(cur, vk).then_some(hook))
 }
 
-/// Default Win+E belongs to WinRust only while its file manager replaces Explorer. Otherwise leave the key
+/// Default Win+E belongs to NovaWin only while its file manager replaces Explorer. Otherwise leave the key
 /// to Windows or to another file manager's integration (e.g. Arke, #1070); a user's own remap is still ours.
 pub(super) fn owns_shell_hook(act: ShellHook, files_default: bool, has_file_manager: bool) -> bool {
     act != ShellHook::Files || !files_default || has_file_manager

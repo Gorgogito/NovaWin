@@ -34,7 +34,7 @@ fn dir_hash(dir: &std::path::Path) -> u64 {
 }
 
 fn lock_session_io(dir: &std::path::Path) -> Option<SessionIoLock> {
-    let name = format!("Local\\WinRustNotepadSessionIo-{:016x}", dir_hash(dir));
+    let name = format!("Local\\NovaWinNotepadSessionIo-{:016x}", dir_hash(dir));
     let h = unsafe { CreateMutexW(std::ptr::null(), 0, w(&name).as_ptr()) };
     if h.is_null() {
         return None;
@@ -50,7 +50,7 @@ fn lock_session_io(dir: &std::path::Path) -> Option<SessionIoLock> {
 
 pub(super) fn claim_session_owner() -> Option<SessionLock> {
     let dir = session_dir()?;
-    let name = format!("Local\\WinRustNotepadSession-{:016x}", dir_hash(&dir));
+    let name = format!("Local\\NovaWinNotepadSession-{:016x}", dir_hash(&dir));
     let h = unsafe { CreateMutexW(std::ptr::null(), 0, w(&name).as_ptr()) };
     if h.is_null() {
         return None;
@@ -63,7 +63,7 @@ pub(super) fn claim_session_owner() -> Option<SessionLock> {
 }
 
 fn session_dir() -> Option<PathBuf> {
-    std::env::var_os("LOCALAPPDATA").map(|d| PathBuf::from(d).join("WinRust").join("notepad-session"))
+    std::env::var_os("LOCALAPPDATA").map(|d| PathBuf::from(d).join("NovaWin").join("notepad-session"))
 }
 
 pub(super) fn enabled() -> bool {

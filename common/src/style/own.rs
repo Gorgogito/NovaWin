@@ -43,9 +43,9 @@ pub(super) fn active() -> Option<Style> {
     ALL.get(SHOWN.load(Relaxed) as usize).copied()
 }
 
-/// Gives this process a style of its own; repainting is up to the caller. The WINRUST_STYLE preview goes first.
+/// Gives this process a style of its own; repainting is up to the caller. The NOVAWIN_STYLE preview goes first.
 pub fn set_own_style(own: OwnStyle) {
-    let own = if std::env::var_os("WINRUST_STYLE").is_some() { OwnStyle::Bar } else { own };
+    let own = if std::env::var_os("NOVAWIN_STYLE").is_some() { OwnStyle::Bar } else { own };
     let shown = own.shown(windows_is_light);
     SHOWN.store(shown.and_then(|s| ALL.iter().position(|&v| v == s)).map_or(u8::MAX, |i| i as u8), Relaxed);
     FOLLOWS.store(own == OwnStyle::Windows, Relaxed);

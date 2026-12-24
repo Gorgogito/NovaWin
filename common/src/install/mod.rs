@@ -1,4 +1,4 @@
-//! Shared WinRust installation paths and metadata (`%ProgramFiles%\WinRust`, `version.txt`, and HKLM Uninstall metadata).
+//! Shared NovaWin installation paths and metadata (`%ProgramFiles%\NovaWin`, `version.txt`, and HKLM Uninstall metadata).
 use crate::t;
 use std::{
     fs,
@@ -18,22 +18,22 @@ pub use updates::{
     is_fullscreen_or_busy, no_release_for_cpu, parse_apply_uri, parse_manifest_version, parse_ver,
 };
 
-/// The "Installed apps" entry in HKLM: WinRust can be removed from Windows Settings even when the downloaded exe is gone (#178).
-pub const ARP_KEY: &str = r"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\WinRust";
+/// The "Installed apps" entry in HKLM: NovaWin can be removed from Windows Settings even when the downloaded exe is gone (#178).
+pub const ARP_KEY: &str = r"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\NovaWin";
 
-/// `%ProgramFiles%\WinRust`, where the installed `WinRust.exe` and its update markers live.
+/// `%ProgramFiles%\NovaWin`, where the installed `NovaWin.exe` and its update markers live.
 pub fn home() -> PathBuf {
-    PathBuf::from(crate::launch::program_files_dir()).join("WinRust")
+    PathBuf::from(crate::launch::program_files_dir()).join("NovaWin")
 }
 
-/// `%ProgramFiles%\WinRust\WinRust.exe`.
+/// `%ProgramFiles%\NovaWin\NovaWin.exe`.
 pub fn self_exe() -> PathBuf {
-    home().join("WinRust.exe")
+    home().join("NovaWin.exe")
 }
 
-/// `%ProgramFiles%\WinRust\WinRust Updater.exe`: installed only when `rust-settings` is not installed.
+/// `%ProgramFiles%\NovaWin\NovaWin Updater.exe`: installed only when `rust-settings` is not installed.
 pub fn updater_exe() -> PathBuf {
-    home().join("WinRust Updater.exe")
+    home().join("NovaWin Updater.exe")
 }
 
 /// `%ProgramFiles%\rust-settings\rust-settings.exe`.
@@ -43,12 +43,12 @@ pub fn settings_exe() -> PathBuf {
         .join("rust-settings.exe")
 }
 
-/// True when WinRust Settings is installed (in which case Settings handles updates and standalone Updater is removed).
+/// True when NovaWin Settings is installed (in which case Settings handles updates and standalone Updater is removed).
 pub fn settings_installed() -> bool {
     settings_exe().is_file()
 }
 
-/// `%ProgramFiles%\WinRust\version.txt`.
+/// `%ProgramFiles%\NovaWin\version.txt`.
 pub fn version_file() -> PathBuf {
     home().join("version.txt")
 }
@@ -56,7 +56,7 @@ pub fn version_file() -> PathBuf {
 fn installed_version_in(home_dir: &Path, arp_display_version: Option<&str>) -> Option<String> {
     let ver_txt = fs::read_to_string(home_dir.join("version.txt")).ok().map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
     let plug_txt = fs::read_to_string(home_dir.join("plugins.txt")).ok().map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
-    // If WinRust.exe updated but an interrupted run left plugins on an older version, report the older plugin version
+    // If NovaWin.exe updated but an interrupted run left plugins on an older version, report the older plugin version
     // so the updater still offers to finish applying the release.
     if let (Some(v), Some(p)) = (&ver_txt, &plug_txt) {
         if let (Some(vv), Some(pv)) = (parse_ver(v), parse_ver(p)) {
@@ -75,13 +75,13 @@ fn installed_version_in(home_dir: &Path, arp_display_version: Option<&str>) -> O
     Some(if v.starts_with('v') { v.to_string() } else { format!("v{v}") })
 }
 
-/// The installed WinRust version: `version.txt` first, falling back to the HKLM Uninstall `DisplayVersion` value.
+/// The installed NovaWin version: `version.txt` first, falling back to the HKLM Uninstall `DisplayVersion` value.
 pub fn installed_version() -> Option<String> {
     let arp = crate::reg::get_text(ARP_KEY, "DisplayVersion");
     installed_version_in(&home(), arp.as_deref())
 }
 
-/// Whether automatic updates are enabled (`HKLM\...\Uninstall\WinRust\AutoUpdate != 0`). Defaults to `true` when missing.
+/// Whether automatic updates are enabled (`HKLM\...\Uninstall\NovaWin\AutoUpdate != 0`). Defaults to `true` when missing.
 pub fn autoupdate_enabled() -> bool {
     crate::reg::get_dword(ARP_KEY, "AutoUpdate") != Some(0)
 }
@@ -92,10 +92,10 @@ pub fn notify_only_enabled() -> bool {
     crate::reg::get_dword(ARP_KEY, "AutoUpdateNotifyOnly") == Some(1)
 }
 
-/// `%ProgramData%\WinRust\update-state.txt` (world-readable status written by `WinRust.exe autoupdate`).
+/// `%ProgramData%\NovaWin\update-state.txt` (world-readable status written by `NovaWin.exe autoupdate`).
 pub fn update_state_file() -> PathBuf {
     PathBuf::from(std::env::var("ProgramData").unwrap_or_else(|_| r"C:\ProgramData".into()))
-        .join("WinRust")
+        .join("NovaWin")
         .join("update-state.txt")
 }
 
@@ -118,7 +118,7 @@ pub fn read_update_state() -> (Option<u64>, Option<String>, String) {
     (checked, latest, note)
 }
 
-/// Writes the last updater check state under `%ProgramData%\WinRust\update-state.txt`.
+/// Writes the last updater check state under `%ProgramData%\NovaWin\update-state.txt`.
 /// Best-effort: standard users may not have write access to a SYSTEM-created folder, in which case callers keep state in memory.
 pub fn write_update_state(checked_secs: u64, latest: Option<&str>, note: &str) -> std::io::Result<()> {
     let path = update_state_file();
@@ -145,24 +145,24 @@ pub fn component_label(id: &str) -> &'static str {
         "wintools" => t!("Блокнот, Калькулятор и др.", "Notepad, Calculator & co.", ja: "メモ帳、電卓など", pt: "Bloco de Notas, Calculadora e mais", zh: "记事本、计算器等", es: "Bloc de notas, Calculadora y más", de: "Editor, Rechner & Co.", fr: "Bloc-notes, Calculatrice, etc.", tr: "Not Defteri, Hesap Makinesi vb.", tw: "記事本、小算盤等", ko: "메모장, 계산기 등", uk: "Блокнот, Калькулятор та ін."),
         "debloat" => t!("Отключить лишнее", "Debloat", ja: "不要な機能をオフ", pt: "Desativar o lixo", zh: "精简优化", es: "Desactivar extras", de: "Entfernen unnötiger Extras", fr: "Allègement", tr: "Gereksizleri kapat", tw: "停用多餘功能", ko: "불필요한 기능 끄기", uk: "Вимкнути зайве"),
         "purge" => t!("Удалить приложения", "Purge", ja: "アプリを削除", pt: "Remover apps", zh: "移除应用", es: "Eliminar apps", de: "Apps entfernen", fr: "Suppression d’apps", tr: "Uygulamaları kaldır", tw: "移除應用程式", ko: "앱 제거", uk: "Видалити програми"),
-        _ => "WinRust",
+        _ => "NovaWin",
     }
 }
 
-/// Returns `(id, localized label)` for every WinRust component currently installed under `pf` (`%ProgramFiles%`).
+/// Returns `(id, localized label)` for every NovaWin component currently installed under `pf` (`%ProgramFiles%`).
 /// Paths must match `src/install/*.rs` (`bar_dir`, `rx_dir`, `files_dir`/`FILES_EXE`, `prog_dir`, `tm_dir`,
 /// `st_dir`, `ks_dir`, `pv_dir`, `wz_dir`, `wt_dir`, `db_dir`, `pu_dir`).
 pub fn installed_components_in(pf: &Path) -> Vec<(&'static str, &'static str)> {
     let checks: &[(&str, &str)] = &[
         ("topbar", r"topbar\topbar.exe"),
         ("rust-explorer", r"rust-explorer\rust-explorer.exe"),
-        ("rust-explorer-app", r"winrust-files\rs-files.exe"),
+        ("rust-explorer-app", r"novawin-files\rs-files.exe"),
         ("rust-search", r"rs-search\rs.exe"),
         ("rtaskmgr-win32", r"rtaskmgr\rtaskmgr-win32.exe"),
         ("rust-settings", r"rust-settings\rust-settings.exe"),
         ("rust-shortcuts", r"rust-shortcuts\rust-shortcuts.exe"),
         ("photoview", r"photoview\photoview.exe"),
-        ("wiztree", r"winrust-disk\wiztree.exe"),
+        ("wiztree", r"novawin-disk\wiztree.exe"),
         ("wintools", r"wintools\wintools.exe"),
         ("debloat", r"debloat\debloat.exe"),
         ("purge", r"purge\purge.exe"),
@@ -174,13 +174,13 @@ pub fn installed_components_in(pf: &Path) -> Vec<(&'static str, &'static str)> {
         .collect()
 }
 
-/// Returns `(id, label)` for every WinRust component currently installed under `%ProgramFiles%`.
+/// Returns `(id, label)` for every NovaWin component currently installed under `%ProgramFiles%`.
 pub fn installed_components() -> Vec<(&'static str, &'static str)> {
     let pf = PathBuf::from(std::env::var("ProgramFiles").unwrap_or_else(|_| r"C:\Program Files".into()));
     installed_components_in(&pf)
 }
 
-/// `Some(enabled)` when `WinRust.exe` is installed under `%ProgramFiles%\WinRust`, or `None` when not installed.
+/// `Some(enabled)` when `NovaWin.exe` is installed under `%ProgramFiles%\NovaWin`, or `None` when not installed.
 pub fn autoupdate_state() -> Option<bool> {
     self_exe().is_file().then(autoupdate_enabled)
 }
@@ -191,7 +191,7 @@ mod tests {
 
     #[test]
     fn installed_version_prefers_marker_and_prefixes_arp_fallback() {
-        let dir = std::env::temp_dir().join(format!("winrust-install-meta-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("novawin-install-meta-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
 
@@ -203,7 +203,7 @@ mod tests {
         fs::write(dir.join("version.txt"), " v0.8.8\r\n").unwrap();
         assert_eq!(installed_version_in(&dir, Some("0.8.7")).as_deref(), Some("v0.8.8"));
 
-        // Interrupted update where WinRust.exe reached v0.8.8 while plugins.txt stayed on v0.8.7
+        // Interrupted update where NovaWin.exe reached v0.8.8 while plugins.txt stayed on v0.8.7
         fs::write(dir.join("plugins.txt"), "v0.8.7\r\n").unwrap();
         assert_eq!(installed_version_in(&dir, Some("0.8.8")).as_deref(), Some("v0.8.7"));
         fs::write(dir.join("plugins.txt"), "v0.8.8\r\n").unwrap();
@@ -218,13 +218,13 @@ mod tests {
 
     #[test]
     fn installed_components_matches_real_program_files_layout() {
-        let dir = std::env::temp_dir().join(format!("winrust-components-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("novawin-components-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         for rel in [
             r"rs-search\rs.exe",
             r"rtaskmgr\rtaskmgr-win32.exe",
-            r"winrust-disk\wiztree.exe",
-            r"winrust-files\rs-files.exe",
+            r"novawin-disk\wiztree.exe",
+            r"novawin-files\rs-files.exe",
             r"wintools\wintools.exe",
             r"debloat\debloat.exe",
         ] {
@@ -250,7 +250,7 @@ mod tests {
 
     #[test]
     fn parse_manifest_version_reads_supported_formats() {
-        assert_eq!(parse_manifest_version("winrust-manifest 1\nversion v0.8.7\nabc file.exe\n").as_deref(), Some("v0.8.7"));
+        assert_eq!(parse_manifest_version("novawin-manifest 1\nversion v0.8.7\nabc file.exe\n").as_deref(), Some("v0.8.7"));
         assert_eq!(parse_manifest_version("v0.8.7\nabc file.exe\n").as_deref(), Some("v0.8.7"));
         assert_eq!(parse_manifest_version("version=0.8.8\n").as_deref(), Some("v0.8.8"));
         assert_eq!(parse_manifest_version("version v0.9.0\n").as_deref(), Some("v0.9.0"));
@@ -268,11 +268,11 @@ mod tests {
 
     #[test]
     fn apply_uri_accepts_only_valid_versions() {
-        assert_eq!(parse_apply_uri("winrust-update://apply/v0.8.8").as_deref(), Some("v0.8.8"));
-        assert_eq!(parse_apply_uri("\"winrust-update://apply/0.8.9/\"").as_deref(), Some("v0.8.9"));
-        assert_eq!(parse_apply_uri("WINRUST-UPDATE://apply/V1.0.0").as_deref(), Some("v1.0.0"));
-        assert_eq!(parse_apply_uri("winrust-update://apply/../../calc"), None);
-        assert_eq!(parse_apply_uri("winrust-update://other/v0.8.8"), None);
-        assert_eq!(parse_apply_uri("ms-settings:winrust"), None);
+        assert_eq!(parse_apply_uri("novawin-update://apply/v0.8.8").as_deref(), Some("v0.8.8"));
+        assert_eq!(parse_apply_uri("\"novawin-update://apply/0.8.9/\"").as_deref(), Some("v0.8.9"));
+        assert_eq!(parse_apply_uri("NOVAWIN-UPDATE://apply/V1.0.0").as_deref(), Some("v1.0.0"));
+        assert_eq!(parse_apply_uri("novawin-update://apply/../../calc"), None);
+        assert_eq!(parse_apply_uri("novawin-update://other/v0.8.8"), None);
+        assert_eq!(parse_apply_uri("ms-settings:novawin"), None);
     }
 }

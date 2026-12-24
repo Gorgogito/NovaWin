@@ -1,10 +1,10 @@
-# Contributing to WinRust
+# Contributing to NovaWin
 
-Thank you for your interest in improving WinRust. Bug reports, focused fixes, thoughtful feature proposals, and translations are welcome.
+Thank you for your interest in improving NovaWin. Bug reports, focused fixes, thoughtful feature proposals, and translations are welcome.
 
 ## Before you start
 
-- For a bug or feature request, [open an issue](https://github.com/HuhDept/WinRust/issues/new) first. For larger changes, discuss the approach before starting implementation.
+- For a bug or feature request, [open an issue](https://github.com/Gorgogito/NovaWin/issues/new) first. For larger changes, discuss the approach before starting implementation.
 - Keep each pull request focused on one fix or one feature. Pull requests that combine unrelated changes are difficult to review and may be closed.
 - Please do not include unrelated formatting changes or generated build output.
 
@@ -12,7 +12,7 @@ Thank you for your interest in improving WinRust. Bug reports, focused fixes, th
 
 Include enough detail for someone else to reproduce the problem:
 
-- Your Windows version and which WinRust plugins are installed.
+- Your Windows version and which NovaWin plugins are installed.
 - The steps that lead to the issue and what you expected to happen.
 - Any relevant error messages or screenshots.
 - If the installer is involved, the end of `%ProgramData%\plugin-launcher\install.log`.
@@ -21,7 +21,7 @@ Issues and discussion in English or Russian are welcome.
 
 ## Development setup
 
-WinRust is developed for Windows x64, also builds natively on Windows ARM64 (with the ARM64 MSVC tools; releases and automatic updates are x64 only), and requires stable Rust 1.85 or later with the MSVC toolchain. The root `Cargo.toml` defines the main workspace. `plugins/rust-search` is a separate Cargo project because it uses a different panic strategy.
+NovaWin is developed for Windows x64, also builds natively on Windows ARM64 (with the ARM64 MSVC tools; releases and automatic updates are x64 only), and requires stable Rust 1.85 or later with the MSVC toolchain. The root `Cargo.toml` defines the main workspace. `plugins/rust-search` is a separate Cargo project because it uses a different panic strategy.
 
 From the repository root, build the plugins and installer with:
 
@@ -49,7 +49,7 @@ These are the test commands used by CI. If your change affects behavior that is 
 
 ## Windows and system changes
 
-Some WinRust components can change Windows services, registry settings, the taskbar, or the Explorer shell. Test changes to installation, updates, rollback, or system integration in a disposable Windows VM or a spare test machine—not on a system you rely on every day.
+Some NovaWin components can change Windows services, registry settings, the taskbar, or the Explorer shell. Test changes to installation, updates, rollback, or system integration in a disposable Windows VM or a spare test machine—not on a system you rely on every day.
 
 When changing Windows settings, preserve the original values and restore them during uninstall or rollback. Keep the installation and restoration paths consistent, and explain any user-visible or system-level effects in the pull request.
 

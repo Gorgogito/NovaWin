@@ -37,7 +37,7 @@ pub(super) fn r(l: i32, t: i32, rr: i32, b: i32) -> RECT {
 }
 
 /// The tile's corner button: Wi-Fi's network list, the settings pages of Bluetooth and the hotspot, the night light's
-/// strengths (WinRust Settings' own filter only: Windows' night light has one).
+/// strengths (NovaWin Settings' own filter only: Windows' night light has one).
 pub(super) fn more(tile: u8) -> Option<Act> {
     match tile {
         0 => Some(Act::WifiMore),
@@ -52,7 +52,7 @@ pub(super) fn more(tile: u8) -> Option<Act> {
 /// Start's power buttons, left to right: lock, sign out, sleep, hibernate (where the PC can), restart, shut down.
 pub(super) fn power_order() -> &'static [u8] {
     static HIB: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    if *HIB.get_or_init(winrust_common::power::can_hibernate) { &[0, 5, 1, 4, 2, 3] } else { &[0, 5, 1, 2, 3] }
+    if *HIB.get_or_init(novawin_common::power::can_hibernate) { &[0, 5, 1, 4, 2, 3] } else { &[0, 5, 1, 2, 3] }
 }
 
 /// A power button's icon and what it is called.
@@ -256,7 +256,7 @@ pub fn context_menu(x: i32) {
             Some(B::Cascade) => crate::arrange::arrange(B::Cascade),
             Some(B::Stacked) => crate::arrange::arrange(B::Stacked),
             Some(B::SideBySide) => crate::arrange::arrange(B::SideBySide),
-            Some(B::ShowDesktop) => winrust_common::desktop::toggle(),
+            Some(B::ShowDesktop) => novawin_common::desktop::toggle(),
             // with rtaskmgr-win32 installed this is our task manager; a full path because explorer.exe does not search PATH
             Some(B::TaskMgr) => open(&wide(&format!(r"{}\System32\taskmgr.exe", std::env::var("SystemRoot").unwrap_or_else(|_| r"C:\Windows".into())))),
             Some(B::Lock) => crate::arrange::set_locked(!crate::arrange::locked()),
@@ -275,7 +275,7 @@ pub fn context_menu(x: i32) {
             Some(B::Oxid) => {
                 let glass = std::env::current_exe().ok().map(|p| p.with_file_name("oxid-settings.exe")).filter(|p| p.exists());
                 if let Some(exe) = glass.as_ref() {
-                    let _ = winrust_common::launch::executable_args(exe, &[]); // as the session user when the bar runs elevated
+                    let _ = novawin_common::launch::executable_args(exe, &[]); // as the session user when the bar runs elevated
                 }
             }
             Some(B::Purge) => crate::open_purge(),

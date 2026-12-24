@@ -3,8 +3,8 @@ use super::state::{CUR, DOCS, Doc, main_h, name, titles};
 use crate::{draw::{self, Font}, gui::*, richedit::*, theme};
 use std::cell::{Cell, RefCell};
 use windows_sys::Win32::Graphics::Gdi::*;
-use winrust_common::style::pal;
-use winrust_common::{t, tf};
+use novawin_common::style::pal;
+use novawin_common::{t, tf};
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub(super) enum Choice {
@@ -86,7 +86,7 @@ pub(super) fn external_choice(owner: HWND, name: &str) -> Choice {
         ShowWindow(h, SW_SHOW);
         SetFocus(reload);
         let mut m: MSG = std::mem::zeroed();
-        while ASK.get() == 0 && winrust_common::msg::next(&mut m) {
+        while ASK.get() == 0 && novawin_common::msg::next(&mut m) {
             if IsDialogMessageW(h, &m) == 0 {
                 TranslateMessage(&m);
                 DispatchMessageW(&m);

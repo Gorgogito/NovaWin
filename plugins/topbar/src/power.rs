@@ -26,13 +26,13 @@ mod tests {
     fn taskbar_icon_sizes_reach_every_button_and_tray() {
         // Settings are cached process-wide. Exercise the real drawing path without
         // overwriting any user preference or racing other tests.
-        const CHILD: &str = "WINRUST_ICON_TEST_CHILD";
+        const CHILD: &str = "NOVAWIN_ICON_TEST_CHILD";
         if std::env::var_os(CHILD).is_none() {
-            let profile = std::env::temp_dir().join(format!("winrust-icon-test-{}", std::process::id()));
+            let profile = std::env::temp_dir().join(format!("novawin-icon-test-{}", std::process::id()));
             let result = Command::new(std::env::current_exe().unwrap())
                 .args(["--exact", "power::tests::taskbar_icon_sizes_reach_every_button_and_tray", "--nocapture"])
                 .env(CHILD, "1").env("APPDATA", &profile).env("ProgramData", &profile)
-                .env("WINRUST_STYLE", "win11-light").output().unwrap();
+                .env("NOVAWIN_STYLE", "win11-light").output().unwrap();
             let _ = std::fs::remove_dir_all(&profile);
             assert!(result.status.success() && String::from_utf8_lossy(&result.stdout).contains("1 passed"),
                 "{}\n{}", String::from_utf8_lossy(&result.stdout), String::from_utf8_lossy(&result.stderr));

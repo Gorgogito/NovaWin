@@ -5,7 +5,7 @@ use super::*;
 use crate::{icon_of, name_key, put, size_text, sort_by};
 use windows_sys::Win32::Graphics::Gdi::*;
 use windows_sys::Win32::UI::{Controls::*, Input::KeyboardAndMouse::GetFocus, Shell::{SHGSI_ICON, SHGSI_LARGEICON, SHGetStockIconInfo, SHSTOCKICONINFO, SIID_RECYCLER, SIID_RECYCLERFULL}, WindowsAndMessaging::*};
-use winrust_common::{style::mix, t, tf};
+use novawin_common::{style::mix, t, tf};
 
 /// Orders the items by the sorted column: 0 name, 1 original folder, 2 date deleted, 3 size.
 pub(super) fn sort(v: &mut [Item], col: usize, asc: bool) {
@@ -33,7 +33,7 @@ pub(super) fn title() -> &'static str { t!("Корзина", "Recycle Bin", ja: 
 
 pub(super) fn fonts() -> [HFONT; 4] {
     if FONTS.get()[0] == 0 {
-        FONTS.set([crate::ui::font(22, 600, crate::ui::ui_face()), crate::ui::font(14, 500, crate::ui::ui_face()), crate::ui::font(13, 400, crate::ui::ui_face()), crate::ui::font(14, 400, winrust_common::style::icon_face())]);
+        FONTS.set([crate::ui::font(22, 600, crate::ui::ui_face()), crate::ui::font(14, 500, crate::ui::ui_face()), crate::ui::font(13, 400, crate::ui::ui_face()), crate::ui::font(14, 400, novawin_common::style::icon_face())]);
     }
     FONTS.get().map(|f| f as HFONT)
 }
@@ -122,7 +122,7 @@ pub(super) unsafe fn paint(h: HWND) {
     let b = CreateSolidBrush(pal.bg);
     FillRect(dc, &cr, b);
     DeleteObject(b as _);
-    winrust_common::style::backdrop(dc, cr, crate::ui::sc(100) as f32 / 100.0);
+    novawin_common::style::backdrop(dc, cr, crate::ui::sc(100) as f32 / 100.0);
     SetBkMode(dc, TRANSPARENT as i32);
     let [f_title, f_body, f_small, f_glyph] = fonts();
     // the bin's own icon, full or empty, on a soft tile
@@ -200,7 +200,7 @@ pub(super) unsafe fn draw(lp: LPARAM) -> LRESULT {
                 crate::ui::text(dc, &progress_text(), rc(0, mid - crate::ui::sc(10), cr.right, mid + crate::ui::sc(14)), pal.dim, DT_CENTER);
                 SelectObject(dc, of);
             } else if count() == 0 {
-                let big = crate::ui::font(44, 400, winrust_common::style::icon_face()) as HFONT;
+                let big = crate::ui::font(44, 400, novawin_common::style::icon_face()) as HFONT;
                 SetBkMode(dc, TRANSPARENT as i32);
                 let mid = cr.bottom / 3;
                 let of = SelectObject(dc, big as _);

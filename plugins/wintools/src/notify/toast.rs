@@ -8,7 +8,7 @@ use std::cell::RefCell;
 use std::ptr::{null, null_mut};
 use std::time::Instant;
 use windows_sys::Win32::Graphics::{Dwm::DwmSetWindowAttribute, Gdi::*};
-use winrust_common::{style::pal, t};
+use novawin_common::{style::pal, t};
 
 pub(super) const WIDTH: i32 = 364;
 pub(super) const LIFE_MS: f32 = 6500.0;
@@ -91,7 +91,7 @@ pub(super) fn paint_card(dc: HDC, r: RECT, c: &Card) {
         draw::fill(dc, &RECT { bottom: r.top + 1, ..r }, p.line);
     }
     draw::icon(dc, px(18), px(16), px(16));
-    draw::text(dc, "WinRust", RECT { left: px(42), top: px(12), right: px(260), bottom: px(36) }, p.dim, &sf, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+    draw::text(dc, "NovaWin", RECT { left: px(42), top: px(12), right: px(260), bottom: px(36) }, p.dim, &sf, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
     if c.hover {
         if c.hot == Hot::Close {
             draw::round(dc, &c.geo.close, px(10), anim::mix(back, p.text, 0.1), None);
@@ -161,7 +161,7 @@ pub(super) fn tick(h: HWND) {
                 unsafe { InvalidateRect(h, null(), 0) };
                 unsafe { SetTimer(h, 1, 15, None) }; // the countdown line needs no frame pacing
             } else {
-                unsafe { winrust_common::frames::next(h, 1) };
+                unsafe { novawin_common::frames::next(h, 1) };
             }
         }
         Phase::Shown => {
@@ -183,7 +183,7 @@ pub(super) fn tick(h: HWND) {
             if t >= 1.0 {
                 unsafe { DestroyWindow(h) };
             } else {
-                unsafe { winrust_common::frames::next(h, 1) };
+                unsafe { novawin_common::frames::next(h, 1) };
             }
         }
     }
@@ -285,7 +285,7 @@ pub(super) fn toast(title: &str, body: &str, open: Option<String>) {
         ShowWindow(h, SW_SHOWNOACTIVATE);
         SetTimer(h, 1, 15, None);
         let mut m: MSG = std::mem::zeroed();
-        while winrust_common::msg::next(&mut m) {
+        while novawin_common::msg::next(&mut m) {
             DispatchMessageW(&m);
         }
     }

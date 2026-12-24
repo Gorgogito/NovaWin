@@ -65,7 +65,7 @@ pub(super) unsafe fn reset_section(h: HWND, s: usize) {
         }
         7 => {
             // the default is Windows' own display language: the choice file goes away, the reload follows Windows
-            if let Some(f) = std::env::var_os("ProgramData").map(|p| std::path::PathBuf::from(p).join("WinRust").join("lang.txt")) {
+            if let Some(f) = std::env::var_os("ProgramData").map(|p| std::path::PathBuf::from(p).join("NovaWin").join("lang.txt")) {
                 _ = std::fs::remove_file(f);
             }
             i18n::reload_lang();

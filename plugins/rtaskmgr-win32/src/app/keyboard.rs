@@ -5,7 +5,7 @@ use super::*;
 
 impl App {
     pub fn on_key(&self, hwnd: HWND, vk: u32) {
-        use winrust_common::shortcuts::{current_mods, get, Action, MOD_ALT, MOD_CONTROL, MOD_WIN};
+        use novawin_common::shortcuts::{current_mods, get, Action, MOD_ALT, MOD_CONTROL, MOD_WIN};
         let mods = current_mods();
         let (page, n) = {
             let ui = self.ui.borrow();
@@ -188,7 +188,7 @@ impl App {
     pub fn on_timer(&self) {
         // the window icon follows the style and the variant (a no-op while they are unchanged)
         if let Some(h) = self.win.handle.hwnd() {
-            winrust_common::icons::apply(h as _, 1);
+            novawin_common::icons::apply(h as _, 1);
         }
         // Elevated windows can miss appearance broadcasts from unelevated settings apps.
         self.refresh_system_theme();

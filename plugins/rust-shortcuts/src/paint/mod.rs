@@ -6,7 +6,7 @@ use windows_sys::Win32::{
     Graphics::{Dwm::DwmSetWindowAttribute, Gdi::*, GdiPlus::*},
     UI::{Controls::SetScrollInfo, WindowsAndMessaging::{GetClientRect, SB_VERT, SCROLLINFO, SIF_PAGE, SIF_POS, SIF_RANGE}},
 };
-use winrust_common::style::mix;
+use novawin_common::style::mix;
 
 pub(crate) struct Theme {
     pub bg: u32,
@@ -24,9 +24,9 @@ pub(crate) struct Theme {
 }
 
 pub(crate) fn theme() -> Theme {
-    let p = winrust_common::style::pal();
+    let p = novawin_common::style::pal();
     let up = |t: f32| mix(p.bg, p.text, t);
-    let card = winrust_common::style::card();
+    let card = novawin_common::style::card();
     Theme {
         bg: p.bg,
         side: up(0.03),
@@ -37,9 +37,9 @@ pub(crate) fn theme() -> Theme {
         accent: p.accent,
         fg: p.text,
         dim: p.dim,
-        warn: winrust_common::style::WARN,
-        bad: winrust_common::style::BAD,
-        square: winrust_common::style::style().square(),
+        warn: novawin_common::style::WARN,
+        bad: novawin_common::style::BAD,
+        square: novawin_common::style::style().square(),
     }
 }
 
@@ -98,7 +98,7 @@ pub(crate) unsafe fn frame(hwnd: HWND) {
     let set = |attr: u32, v: u32| {
         DwmSetWindowAttribute(hwnd, attr, &v as *const u32 as *const _, 4);
     };
-    set(20, !winrust_common::style::style().light() as u32);
+    set(20, !novawin_common::style::style().light() as u32);
     set(35, t.side);
     set(36, t.fg);
     set(34, t.sep);
@@ -106,7 +106,7 @@ pub(crate) unsafe fn frame(hwnd: HWND) {
 }
 
 pub(crate) fn refresh_fonts() {
-    let mono = winrust_common::style::style().mono();
+    let mono = novawin_common::style::style().mono();
     APP.with_borrow_mut(|a| {
         if a.fonts[0] != 0 && a.fonts_dpi == a.dpi && a.mono == mono {
             return;
@@ -114,7 +114,7 @@ pub(crate) fn refresh_fonts() {
         let mk = |h: f32, w: i32, face: &str| unsafe {
             CreateFontW(-((h * a.dpi as f32 / 96.0).round() as i32), 0, 0, 0, w, 0, 0, 0, 1, 0, 0, 5, 0, wide(face).as_ptr()) as isize
         };
-        let (face, icons) = (winrust_common::style::ui_face(), winrust_common::style::icon_face());
+        let (face, icons) = (novawin_common::style::ui_face(), novawin_common::style::icon_face());
         let new = [mk(14.0, 400, face), mk(22.0, 600, face), mk(15.0, 400, icons), mk(11.5, 400, face), mk(12.0, 600, face), mk(12.5, 600, face)];
         for f in a.fonts.into_iter().filter(|&f| f != 0) {
             unsafe { DeleteObject(f as _) };

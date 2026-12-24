@@ -1,6 +1,6 @@
 #![windows_subsystem = "windows"]
 #[macro_use]
-extern crate winrust_common;
+extern crate novawin_common;
 mod app;
 mod boost;
 mod data;
@@ -87,18 +87,18 @@ fn bring_running_forward(hidden: bool) -> bool {
             return false; // окна не нашли (у первой копии другой язык): лучше второе окно, чем никакого
         }
         ShowWindow(h, if IsIconic(h) != 0 { SW_RESTORE } else { SW_SHOW });
-        winrust_common::fg::force(h as _); // a plain SetForegroundWindow is refused over another app's window (#272)
+        novawin_common::fg::force(h as _); // a plain SetForegroundWindow is refused over another app's window (#272)
         true
     }
 }
 
 fn main() {
-    if let Some(i) = winrust_common::launch::args().position(|a| a == "--net-selftest") {
-        if let Some(out) = winrust_common::launch::args().nth(i + 1) {
+    if let Some(i) = novawin_common::launch::args().position(|a| a == "--net-selftest") {
+        if let Some(out) = novawin_common::launch::args().nth(i + 1) {
             return net_selftest(&out);
         }
     }
-    let args: Vec<String> = winrust_common::launch::args().skip(1).collect();
+    let args: Vec<String> = novawin_common::launch::args().skip(1).collect();
     // установщик при удалении: вернуть всё, что включили на странице «Ускорение» (код выхода 1 = что-то не вернулось)
     if args.first().is_some_and(|a| a == "--undo-speed") {
         let errs = boost::undo_all();
@@ -142,7 +142,7 @@ fn main() {
     // (panic = "abort" всё равно сначала вызывает этот хук.)
     let fallback_args = ifeo.clone().unwrap_or_default();
     std::panic::set_hook(Box::new(move |info| {
-        winrust_common::crash::record(&store::dir().join("crash.log"), info);
+        novawin_common::crash::record(&store::dir().join("crash.log"), info);
         sys::start_real_taskmgr(&fallback_args, true);
     }));
     let hidden = args.iter().any(|a| a == "--tray") || (sys::is_admin() && std::fs::remove_file(&tray_flag).is_ok()); // запуск из автозагрузки: сразу в трей

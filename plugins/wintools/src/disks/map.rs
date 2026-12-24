@@ -8,7 +8,7 @@ use windows_sys::Win32::{
     Graphics::Gdi::*,
     System::{Ioctl::*, LibraryLoader::GetModuleHandleW},
 };
-use winrust_common::{style::pal, t, tf};
+use novawin_common::{style::pal, t, tf};
 
 const HEAD: i32 = 130; // width of the box with the disk's own data
 const BAR: i32 = 76; // height of a disk

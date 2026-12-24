@@ -117,7 +117,7 @@ mod tests {
 
     #[test]
     fn a_launch_does_not_overwrite_an_unreadable_file() {
-        let path = std::env::temp_dir().join(format!("winrust-usage-unreadable-{}.txt", std::process::id()));
+        let path = std::env::temp_dir().join(format!("novawin-usage-unreadable-{}.txt", std::process::id()));
         let _ = std::fs::remove_file(&path);
         let mut c = Cache::default();
         bump_at(&mut c, &path, "App");
@@ -135,7 +135,7 @@ mod tests {
 
     #[test]
     fn write_at_replaces_file_without_leaving_temp_file() {
-        let dir = std::env::temp_dir().join(format!("winrust-usage-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("novawin-usage-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("topbar-usage.txt");

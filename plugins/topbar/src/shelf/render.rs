@@ -38,7 +38,7 @@ pub(super) unsafe fn render(hwnd: HWND, apps: &[(HICON, bool)], words: &[(String
             if !s.font.0.is_null() {
                 DeleteObject(s.font.0);
             }
-            s.font = (CreateFontW(-sc(12), 0, 0, 0, 600, 0, 0, 0, 1, 0, 0, 5, 0, wide(winrust_common::style::sans_face()).as_ptr()), key);
+            s.font = (CreateFontW(-sc(12), 0, 0, 0, 600, 0, 0, 0, 1, 0, 0, 5, 0, wide(novawin_common::style::sans_face()).as_ptr()), key);
         }
         s.font.0
     });

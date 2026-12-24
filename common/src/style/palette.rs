@@ -83,7 +83,7 @@ pub(super) fn custom_pal(base: &Pal, o: [u32; 7]) -> Pal {
 }
 
 /// Names of the colours the user can set, in the order of `Pal`'s fields (bg, line, hover, active, accent, text, dim).
-/// The macOS style's own settings, from %ProgramData%\WinRust\glass.txt (`name=value` lines, written by the Glass
+/// The macOS style's own settings, from %ProgramData%\NovaWin\glass.txt (`name=value` lines, written by the Glass
 /// The macOS style's light colours (light glass, dark text).
 pub const MAC_LIGHT: Pal = Pal { bg: rgb(236, 238, 242), line: rgb(204, 206, 212), hover: rgb(224, 226, 231), active: rgb(212, 215, 221), accent: rgb(0, 122, 255), text: rgb(28, 28, 30), dim: rgb(98, 100, 108) };
 
@@ -122,7 +122,7 @@ pub fn custom_colors() -> Option<[u32; 7]> {
     c.iter().any(|v| *v != u32::MAX).then_some(c)
 }
 
-/// Sets colour `i` (COLORREF; None = back to the style's own) and tells the other WinRust windows to repaint.
+/// Sets colour `i` (COLORREF; None = back to the style's own) and tells the other NovaWin windows to repaint.
 pub fn try_set_custom_color(i: usize, c: Option<u32>) -> io::Result<()> {
     let mut cur = read_colors();
     cur[i] = c.unwrap_or(u32::MAX);

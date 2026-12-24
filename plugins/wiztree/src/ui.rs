@@ -7,8 +7,8 @@ use windows_sys::Win32::{
     Storage::FileSystem::{GetDriveTypeW, GetLogicalDrives},
     UI::{HiDpi::GetDpiForSystem, Input::KeyboardAndMouse::*, WindowsAndMessaging::*},
 };
-use winrust_common::mft::*;
-use winrust_common::{t, tf};
+use novawin_common::mft::*;
+use novawin_common::{t, tf};
 
 const WM_DONE: u32 = WM_APP + 1; // lparam = Box<Result<(Tree, Vec<ScanIssue>), String>>, wparam = the scan it answers
 const DRIVE_FIXED: u32 = 3;
@@ -53,7 +53,7 @@ pub(crate) fn rescan(hwnd: HWND, drive: char) {
 
 /// A dark caption on the dark styles (#301).
 pub(crate) unsafe fn title_bar(hwnd: HWND) {
-    let dark = !winrust_common::style::style().light() as i32;
+    let dark = !novawin_common::style::style().light() as i32;
     unsafe { DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE as u32, &dark as *const _ as _, 4) };
 }
 
@@ -75,7 +75,7 @@ unsafe fn paint(hwnd: HWND) {
                 FillRect(mem, r, b);
                 DeleteObject(b as _);
             };
-            let pal = winrust_common::style::pal();
+            let pal = novawin_common::style::pal();
             fill(&rc, pal.bg);
             SelectObject(mem, a.font as _);
             SetBkMode(mem, TRANSPARENT as _);
@@ -130,7 +130,7 @@ unsafe fn paint(hwnd: HWND) {
                     else { format!("{}    {}", path_of(&t.recs, *id, a.drive).0, human(t.tot[id])) }
                 });
                 foot = footer_text(&a.status, hover, || {
-                    use winrust_common::shortcuts::{get, Action};
+                    use novawin_common::shortcuts::{get, Action};
                     footer_hint(get(Action::DiskUp), get(Action::DiskNextDrive), get(Action::DiskRefresh))
                 });
             }
@@ -145,7 +145,7 @@ unsafe fn paint(hwnd: HWND) {
     }
 }
 
-pub(crate) fn footer_hint(up: winrust_common::shortcuts::Shortcut, drive: winrust_common::shortcuts::Shortcut, refresh: winrust_common::shortcuts::Shortcut) -> String {
+pub(crate) fn footer_hint(up: novawin_common::shortcuts::Shortcut, drive: novawin_common::shortcuts::Shortcut, refresh: novawin_common::shortcuts::Shortcut) -> String {
     let mut parts = vec![
         t!("Щелчок: открыть папку / показать файл    Ctrl+щелчок: открыть в проводнике", "Click: open folder / show file    Ctrl+click: reveal in Explorer", ja: "クリック: フォルダーを開く / ファイルを表示    Ctrl+クリック: エクスプローラーで開く", pt: "Clique: abrir pasta / mostrar arquivo    Ctrl+clique: abrir no Explorer", zh: "单击：打开文件夹 / 定位文件    Ctrl+单击：在资源管理器中定位", es: "Clic: abrir carpeta / mostrar archivo    Ctrl+clic: mostrar en el Explorador", fr: "Clic\u{00A0}: ouvrir le dossier / afficher le fichier    Ctrl+clic\u{00A0}: afficher dans l’Explorateur", tw: "按一下：開啟資料夾／顯示檔案    Ctrl+按一下：在檔案總管中顯示", uk: "Клік: відкрити теку / показати файл    Ctrl+клік: показати в Провіднику").to_string(),
         if up.is_none() {
@@ -170,17 +170,17 @@ fn up(hwnd: HWND) {
 
 pub(crate) unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
     unsafe {
-        if msg == winrust_common::style::msg() {
-            winrust_common::style::reload(); // the style changed in the bar's menu
+        if msg == novawin_common::style::msg() {
+            novawin_common::style::reload(); // the style changed in the bar's menu
             title_bar(hwnd);
-            winrust_common::icons::apply(hwnd, 1);
+            novawin_common::icons::apply(hwnd, 1);
             InvalidateRect(hwnd, null(), 0);
             return 0;
         }
         match msg {
             WM_CREATE => {
                 let dpi = GetDpiForSystem() as i32;
-                let f = CreateFontW(-(15 * dpi / 96), 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0, wide(winrust_common::style::sans_face()).as_ptr());
+                let f = CreateFontW(-(15 * dpi / 96), 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0, wide(novawin_common::style::sans_face()).as_ptr());
                 APP.with_borrow_mut(|a| (a.dpi, a.font) = (dpi, f as isize));
                 0
             }
@@ -232,7 +232,7 @@ pub(crate) unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: 
                     }
                 });
                 if let Some(p) = act {
-                    winrust_common::reveal(&p);
+                    novawin_common::reveal(&p);
                 }
                 InvalidateRect(hwnd, null(), 0);
                 0
@@ -241,13 +241,13 @@ pub(crate) unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: 
                 up(hwnd);
                 0
             }
-            m if m == winrust_common::shortcuts::msg() => {
-                winrust_common::shortcuts::reload();
+            m if m == novawin_common::shortcuts::msg() => {
+                novawin_common::shortcuts::reload();
                 InvalidateRect(hwnd, null(), 0);
                 0
             }
             WM_KEYDOWN | WM_SYSKEYDOWN => {
-                use winrust_common::shortcuts::{current_mods, get, Action};
+                use novawin_common::shortcuts::{current_mods, get, Action};
                 let (vk, mods) = (wp as u32, current_mods());
                 let is = |a: Action| get(a).matches(mods, vk);
                 if vk == VK_ESCAPE as u32 && mods == 0 {

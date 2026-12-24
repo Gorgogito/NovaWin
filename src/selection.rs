@@ -83,7 +83,7 @@ pub(crate) fn replaces_nothing(name: &str) -> bool {
     matches!(name, "wiztree" | "photoview" | "rust-settings")
 }
 
-/// What the window has picked when it opens: what is installed, and on a system without WinRust the tools that replace nothing.
+/// What the window has picked when it opens: what is installed, and on a system without NovaWin the tools that replace nothing.
 pub(crate) fn preselected(name: &str, installed: bool, fresh: bool) -> bool {
     installed || (fresh && replaces_nothing(name))
 }

@@ -11,11 +11,11 @@ use std::{
     path::PathBuf,
     sync::atomic::{AtomicBool, Ordering},
 };
-use winrust_common::reg;
+use novawin_common::reg;
 use windows_sys::Win32::Foundation::SYSTEMTIME;
 use windows_sys::Win32::System::SystemInformation::GetLocalTime;
 
-pub(crate) const KEY: &str = r"HKCU\Software\WinRust\NightLight";
+pub(crate) const KEY: &str = r"HKCU\Software\NovaWin\NightLight";
 const FROM: &str = "SchedFrom";
 const TO: &str = "SchedTo";
 const APPLIED: &str = "SchedApplied";
@@ -56,7 +56,7 @@ pub(crate) fn next_kelvin(now: u32, from: u32, to: u32, applied: Option<bool>, l
 /// rust-settings.exe next to us (a dev or user-mode folder), else where the installer puts it.
 fn settings_exe() -> PathBuf {
     let own = dir().join("rust-settings.exe");
-    if own.is_file() { own } else { winrust_common::install::settings_exe() }
+    if own.is_file() { own } else { novawin_common::install::settings_exe() }
 }
 
 /// Whether the last `--nightset` failed, so the tick logs a missing rust-settings once.

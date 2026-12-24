@@ -27,7 +27,7 @@ The client side of the pipe is in `common/src/search.rs`; topbar uses it too.
 | `script.rs`, `script/{host,syntax,engine}.rs`, `script_host.rs` | the Rhai mod language, syntax preprocessor, sandboxed engine, and Win32 host bindings |
 | `signed.rs` | checks `mods/verified.txt` against `mods/verified.sig` ("checked by a moderator") |
 | `store_win.rs`, `store_win/{wnd,paint}.rs` | the mod store window, drawn by hand |
-| `apps_win.rs`, `apps_win/paint.rs` | the WinRust app store window |
+| `apps_win.rs`, `apps_win/paint.rs` | the NovaWin app store window |
 | `issue_win.rs` | in-app issue reporting dialog |
 
 ## Mods

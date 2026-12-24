@@ -1,5 +1,5 @@
 use super::num::Num;
-use winrust_common::t;
+use novawin_common::t;
 
 pub(super) const FUNCS: [&str; 10] = ["sqrt", "asin", "acos", "atan", "sin", "cos", "tan", "abs", "log", "ln"];
 pub(super) const WORDS: [&str; 6] = ["exp", "pi", "xor", "and", "or", "e"];
@@ -9,10 +9,10 @@ pub(super) const WORDS: [&str; 6] = ["exp", "pi", "xor", "and", "or", "e"];
 #[cfg(test)]
 pub fn eval(s: &str) -> Option<f64> { calc(s).map(|n| n.v) }
 
-pub fn calc(s: &str) -> Option<Num> { calc_with(s, winrust_common::numbers::decimal_comma()) }
+pub fn calc(s: &str) -> Option<Num> { calc_with(s, novawin_common::numbers::decimal_comma()) }
 
 pub(super) fn calc_with(s: &str, decimal_comma: bool) -> Option<Num> {
-    let s = winrust_common::numbers::points(s, decimal_comma).replace('×', "*").replace('÷', "/").replace('−', "-");
+    let s = novawin_common::numbers::points(s, decimal_comma).replace('×', "*").replace('÷', "/").replace('−', "-");
     let s: Vec<char> = s.chars().filter(|c| !c.is_whitespace()).collect();
     if s.len() > 1000 {
         return None; // also bounds the recursion below
@@ -81,7 +81,7 @@ impl Parser {
             if !plus && !self.eat("-") {
                 return Some(v);
             }
-            let r = match winrust_common::numbers::percent_term(&self.s[self.i..]) {
+            let r = match novawin_common::numbers::percent_term(&self.s[self.i..]) {
                 Some((p, n)) => {
                     self.i += n;
                     v.mul(p.into()).div(100.0.into())

@@ -1,6 +1,6 @@
 use crate::*;
 use super::{Action, RawKind, invalidate_cache};
-use winrust_common::reg;
+use novawin_common::reg;
 
 pub(super) fn template_path(name: &str) -> PathBuf {
     let expanded = expand_env(name.trim().trim_matches('"'));
@@ -161,7 +161,7 @@ pub(crate) fn add_type(ext: &str, name: &str) -> bool {
         let _ = reg::set_text(&key, "FriendlyTypeName", name);
         let has_progid = reg::get_text(&format!("HKCR\\{ext}"), "").is_some_and(|s| !s.trim().is_empty());
         if !has_progid {
-            let pid = format!("WinRust.New{ext}");
+            let pid = format!("NovaWin.New{ext}");
             if reg::set_text(&format!(r"HKCU\Software\Classes\{pid}"), "", name) {
                 let _ = reg::set_text(&key, "", &pid);
             }

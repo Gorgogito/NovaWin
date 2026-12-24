@@ -5,7 +5,7 @@ use super::state::*;
 use crate::{gui::*, richedit::*};
 use std::path::{Path, PathBuf};
 use windows_sys::Win32::Graphics::Gdi::InvalidateRect;
-use winrust_common::{t, tf};
+use novawin_common::{t, tf};
 
 pub(super) fn switch(i: usize) {
     CUR.set(i);

@@ -230,7 +230,7 @@ fn shell_hotkeys_follow_config_including_terminal() {
 
     use super::hook_match::owns_shell_hook;
     assert!(owns_shell_hook(ShellHook::Files, false, false)); // a remapped shortcut is still ours
-    assert!(owns_shell_hook(ShellHook::Files, true, true)); // WinRust's file manager handles it
+    assert!(owns_shell_hook(ShellHook::Files, true, true)); // NovaWin's file manager handles it
     assert!(!owns_shell_hook(ShellHook::Files, true, false)); // default Win+E goes to Windows / Arke
     assert!(owns_shell_hook(ShellHook::Desktop, true, false));
     assert!(owns_shell_hook(ShellHook::Terminal, true, false));
@@ -240,7 +240,7 @@ fn shell_hotkeys_follow_config_including_terminal() {
 fn show_desktop_shortcut_picks_primary_only_when_opted_in() {
     use super::hook_match::{ShellHook, match_shell_hook, owns_shell_hook};
     use crate::i18n::shortcuts::{defaults, Action, Shortcut, MOD_CONTROL, MOD_SHIFT, MOD_WIN, NONE};
-    use winrust_common::desktop::{shortcut_action, toggle, toggle_primary};
+    use novawin_common::desktop::{shortcut_action, toggle, toggle_primary};
     let all: fn() = toggle;
     let primary: fn() = toggle_primary;
     // default Win+D and a user's remap both reach the Desktop hook, which the bar owns

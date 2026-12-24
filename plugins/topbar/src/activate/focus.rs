@@ -6,17 +6,17 @@ static SWITCH: Mutex<Option<std::sync::mpsc::Sender<(usize, bool)>>> = Mutex::ne
 
 /// SetForegroundWindow that also works when the request comes from a keyboard hook (we have not "received input" then).
 pub(crate) unsafe fn force_fg(hw: HWND) {
-    winrust_common::fg::force(hw);
+    novawin_common::fg::force(hw);
 }
 
 /// Restores a minimized window without injecting a keystroke into whatever was in front: see `fg::force_restore`.
 unsafe fn force_fg_restore(hw: HWND) {
-    winrust_common::fg::force_restore(hw);
+    novawin_common::fg::force_restore(hw);
 }
 
 /// Restores a minimized window without waiting on this thread for the activation: see `fg::force_restore_async`.
 unsafe fn force_fg_restore_async(hw: HWND) {
-    winrust_common::fg::force_restore_async(hw);
+    novawin_common::fg::force_restore_async(hw);
 }
 
 // The bar is one HWND for many buttons. Use the pressed slot and its final window, not the cursor distance.

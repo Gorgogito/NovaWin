@@ -1,7 +1,7 @@
 use crate::accent::{ACCENTS, hex};
 use crate::Glass;
 use rust_glass::prelude::*;
-use winrust_common::style as st;
+use novawin_common::style as st;
 
 impl Glass {
     /// The glass of the dock with these settings, as liquid.rs in the bar makes it: rust-glass's REGULAR glass,

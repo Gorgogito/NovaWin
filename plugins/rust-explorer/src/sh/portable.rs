@@ -7,6 +7,8 @@ use windows::{core::*, Win32::{Foundation::*, System::Com::*, UI::{Shell::*, Win
 // SHCreateItemFromParsingName on some phones: the storage folder then never opened (#319).
 
 pub const PORTABLE: &str = "Portable devices";
+/// What the window shows for `PORTABLE`, which stays the same path in every language.
+pub fn portable_label() -> &'static str { novawin_common::t!("Переносные устройства", "Portable devices", ja: "ポータブル デバイス", pt: "Dispositivos portáteis", zh: "便携设备", cs: "Přenosná zařízení", es: "Dispositivos portátiles", de: "Tragbare Geräte", fr: "Appareils mobiles", tr: "Taşınabilir aygıtlar", tw: "可攜式裝置", ko: "휴대용 장치", uk: "Портативні пристрої") }
 
 thread_local! {
     pub(super) static ITEMS: RefCell<std::collections::HashMap<PathBuf, IShellItem>> = RefCell::new(std::collections::HashMap::new());

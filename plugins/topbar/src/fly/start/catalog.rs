@@ -124,5 +124,5 @@ pub(super) fn catalog() -> Vec<(String, String, Option<String>, u64)> {
 /// (display name, app id) of everything in the shell's Apps folder (what the Windows Start menu lists). Shared with the
 /// search card, which finds Store apps by the same list.
 pub fn apps_folder() -> Vec<(String, String)> {
-    winrust_common::apps::apps_folder()
+    novawin_common::apps::apps_folder()
 }

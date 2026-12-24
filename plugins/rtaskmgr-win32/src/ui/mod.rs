@@ -39,7 +39,7 @@ pub struct Theme {
 
 /// Windows 98: grey face, white list, navy accent, whatever the light / dark choice says.
 fn win98_theme() -> Theme {
-    let p = winrust_common::style::pal();
+    let p = novawin_common::style::pal();
     let rgb = |c: u32| Rgb(c as u8, (c >> 8) as u8, (c >> 16) as u8);
     let white = Rgb(255, 255, 255);
     Theme {
@@ -60,9 +60,9 @@ fn win98_theme() -> Theme {
     }
 }
 
-/// What the window wears: the WinRust Windows 98 style overrides the light / dark choice.
+/// What the window wears: the NovaWin Windows 98 style overrides the light / dark choice.
 pub fn current_theme(dark: bool) -> Theme {
-    if winrust_common::style::style() == winrust_common::style::Style::Win98 { win98_theme() } else { theme(dark) }
+    if novawin_common::style::style() == novawin_common::style::Style::Win98 { win98_theme() } else { theme(dark) }
 }
 
 pub fn theme(dark: bool) -> Theme {
@@ -156,7 +156,7 @@ fn mk(face: &str, px: i32, weight: i32) -> HFONT {
 /// Есть ли в системе шрифт значков Windows 11.
 fn icon_face() -> &'static str {
     // Segoe Fluent Icons есть в Windows 11; в Windows 10 — Segoe MDL2 Assets (те же коды символов)
-    winrust_common::style::icon_face()
+    novawin_common::style::icon_face()
 }
 
 impl Fonts {
@@ -164,12 +164,12 @@ impl Fonts {
         let p = |x: f64| (x * s).round() as i32;
         Fonts {
             f: [
-                mk(winrust_common::style::sans_face(), p(13.0), 400),
-                mk(winrust_common::style::sans_face(), p(12.0), 400),
-                mk(winrust_common::style::sans_face(), p(13.0), 600),
-                mk(winrust_common::style::sans_face(), p(22.0), 600),
-                mk(winrust_common::style::sans_face(), p(20.0), 400),
-                mk(winrust_common::style::sans_face(), p(30.0), 300),
+                mk(novawin_common::style::sans_face(), p(13.0), 400),
+                mk(novawin_common::style::sans_face(), p(12.0), 400),
+                mk(novawin_common::style::sans_face(), p(13.0), 600),
+                mk(novawin_common::style::sans_face(), p(22.0), 600),
+                mk(novawin_common::style::sans_face(), p(20.0), 400),
+                mk(novawin_common::style::sans_face(), p(30.0), 300),
                 mk(icon_face(), p(16.0), 400),
                 mk(icon_face(), p(13.0), 400),
             ],

@@ -1,5 +1,5 @@
 //! topbar: widgets: the built-in processor and memory ones (#205) and the mods'. The `widget` blocks of the mods run in rs-launcher (with the user's normal rights, never in this
-//! elevated bar); their texts arrive in %LOCALAPPDATA%\WinRust\widgets.txt, one per line, rewritten only when one
+//! elevated bar); their texts arrive in %LOCALAPPDATA%\NovaWin\widgets.txt, one per line, rewritten only when one
 //! changes. They sit as small pills between the tray icons and the system group. Not on a side bar: text does not fit.
 //!
 //! A pill keeps the room it was given. `Layout` takes the widgets' width off the row (`sys.0 - widgets::width()`), and the
@@ -16,7 +16,7 @@ static TEXTS: Mutex<Vec<String>> = Mutex::new(Vec::new());
 static STAMP: Mutex<Option<std::time::SystemTime>> = Mutex::new(None);
 
 fn file() -> Option<PathBuf> {
-    winrust_common::mods::widgets_file()
+    novawin_common::mods::widgets_file()
 }
 
 static OWN: Mutex<Vec<String>> = Mutex::new(Vec::new()); // the built-in ones, left of the mods'
@@ -233,7 +233,7 @@ fn poll_mods() -> bool {
 
 /// At most 6 widgets of at most 40 characters: a mod must not push the tray off the bar.
 fn parse(s: &str) -> Vec<String> {
-    winrust_common::mods::parse_widgets(s)
+    novawin_common::mods::parse_widgets(s)
 }
 
 const PAD: i32 = 10; // inside a pill, each side

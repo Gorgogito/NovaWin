@@ -1,5 +1,5 @@
-//! Standalone WinRust Updater GUI (`WinRust.exe --updater`): no tray icon, launched from Start search or Settings.
-//! Uses a single clean horizontal progress bar (matching WinRust Setup), friendly error messages (including GitHub
+//! Standalone NovaWin Updater GUI (`NovaWin.exe --updater`): no tray icon, launched from Start search or Settings.
+//! Uses a single clean horizontal progress bar (matching NovaWin Setup), friendly error messages (including GitHub
 //! rate limits), shared stale-process detection, and a post-update restart picker so users can choose which apps
 //! to restart (or restart all) to load the new binaries.
 //! Supports `--demo-update` (preview progress & restart without changing disk) and `--apply <ver>` (start right away).
@@ -41,7 +41,7 @@ pub(super) struct State {
     pub(super) checked: Option<u64>,
     pub(super) auto_on: bool,
     pub(super) notify_on: bool,
-    // Single clean progress bar (shown while updating or restarting, matching WinRust Setup).
+    // Single clean progress bar (shown while updating or restarting, matching NovaWin Setup).
     pub(super) prog_active: bool,
     pub(super) prog_label: String,
     pub(super) prog_pct: u8,

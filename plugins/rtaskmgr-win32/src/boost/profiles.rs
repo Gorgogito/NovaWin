@@ -36,7 +36,7 @@ pub(super) const WORK_PROCS: &[ProcSpec] = &[
 ];
 
 fn profile_file() -> PathBuf {
-    program_data().join(r"WinRust\profile.txt")
+    program_data().join(r"NovaWin\profile.txt")
 }
 
 /// Файл профиля: первая строка game/work, дальше `svc|<имя>` (остановлено нами) и `run|<команда>` (закрыто нами).
@@ -169,7 +169,7 @@ pub(super) fn profile_off(donors: &[u32]) -> Result<String, String> {
             launched += 1;
         } else if let Some(exe) = r.strip_prefix('"').and_then(|x| x.split('"').next()) {
             // без донора: программа запускается с обычными правами, но без аргументов
-            launched += winrust_common::launch::program(exe) as usize;
+            launched += novawin_common::launch::program(exe) as usize;
         }
     }
     fs::remove_file(&f).map_err(|e| e.to_string())?;

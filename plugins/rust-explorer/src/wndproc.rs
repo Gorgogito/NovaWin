@@ -9,13 +9,13 @@ pub(crate) unsafe extern "system" fn proc(h: HWND, m: u32, wp: WPARAM, lp: LPARA
             if (wp & 0xffff) != WA_INACTIVE as usize { ui::nav_refresh_pins(); } else { ui::dismiss_tip(); }
         }
         // Explorer can run without topbar. Desktop labels have a separate Windows font.
-        let style_changed = m == winrust_common::style::msg()
+        let style_changed = m == novawin_common::style::msg()
             || (m == WM_SETTINGCHANGE && (wp == SPI_SETNONCLIENTMETRICS as usize || (desk() && wp == SPI_SETICONTITLELOGFONT as usize)));
         let windows_changed = (m == WM_THEMECHANGED || (m == WM_SETTINGCHANGE && wp == 0))
-            && winrust_common::style::refresh_windows_look();
+            && novawin_common::style::refresh_windows_look();
         if style_changed || windows_changed {
-            // the topbar switched the WinRust style or UI font: take it now (the desktop's list keeps its see-through colours)
-            if style_changed { ownstyle::load(); winrust_common::style::reload(); }
+            // the topbar switched the NovaWin style or UI font: take it now (the desktop's list keeps its see-through colours)
+            if style_changed { ownstyle::load(); novawin_common::style::reload(); }
             if desk() {
                 desk_alpha::clear_label_cache();
                 let list = ST.with_borrow(|st| st.list);
@@ -29,12 +29,12 @@ pub(crate) unsafe extern "system" fn proc(h: HWND, m: u32, wp: WPARAM, lp: LPARA
                 InvalidateRect(h, ptr::null(), 1);
             } else {
                 ui::restyle(h);
-                winrust_common::icons::apply(h, 1);
+                novawin_common::icons::apply(h, 1);
             }
             return 0;
         }
-        if m == winrust_common::shortcuts::msg() {
-            winrust_common::shortcuts::reload();
+        if m == novawin_common::shortcuts::msg() {
+            novawin_common::shortcuts::reload();
             return 0;
         }
         match m {
@@ -72,7 +72,7 @@ pub(crate) unsafe extern "system" fn proc(h: HWND, m: u32, wp: WPARAM, lp: LPARA
                 } else if wp == SPI_SETDESKWALLPAPER as usize {
                     follow_wallpaper(h);
                 } else if wp == SPI_SETWORKAREA as usize {
-                    winrust_common::style::reload();
+                    novawin_common::style::reload();
                     let list = ST.with_borrow(|st| st.list);
                     if !list.is_null() {
                         set_desktop_spacing(list);
@@ -144,7 +144,7 @@ pub(crate) unsafe extern "system" fn proc(h: HWND, m: u32, wp: WPARAM, lp: LPARA
                 ui::clear_remote_tab_drag(h);
                 tab_insert(h, slot, dir, true);
                 if IsIconic(h) != 0 { ShowWindow(h, SW_RESTORE); }
-                winrust_common::fg::force(h);
+                novawin_common::fg::force(h);
                 0
             }
             WM_TAB => {
@@ -154,7 +154,7 @@ pub(crate) unsafe extern "system" fn proc(h: HWND, m: u32, wp: WPARAM, lp: LPARA
                     load(h, dir);
                     if let Some(n) = name { select_row(&n); }
                     if IsIconic(h) != 0 { ShowWindow(h, SW_RESTORE); }
-                    winrust_common::fg::force(h); // a plain SetForegroundWindow is refused when the asking app is not in front (#272)
+                    novawin_common::fg::force(h); // a plain SetForegroundWindow is refused when the asking app is not in front (#272)
                 }
                 0
             }
@@ -196,7 +196,7 @@ pub(crate) unsafe extern "system" fn proc(h: HWND, m: u32, wp: WPARAM, lp: LPARA
                     Err(e) => {
                         let header = tf!("Не удалось открыть «{}»", "Couldn't open \u{201C}{}\u{201D}", ja: "「{}」を開けませんでした", pt: "Não foi possível abrir \u{201C}{}\u{201D}", zh: "无法打开「{}」", es: "No se pudo abrir «{}»", de: "„{}“ konnte nicht geöffnet werden", fr: "Impossible d’ouvrir « {} »", tr: "\u{201C}{}\u{201D} açılamadı", tw: "無法開啟「{}」", uk: "Не вдалося відкрити «{}»", p.to_string_lossy());
                         let message = format!("{header}\n\n{e}");
-                        if MessageBoxW(h, w(&message).as_ptr(), w("WinRust Explorer").as_ptr(), MB_RETRYCANCEL | MB_ICONWARNING | MB_DEFBUTTON2) == IDRETRY && wm::NETWORK_NAV.is_live(request) {
+                        if MessageBoxW(h, w(&message).as_ptr(), w("NovaWin Explorer").as_ptr(), MB_RETRYCANCEL | MB_ICONWARNING | MB_DEFBUTTON2) == IDRETRY && wm::NETWORK_NAV.is_live(request) {
                             open_path(h, p);
                         }
                     }
@@ -210,7 +210,7 @@ pub(crate) unsafe extern "system" fn proc(h: HWND, m: u32, wp: WPARAM, lp: LPARA
                 else if let Some(undo) = done.undo { record(undo); }
                 after_job(h);
                 ui::status_dirty(h);
-                if let Some(e) = done.err { MessageBoxW(h, w(&e).as_ptr(), w("WinRust Explorer").as_ptr(), MB_ICONWARNING); }
+                if let Some(e) = done.err { MessageBoxW(h, w(&e).as_ptr(), w("NovaWin Explorer").as_ptr(), MB_ICONWARNING); }
                 if let Some(seq) = done.cut { actions::cut_arrived(seq); }
                 actions::drain_queued(h); // a paste that waited for this job
                 0
@@ -327,12 +327,12 @@ pub(crate) unsafe extern "system" fn proc(h: HWND, m: u32, wp: WPARAM, lp: LPARA
                 desk::context_menu(h, ST.with_borrow(|st| st.list), lp);
                 0
             }
-            winrust_common::touch::WM_GESTURENOTIFY if !desk() => {
-                winrust_common::touch::allow_vertical_pan(h);
+            novawin_common::touch::WM_GESTURENOTIFY if !desk() => {
+                novawin_common::touch::allow_vertical_pan(h);
                 DefWindowProcW(h, m, wp, lp)
             }
-            winrust_common::touch::WM_GESTURE if !desk() => {
-                if let Some(steps) = winrust_common::touch::vertical_pan_steps(h, lp, 24) {
+            novawin_common::touch::WM_GESTURE if !desk() => {
+                if let Some(steps) = novawin_common::touch::vertical_pan_steps(h, lp, 24) {
                     if steps != 0 {
                         let list = ST.with_borrow(|st| st.list);
                         if !list.is_null() {

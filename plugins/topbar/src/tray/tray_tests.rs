@@ -98,7 +98,7 @@ mod tray_cases {
 
     #[test]
     fn dropping_a_hidden_icon_moves_it_without_clicking_or_changing_visibility() {
-        let path = std::env::temp_dir().join(format!("WinRust-overflow-test-{}.txt", std::process::id()));
+        let path = std::env::temp_dir().join(format!("NovaWin-overflow-test-{}.txt", std::process::id()));
         std::fs::write(&path, "offline").unwrap();
         let prior = OVER_ORDER.replace(OverflowOrder::read(path.clone()));
         let prior_all = TEST_SHOW_ALL.replace(Some(false));

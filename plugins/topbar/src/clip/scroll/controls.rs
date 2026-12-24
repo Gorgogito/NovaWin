@@ -49,7 +49,7 @@ unsafe fn failed(hw: HWND, message: &'static str) {
 
 unsafe fn output(hw: HWND, kind: Output) {
     let path = if matches!(kind, Output::Save) {
-        let Some(path) = crate::settings::pick_file(hw, true, "PNG (*.png)\0*.png\0", "png", "WinRust.png") else { return };
+        let Some(path) = crate::settings::pick_file(hw, true, "PNG (*.png)\0*.png\0", "png", "NovaWin.png") else { return };
         Some(path)
     } else { None };
     let Some((bmp, area, screen, h)) = SESSION.with_borrow(|slot| {

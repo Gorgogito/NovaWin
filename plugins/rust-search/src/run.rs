@@ -26,7 +26,7 @@ fn has_scheme(line: &str) -> bool {
 
 /// Run offers elevation for programs, shortcuts and bare command names. No URL handlers.
 pub fn can_admin(file: &str) -> bool {
-    !file.is_empty() && !has_scheme(file) && (!file.contains([':', '/', '\\', '.']) || winrust_common::launch::is_program(file)
+    !file.is_empty() && !has_scheme(file) && (!file.contains([':', '/', '\\', '.']) || novawin_common::launch::is_program(file)
         || file.as_bytes().last_chunk::<4>().is_some_and(|ext| ext.eq_ignore_ascii_case(b".lnk")))
 }
 
@@ -70,7 +70,7 @@ pub fn expand(s: &str) -> String {
 
 fn history_file() -> Option<PathBuf> {
     // per user (it is what this person typed), not the shared ProgramData
-    std::env::var_os("LOCALAPPDATA").map(|p| PathBuf::from(p).join("WinRust").join("run-history.txt"))
+    std::env::var_os("LOCALAPPDATA").map(|p| PathBuf::from(p).join("NovaWin").join("run-history.txt"))
 }
 
 pub fn history() -> Vec<String> {
@@ -196,7 +196,7 @@ mod tests {
 
     #[test]
     fn missing_commands_match_only_whole_app_names() {
-        use winrust_common::apps::App;
+        use novawin_common::apps::App;
         let mut apps = vec![App::new("My App", "pkg!App"), App::shortcut(r"C:\Menu\Éditor.lnk")];
         assert_eq!(app_row(" my APP ", &apps), Some(apps[0].row.clone()));
         assert_eq!(app_row("éditor", &apps), Some(apps[1].row.clone()));

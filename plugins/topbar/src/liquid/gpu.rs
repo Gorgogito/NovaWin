@@ -48,7 +48,7 @@ pub(crate) fn warm() {
             }
         }
         let _reset = Reset(mine);
-        if winrust_common::vulkan::crashed() {
+        if novawin_common::vulkan::crashed() {
             rust_glass::avoid_vulkan();
         }
         if unsafe { cards() } == 1 {

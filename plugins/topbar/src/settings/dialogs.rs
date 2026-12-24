@@ -29,7 +29,7 @@ pub(crate) unsafe fn ask_color(owner: HWND, now: u32) -> Option<u32> {
 
 /// A file to save the looks to (`save`) or to read them from, the usual save/open dialog; None when cancelled.
 unsafe fn ask_look_file(save: bool) -> Option<String> {
-    pick_file(WIN.get(), save, "Text (*.txt)\0*.txt\0All files (*.*)\0*.*\0", "txt", "WinRust looks.txt")
+    pick_file(WIN.get(), save, "Text (*.txt)\0*.txt\0All files (*.*)\0*.*\0", "txt", "NovaWin looks.txt")
 }
 
 pub(crate) unsafe fn pick_file(owner: HWND, save: bool, filter_text: &str, extension: &str, default: &str) -> Option<String> {

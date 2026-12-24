@@ -10,7 +10,7 @@ use crate::gui::*;
 use history::{history, line, now, split_open};
 use std::io::Write;
 use toast::toast;
-use winrust_common::{quiet, t};
+use novawin_common::{quiet, t};
 
 pub fn run(args: &[String]) {
     let Some(title) = args.first() else {

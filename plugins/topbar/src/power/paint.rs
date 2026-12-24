@@ -70,7 +70,7 @@ unsafe fn navigation_font(cell: RECT, fallback: HFONT) -> HFONT {
     thread_local! {
         static NAV_FONTS: Cell<[(u64, HFONT); 3]> = const { Cell::new([(0, null_mut()); 3]) };
     }
-    let face = winrust_common::style::icon_face();
+    let face = novawin_common::style::icon_face();
     let key = key_of((px, face));
     let cache = NAV_FONTS.get();
     if let Some((_, font)) = cache.iter().find(|(k, _)| *k == key) { return *font; }

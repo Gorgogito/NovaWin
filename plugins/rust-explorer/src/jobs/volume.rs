@@ -3,7 +3,7 @@ use super::copy::{Copied, copy_now};
 use super::walk::{JobError, JobProduct, spawn};
 use crate::exact as fs;
 use std::{path::{Path, PathBuf}, sync::{atomic::{AtomicU8, AtomicU32, Ordering::Relaxed}}};
-use winrust_common::{t};
+use novawin_common::{t};
 use crate::in_use;
 use crate::undo::UndoAction;
 

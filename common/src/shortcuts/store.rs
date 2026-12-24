@@ -17,15 +17,15 @@ fn now_ms() -> u64 {
 }
 
 pub fn file() -> Option<PathBuf> {
-    if let Some(p) = std::env::var_os("WINRUST_SHORTCUTS") {
+    if let Some(p) = std::env::var_os("NOVAWIN_SHORTCUTS") {
         return Some(p.into());
     }
     let base = std::env::var_os("APPDATA").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(crate::launch::program_data_dir()));
-    Some(base.join("WinRust").join("shortcuts.txt"))
+    Some(base.join("NovaWin").join("shortcuts.txt"))
 }
 
 fn legacy_launcher_file() -> Option<PathBuf> {
-    if std::env::var_os("WINRUST_SHORTCUTS").is_some() {
+    if std::env::var_os("NOVAWIN_SHORTCUTS").is_some() {
         return None;
     }
     std::env::var_os("APPDATA").map(|p| PathBuf::from(p).join("launcher-hotkey.txt"))
@@ -112,7 +112,7 @@ pub fn msg() -> u32 {
     static M: AtomicU32 = AtomicU32::new(0);
     match M.load(Relaxed) {
         0 => {
-            let n: Vec<u16> = "WinRustShortcutsChanged\0".encode_utf16().collect();
+            let n: Vec<u16> = "NovaWinShortcutsChanged\0".encode_utf16().collect();
             let m = unsafe { RegisterWindowMessageW(n.as_ptr()) };
             M.store(m, Relaxed);
             m

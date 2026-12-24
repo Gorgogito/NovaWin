@@ -1,4 +1,4 @@
-//! WinRust menu drawing on top of native, keyboard-accessible popup menus. Desktop item menus reuse it
+//! NovaWin menu drawing on top of native, keyboard-accessible popup menus. Desktop item menus reuse it
 //! without replacing Shell command IDs or taking over extension-owned items and submenus.
 #![allow(unsafe_op_in_unsafe_fn)]
 use crate::ui::pal;

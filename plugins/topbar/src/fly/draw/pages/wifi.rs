@@ -126,7 +126,7 @@ pub(in crate::fly::draw) unsafe fn paint_wifi(dc: HDC, k: Kind, w: i32, f_txt: H
                 for (i, n) in nets.iter().enumerate() {
                     let rc = rs[i].0;
                     // rows fade in one after another when the panel opens (all there at once with animation effects off)
-                    let t = if winrust_common::motion::enabled() { ease(((age - 40.0 * i as f32) / 220.0).clamp(0.0, 1.0)) } else { 1.0 };
+                    let t = if novawin_common::motion::enabled() { ease(((age - 40.0 * i as f32) / 220.0).clamp(0.0, 1.0)) } else { 1.0 };
                     if t < 1.0 {
                         BUSY.set(true);
                     }
@@ -224,7 +224,7 @@ pub(in crate::fly::draw) unsafe fn paint_wifi(dc: HDC, k: Kind, w: i32, f_txt: H
         // the right-click menu unfolds downward from where it was opened (drawn whole with animation effects off)
         if let Some((ssid, ag, mx, my, t0)) = CTX.with_borrow(|c| c.clone()) {
             let items = ctx_items(&ssid, &ag);
-            let t = if winrust_common::motion::enabled() { ease((now_ms().saturating_sub(t0) as f32 / 150.0).min(1.0)) } else { 1.0 };
+            let t = if novawin_common::motion::enabled() { ease((now_ms().saturating_sub(t0) as f32 / 150.0).min(1.0)) } else { 1.0 };
             if t < 1.0 {
                 BUSY.set(true);
             }

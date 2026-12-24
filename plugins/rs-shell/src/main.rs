@@ -6,10 +6,10 @@
 // rs-shell --overlay    run NEXT TO explorer.exe (it stays the shell): topbar + desktop + keep the bar alive. Started at logon by the "rs-overlay" scheduled task (HKCU Run as the fallback).
 // Put it next to topbar.exe. Recovery from a black screen: Ctrl+Alt+Del -> Task Manager -> run explorer.exe,
 // then `rs-shell --disable`; or sign in as another admin and run `reg delete` on the key printed by --enable.
-// Also: starts `rust-explorer.exe --desktop` (desktop icons), Win+D = show desktop / bring the windows back (winrust-common),
+// Also: starts `rust-explorer.exe --desktop` (desktop icons), Win+D = show desktop / bring the windows back (novawin-common),
 // Win+E = file manager (rust-explorer.exe if next to us). Put rust-explorer.exe next to rs-shell.exe.
 // shortcuts: Win+D only minimizes ordinary top-level windows (no per-monitor / virtual-desktop logic),
-// Run .exe entries are started directly via winrust_common::launch::new_instance (CreateProcessW / ShellExecuteW; Task Manager's disabled list in StartupApproved is honoured; no
+// Run .exe entries are started directly via novawin_common::launch::new_instance (CreateProcessW / ShellExecuteW; Task Manager's disabled list in StartupApproved is honoured; no
 // RunOnce, no startup-delay rules), topbar's "open" still shells out to explorer.exe for /select; upgrade when those matter.
 mod autostart;
 mod lnk;
@@ -22,7 +22,7 @@ use autostart::{autostart, night_light_cmd, split_exe_command, startup_run};
 use overlay::{DesktopPolicy, bootstrap, overlay, replace_on};
 use shell::{find_exe, run_shell};
 use std::{os::windows::process::CommandExt, process::Command};
-use winrust_common::{reg, startup};
+use novawin_common::{reg, startup};
 
 const WINLOGON: &str = r"HKCU\Software\Microsoft\Windows NT\CurrentVersion\Winlogon";
 pub(crate) const NO_WINDOW: u32 = 0x0800_0000;
@@ -42,37 +42,37 @@ fn reg(args: &[&str]) -> Option<String> {
 
 
 fn main() {
-    let a: Vec<String> = winrust_common::launch::args().skip(1).collect();
+    let a: Vec<String> = novawin_common::launch::args().skip(1).collect();
     let code = match a.iter().map(String::as_str).collect::<Vec<_>>().as_slice() {
         [] => { if !bootstrap() { run_shell(); } 0 }
         ["--overlay"] => { overlay(); 0 }
         ["--dry-run"] => {
-            println!("{}", winrust_common::tf!("desktop policy: {:?}", "desktop policy: {:?}", tw: "桌面原則：{:?}", uk: "політика робочого столу: {:?}", es: "política del escritorio: {:?}", DesktopPolicy::new(replace_on(), reg::get_dword(r"HKCU\Software\rs-shell", "NativeDesktop") == Some(1))));
-            println!("{}", winrust_common::tf!("wallpaper: {:?}", "wallpaper: {:?}", tw: "桌布：{:?}", uk: "шпалери: {:?}", es: "fondo de pantalla: {:?}", reg::get_text(r"HKCU\Control Panel\Desktop", "WallPaper")));
-            autostart().iter().for_each(|c| println!("{}", winrust_common::tf!("autostart: {c}", "autostart: {c}", tw: "自動啟動：{c}", uk: "autostart: {c}", es: "inicio automático: {c}")));
+            println!("{}", novawin_common::tf!("desktop policy: {:?}", "desktop policy: {:?}", tw: "桌面原則：{:?}", uk: "політика робочого столу: {:?}", es: "política del escritorio: {:?}", DesktopPolicy::new(replace_on(), reg::get_dword(r"HKCU\Software\rs-shell", "NativeDesktop") == Some(1))));
+            println!("{}", novawin_common::tf!("wallpaper: {:?}", "wallpaper: {:?}", tw: "桌布：{:?}", uk: "шпалери: {:?}", es: "fondo de pantalla: {:?}", reg::get_text(r"HKCU\Control Panel\Desktop", "WallPaper")));
+            autostart().iter().for_each(|c| println!("{}", novawin_common::tf!("autostart: {c}", "autostart: {c}", tw: "自動啟動：{c}", uk: "autostart: {c}", es: "inicio automático: {c}")));
             let night = night_light_cmd(&reg::values(&format!(r"HKCU\{}", startup::RUN_KEY)), &reg::values(&startup::Scope::HkcuRun.approved_path()));
-            println!("{}", winrust_common::tf!("night light (started by the overlay): {:?}", "night light (started by the overlay): {:?}", tw: "夜間光線（由浮動介面啟動）：{:?}", uk: "нічне світло (запущено оверлеєм): {:?}", es: "luz nocturna (iniciada por el overlay): {:?}", night.as_deref().and_then(split_exe_command)));
-            println!("{}", winrust_common::tf!("topbar: {} ({})", "topbar: {} ({})", tw: "工作列：{}（{}）", uk: "topbar: {} ({})", es: "topbar: {} ({})", find_exe("topbar.exe").display(), if find_exe("topbar.exe").exists() { winrust_common::t!("found", "found", tw: "已找到", uk: "знайдено", es: "encontrado") } else { winrust_common::t!("MISSING", "MISSING", tw: "找不到", uk: "ВІДСУТНІЙ", es: "FALTA") }));
-            println!("{}", winrust_common::tf!("explorer ran this session's autostart: {}", "explorer ran this session's autostart: {}", tw: "檔案總管已執行本次登入的自動啟動項目：{}", uk: "explorer запустив автозапуск цього сеансу: {}", es: "explorer ejecutó el inicio automático de esta sesión: {}", startup_run()));
+            println!("{}", novawin_common::tf!("night light (started by the overlay): {:?}", "night light (started by the overlay): {:?}", tw: "夜間光線（由浮動介面啟動）：{:?}", uk: "нічне світло (запущено оверлеєм): {:?}", es: "luz nocturna (iniciada por el overlay): {:?}", night.as_deref().and_then(split_exe_command)));
+            println!("{}", novawin_common::tf!("topbar: {} ({})", "topbar: {} ({})", tw: "工作列：{}（{}）", uk: "topbar: {} ({})", es: "topbar: {} ({})", find_exe("topbar.exe").display(), if find_exe("topbar.exe").exists() { novawin_common::t!("found", "found", tw: "已找到", uk: "знайдено", es: "encontrado") } else { novawin_common::t!("MISSING", "MISSING", tw: "找不到", uk: "ВІДСУТНІЙ", es: "FALTA") }));
+            println!("{}", novawin_common::tf!("explorer ran this session's autostart: {}", "explorer ran this session's autostart: {}", tw: "檔案總管已執行本次登入的自動啟動項目：{}", uk: "explorer запустив автозапуск цього сеансу: {}", es: "explorer ejecutó el inicio automático de esta sesión: {}", startup_run()));
             0
         }
         ["--enable"] => {
             let exe = std::env::current_exe().unwrap_or_default();
             if !find_exe("topbar.exe").exists() {
-                eprintln!("{}", winrust_common::tf!("refusing: topbar.exe is not next to {} (no bar = no way to launch anything)", "refusing: topbar.exe is not next to {} (no bar = no way to launch anything)", tw: "無法啟用：在 {} 所在的資料夾中找不到 topbar.exe。若沒有工作列，就無法啟動程式。", uk: "відхилено: topbar.exe не знайдено поруч із {} (без панелі неможливо нічого запустити)", es: "rechazado: topbar.exe no está junto a {} (sin barra no hay forma de iniciar nada)", exe.display()));
+                eprintln!("{}", novawin_common::tf!("refusing: topbar.exe is not next to {} (no bar = no way to launch anything)", "refusing: topbar.exe is not next to {} (no bar = no way to launch anything)", tw: "無法啟用：在 {} 所在的資料夾中找不到 topbar.exe。若沒有工作列，就無法啟動程式。", uk: "відхилено: topbar.exe не знайдено поруч із {} (без панелі неможливо нічого запустити)", es: "rechazado: topbar.exe no está junto a {} (sin barra no hay forma de iniciar nada)", exe.display()));
                 1
             } else if reg(&["add", WINLOGON, "/v", "Shell", "/t", "REG_SZ", "/d", &exe.to_string_lossy(), "/f"]).is_some() {
-                println!("{}", winrust_common::tf!("done: you get rs-shell instead of explorer at the next sign-in.\nundo: rs-shell --disable   (or: reg delete \"{WINLOGON}\" /v Shell /f)", "done: you get rs-shell instead of explorer at the next sign-in.\nundo: rs-shell --disable   (or: reg delete \"{WINLOGON}\" /v Shell /f)", tw: "已完成。下次登入時，將以 rs-shell 取代檔案總管。\n若要還原，請執行 rs-shell --disable（或 reg delete \"{WINLOGON}\" /v Shell /f）", uk: "готово: під час наступного входу замість explorer запуститься rs-shell.\nскасувати: rs-shell --disable   (або: reg delete \"{WINLOGON}\" /v Shell /f)", es: "hecho: al iniciar sesión la próxima vez tendrás rs-shell en lugar de explorer.\ndeshacer: rs-shell --disable   (o: reg delete \"{WINLOGON}\" /v Shell /f)"));
+                println!("{}", novawin_common::tf!("done: you get rs-shell instead of explorer at the next sign-in.\nundo: rs-shell --disable   (or: reg delete \"{WINLOGON}\" /v Shell /f)", "done: you get rs-shell instead of explorer at the next sign-in.\nundo: rs-shell --disable   (or: reg delete \"{WINLOGON}\" /v Shell /f)", tw: "已完成。下次登入時，將以 rs-shell 取代檔案總管。\n若要還原，請執行 rs-shell --disable（或 reg delete \"{WINLOGON}\" /v Shell /f）", uk: "готово: під час наступного входу замість explorer запуститься rs-shell.\nскасувати: rs-shell --disable   (або: reg delete \"{WINLOGON}\" /v Shell /f)", es: "hecho: al iniciar sesión la próxima vez tendrás rs-shell en lugar de explorer.\ndeshacer: rs-shell --disable   (o: reg delete \"{WINLOGON}\" /v Shell /f)"));
                 0
-            } else { eprintln!("{}", winrust_common::t!("reg add failed", "reg add failed", tw: "reg add 執行失敗", uk: "помилка reg add", es: "reg add falló")); 1 }
+            } else { eprintln!("{}", novawin_common::t!("reg add failed", "reg add failed", tw: "reg add 執行失敗", uk: "помилка reg add", es: "reg add falló")); 1 }
         }
         ["--disable"] => {
             // deleting a value that is not there is fine too
             let _ = reg(&["delete", WINLOGON, "/v", "Shell", "/f"]);
-            println!("{}", winrust_common::t!("done: normal shell at the next sign-in", "done: normal shell at the next sign-in", tw: "已完成。下次登入時會還原 Windows 原有的桌面介面。", uk: "готово: звичайна оболонка під час наступного входу", es: "hecho: shell normal al iniciar sesión la próxima vez"));
+            println!("{}", novawin_common::t!("done: normal shell at the next sign-in", "done: normal shell at the next sign-in", tw: "已完成。下次登入時會還原 Windows 原有的桌面介面。", uk: "готово: звичайна оболонка під час наступного входу", es: "hecho: shell normal al iniciar sesión la próxima vez"));
             0
         }
-        _ => { eprintln!("{}", winrust_common::t!("usage: rs-shell [--enable | --disable | --dry-run]", "usage: rs-shell [--enable | --disable | --dry-run]", tw: "用法：rs-shell [--enable | --disable | --dry-run]", uk: "використання: rs-shell [--enable | --disable | --dry-run]", es: "uso: rs-shell [--enable | --disable | --dry-run]")); 2 }
+        _ => { eprintln!("{}", novawin_common::t!("usage: rs-shell [--enable | --disable | --dry-run]", "usage: rs-shell [--enable | --disable | --dry-run]", tw: "用法：rs-shell [--enable | --disable | --dry-run]", uk: "використання: rs-shell [--enable | --disable | --dry-run]", es: "uso: rs-shell [--enable | --disable | --dry-run]")); 2 }
     };
     std::process::exit(code);
 }
@@ -83,7 +83,7 @@ mod tests {
 
     #[test]
     fn finds_rust_explorer_next_to_shell_then_program_files_folders() {
-        let base = std::env::temp_dir().join(format!("winrust-find-explorer-{}", std::process::id()));
+        let base = std::env::temp_dir().join(format!("novawin-find-explorer-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&base);
         let (own, pf) = (base.join("own"), base.join("pf"));
         let (rx_dir, top_dir) = (pf.join("rust-explorer"), pf.join("topbar"));
@@ -221,12 +221,12 @@ mod tests {
     #[test]
     fn night_light_entry_only_when_on() {
         let utf16 = |s: &str| s.encode_utf16().flat_map(u16::to_le_bytes).chain([0, 0]).collect::<Vec<u8>>();
-        let run = vec![("Steam".to_string(), 1, utf16("x")), ("WinRustNightLight".to_string(), 1, utf16("\"C:\\Program Files\\rust-settings\\rust-settings.exe\" --nightlight"))];
+        let run = vec![("Steam".to_string(), 1, utf16("x")), ("NovaWinNightLight".to_string(), 1, utf16("\"C:\\Program Files\\rust-settings\\rust-settings.exe\" --nightlight"))];
         let c = night_light_cmd(&run, &[]).expect("entry found");
         assert_eq!(split_exe_command(&c), Some((r"C:\Program Files\rust-settings\rust-settings.exe".to_string(), "--nightlight".to_string())));
-        let off = vec![("WinRustNightLight".to_string(), 3, vec![3, 0, 0, 0])];
+        let off = vec![("NovaWinNightLight".to_string(), 3, vec![3, 0, 0, 0])];
         assert_eq!(night_light_cmd(&run, &off), None, "turned off in Task Manager");
-        let empty = vec![("WinRustNightLight".to_string(), 1, vec![0, 0])];
+        let empty = vec![("NovaWinNightLight".to_string(), 1, vec![0, 0])];
         assert_eq!(night_light_cmd(&empty, &[]), None, "filter off: the value is empty");
     }
 

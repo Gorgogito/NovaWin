@@ -782,7 +782,7 @@ name = "debloat"
 version = "0.1.0"
 dependencies = [
  "embed-resource",
- "winrust-common",
+ "novawin-common",
 ]
 
 [[package]]
@@ -1606,6 +1606,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "novawin-common"
+version = "0.1.0"
+dependencies = [
+ "miniz_oxide 0.9.1",
+ "sha2 0.10.9",
+ "windows",
+ "windows-core",
+ "windows-sys 0.61.2",
+ "zip",
+]
+
+[[package]]
+name = "novawin-picker"
+version = "0.1.0"
+dependencies = [
+ "novawin-common",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "novawin-sign"
+version = "0.1.0"
+dependencies = [
+ "ed25519-dalek",
+ "getrandom 0.2.17",
+]
+
+[[package]]
 name = "ntapi"
 version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2002,9 +2030,9 @@ version = "0.1.0"
 dependencies = [
  "embed-resource",
  "image",
+ "novawin-common",
  "rust-glass",
  "windows-sys 0.61.2",
- "winrust-common",
 ]
 
 [[package]]
@@ -2090,9 +2118,9 @@ name = "photoview"
 version = "0.1.0"
 dependencies = [
  "embed-resource",
+ "novawin-common",
  "windows",
  "windows-sys 0.61.2",
- "winrust-common",
 ]
 
 [[package]]
@@ -2156,10 +2184,10 @@ version = "0.8.9"
 dependencies = [
  "ed25519-dalek",
  "embed-resource",
+ "novawin-common",
  "sha2 0.10.9",
  "windows",
  "windows-sys 0.61.2",
- "winrust-common",
 ]
 
 [[package]]
@@ -2251,7 +2279,7 @@ name = "purge"
 version = "0.1.0"
 dependencies = [
  "embed-resource",
- "winrust-common",
+ "novawin-common",
 ]
 
 [[package]]
@@ -2383,8 +2411,8 @@ name = "reshell"
 version = "0.1.0"
 dependencies = [
  "embed-resource",
+ "novawin-common",
  "windows-sys 0.61.2",
- "winrust-common",
 ]
 
 [[package]]
@@ -2401,8 +2429,8 @@ name = "rs-du"
 version = "0.1.0"
 dependencies = [
  "embed-resource",
+ "novawin-common",
  "windows-sys 0.61.2",
- "winrust-common",
 ]
 
 [[package]]
@@ -2410,18 +2438,18 @@ name = "rs-shell"
 version = "0.1.0"
 dependencies = [
  "embed-resource",
+ "novawin-common",
  "windows-sys 0.61.2",
- "winrust-common",
 ]
 
 [[package]]
 name = "rs-wallpaper"
 version = "0.1.0"
 dependencies = [
+ "novawin-common",
  "windows",
  "windows-core",
  "windows-sys 0.61.2",
- "winrust-common",
 ]
 
 [[package]]
@@ -2430,11 +2458,11 @@ version = "0.1.0"
 dependencies = [
  "embed-resource",
  "native-windows-gui",
+ "novawin-common",
+ "novawin-picker",
  "sysinfo",
  "winapi",
  "windows-sys 0.61.2",
- "winrust-common",
- "winrust-picker",
 ]
 
 [[package]]
@@ -2442,12 +2470,12 @@ name = "rust-explorer"
 version = "0.1.0"
 dependencies = [
  "embed-resource",
+ "novawin-common",
+ "novawin-picker",
  "sevenz-rust2",
  "windows",
  "windows-core",
  "windows-sys 0.61.2",
- "winrust-common",
- "winrust-picker",
  "zip",
 ]
 
@@ -2473,10 +2501,10 @@ name = "rust-settings"
 version = "0.1.0"
 dependencies = [
  "embed-resource",
+ "novawin-common",
+ "novawin-picker",
  "windows",
  "windows-sys 0.61.2",
- "winrust-common",
- "winrust-picker",
 ]
 
 [[package]]
@@ -2484,8 +2512,8 @@ name = "rust-shortcuts"
 version = "0.1.0"
 dependencies = [
  "embed-resource",
+ "novawin-common",
  "windows-sys 0.61.2",
- "winrust-common",
 ]
 
 [[package]]
@@ -3048,12 +3076,12 @@ version = "0.1.0"
 dependencies = [
  "embed-resource",
  "image-webp",
+ "novawin-common",
  "pinyin",
  "rust-glass",
  "windows",
  "windows-core",
  "windows-sys 0.61.2",
- "winrust-common",
 ]
 
 [[package]]
@@ -3854,42 +3882,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "winrust-common"
-version = "0.1.0"
-dependencies = [
- "miniz_oxide 0.9.1",
- "sha2 0.10.9",
- "windows",
- "windows-core",
- "windows-sys 0.61.2",
- "zip",
-]
-
-[[package]]
-name = "winrust-picker"
-version = "0.1.0"
-dependencies = [
- "windows-sys 0.61.2",
- "winrust-common",
-]
-
-[[package]]
-name = "winrust-sign"
-version = "0.1.0"
-dependencies = [
- "ed25519-dalek",
- "getrandom 0.2.17",
-]
-
-[[package]]
 name = "wintools"
 version = "0.1.0"
 dependencies = [
  "embed-resource",
+ "novawin-common",
+ "novawin-picker",
  "windows",
  "windows-sys 0.61.2",
- "winrust-common",
- "winrust-picker",
 ]
 
 [[package]]
@@ -3897,8 +3897,8 @@ name = "wiztree"
 version = "0.1.0"
 dependencies = [
  "embed-resource",
+ "novawin-common",
  "windows-sys 0.61.2",
- "winrust-common",
 ]
 
 [[package]]

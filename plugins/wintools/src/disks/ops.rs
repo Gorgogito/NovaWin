@@ -8,7 +8,7 @@ use windows_sys::Win32::{
     },
     UI::Shell::{SHFMT_ERROR, SHFMT_ID_DEFAULT, SHFMT_NOFORMAT, SHFormatDrive, ShellExecuteW},
 };
-use winrust_common::{t, tf};
+use novawin_common::{t, tf};
 
 pub(super) fn denied(h: HWND) {
     let e = std::io::Error::last_os_error();
@@ -110,7 +110,7 @@ pub(super) fn still_there(h: HWND, v: &Volume) -> bool {
 }
 
 pub(super) fn typed_letter(h: HWND, what: &str, letter: char) -> bool {
-    let ask = tf!("{what} Введите {letter}, чтобы подтвердить", "{what} Type {letter} to confirm", tw: "{what} 請輸入 {letter} 以確認", uk: "{what} Введіть {letter}, щоб підтвердити", es: "{what} Escriba {letter} para confirmar");
+    let ask = tf!("{what} Введите {letter}, чтобы подтвердить", "{what} Type {letter} to confirm", tw: "{what} 請輸入 {letter} 以確認", uk: "{what} Введіть {letter}, щоб підтвердити", es: "{what} Escribe {letter} para confirmar");
     prompt(h, &ask, "").is_some_and(|s| s.trim().eq_ignore_ascii_case(&letter.to_string()))
 }
 
@@ -173,7 +173,7 @@ pub(super) fn resize(h: HWND) {
 pub(super) fn create(h: HWND) {
     let row = selected(list_h());
     let Some(n) = HEADS.with_borrow(|v| v.iter().find(|d| Some(d.0) == row).map(|d| d.1)) else {
-        return info(h, t!("Выберите строку диска", "Select a disk line", tw: "請選擇磁碟列", uk: "Виберіть рядок диска", es: "Seleccione una línea de disco"));
+        return info(h, t!("Выберите строку диска", "Select a disk line", tw: "請選擇磁碟列", uk: "Виберіть рядок диска", es: "Selecciona una línea de disco"));
     };
     let Some(s) = prompt(h, t!("Размер в гигабайтах (пусто — всё свободное)", "Size in gigabytes (empty = all free space)", tw: "大小 (GB，留空代表使用全部可用空間)", uk: "Розмір у гігабайтах (порожньо — усе вільне)", es: "Tamaño en gigabytes (vacío = todo el espacio libre)"), "") else { return };
     let size = if s.trim().is_empty() {

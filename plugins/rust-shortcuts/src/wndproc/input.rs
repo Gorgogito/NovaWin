@@ -10,7 +10,7 @@ use windows_sys::Win32::{
     Graphics::Gdi::InvalidateRect,
     UI::{Input::KeyboardAndMouse::*, WindowsAndMessaging::*},
 };
-use winrust_common::shortcuts as sc;
+use novawin_common::shortcuts as sc;
 
 pub(super) unsafe fn on_lbutton_up(hwnd: HWND, lp: LPARAM) -> LRESULT {
             let (x, y) = ((lp & 0xFFFF) as i16 as i32, ((lp >> 16) & 0xFFFF) as i16 as i32);

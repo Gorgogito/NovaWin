@@ -209,7 +209,7 @@ pub(super) unsafe fn paint(mem: HDC, a: &App, t: &Theme, ch: i32, searching: boo
         ink.body(12.0, t!("Обзор системы", "System overview", ja: "システムの概要", pt: "Visão geral do sistema", zh: "系统概览", cs: "Přehled systému", es: "Resumen del sistema", de: "Systemübersicht", fr: "Vue d’ensemble", tr: "Sisteme genel bakış", tw: "系統概觀", ko: "시스템 개요", uk: "Огляд системи"), RECT { left: tx, top: lg.top + p(28), right: lg.right - p(8), bottom: lg.top + p(47) }, t.dim, DT_LEFT);
         ink.icon(14.0, "\u{E721}", RECT { right: sp.left + p(32), ..sp }, t.dim, DT_CENTER);
         if !searching {
-            ink.body(13.5, t!("Поиск настроек", "Search settings", ja: "設定を検索", pt: "Buscar configurações", zh: "搜索设置", cs: "Hledat v nastavení", es: "Buscar ajustes", de: "Einstellungen suchen", fr: "Rechercher", tr: "Ayarlarda ara", tw: "搜尋設定", ko: "설정 검색", uk: "Пошук налаштувань"), RECT { left: sp.left + p(34), right: sp.right - p(54), ..sp }, t.dim, DT_LEFT);
+            ink.body(13.5, t!("Поиск настроек", "Search settings", ja: "設定を検索", pt: "Buscar configurações", zh: "搜索设置", cs: "Hledat v nastavení", es: "Buscar en la configuración", de: "Einstellungen suchen", fr: "Rechercher", tr: "Ayarlarda ara", tw: "搜尋設定", ko: "설정 검색", uk: "Пошук налаштувань"), RECT { left: sp.left + p(34), right: sp.right - p(54), ..sp }, t.dim, DT_LEFT);
             ink.body(12.0, "Ctrl+K", RECT { right: sp.right - p(12), ..sp }, t.dim, DT_RIGHT);
         }
         let user = user_name();
@@ -232,7 +232,7 @@ pub(super) unsafe fn paint(mem: HDC, a: &App, t: &Theme, ch: i32, searching: boo
             }
             for (i, b, w) in &badges {
                 match b {
-                    overview::Badge::Good(_) => glass::fill_rounded_on(g, pill(*i, *w), winrust_common::style::GOOD, 0.18, rd(20)),
+                    overview::Badge::Good(_) => glass::fill_rounded_on(g, pill(*i, *w), novawin_common::style::GOOD, 0.18, rd(20)),
                     overview::Badge::Plain(_) => glass::fill_rounded_on(g, pill(*i, *w), t.fg, 0.12, rd(20)),
                     _ => {}
                 }
@@ -252,7 +252,7 @@ pub(super) unsafe fn paint(mem: HDC, a: &App, t: &Theme, ch: i32, searching: boo
                 overview::Badge::Good(s) => ink.body(12.0, s, r, good(t), DT_CENTER),
                 overview::Badge::Plain(s) => ink.body(12.0, s, r, mix(t.dim, t.fg, 0.5), DT_CENTER),
                 overview::Badge::Ok => ink.icon(14.0, "\u{E73E}", r, good(t), DT_CENTER),
-                overview::Badge::Warn => ink.icon(14.0, "\u{E7BA}", r, winrust_common::style::WARN, DT_CENTER),
+                overview::Badge::Warn => ink.icon(14.0, "\u{E7BA}", r, novawin_common::style::WARN, DT_CENTER),
             }
         }
         if list.is_empty() {
@@ -265,7 +265,7 @@ pub(super) unsafe fn paint(mem: HDC, a: &App, t: &Theme, ch: i32, searching: boo
 
 /// The green of "all is well" as text: darker on a light background.
 pub(super) fn good(t: &Theme) -> u32 {
-    if t.light { rgb(20, 128, 54) } else { mix(winrust_common::style::GOOD, rgb(255, 255, 255), 0.25) }
+    if t.light { rgb(20, 128, 54) } else { mix(novawin_common::style::GOOD, rgb(255, 255, 255), 0.25) }
 }
 
 #[cfg(test)]

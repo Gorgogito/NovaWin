@@ -5,15 +5,15 @@ use crate::*;
 // item 4 is "Add to Start" / "Remove from Start", item 5 "Pin to top of search" / "Unpin from search" (labels picked when drawing)
 pub(crate) fn menu_labels() -> [&'static str; 9] {
     [
-        winrust_common::t!("Открыть", "Open", ja: "開く", pt: "Abrir", zh: "打开", es: "Abrir", de: "Öffnen", fr: "Ouvrir", tr: "Aç", tw: "開啟", ko: "열기", uk: "Відкрити"),
-        winrust_common::t!("Запуск от имени администратора", "Run as administrator", ja: "管理者として実行", pt: "Executar como administrador", zh: "以管理员身份运行", es: "Ejecutar como administrador", de: "Als Administrator ausführen", fr: "Exécuter en tant qu’administrateur", tr: "Yönetici olarak çalıştır", tw: "以系統管理員身分執行", ko: "관리자 권한으로 실행", uk: "Запуск від імені адміністратора"),
-        winrust_common::t!("Показать в папке", "Show in folder", ja: "フォルダーで表示", pt: "Mostrar na pasta", zh: "在文件夹中显示", es: "Mostrar en la carpeta", de: "Im Ordner anzeigen", fr: "Afficher dans le dossier", tr: "Klasörde göster", tw: "在資料夾中顯示", ko: "폴더에서 보기", uk: "Показати в теці"),
-        winrust_common::t!("Копировать как путь", "Copy as path", ja: "パスとしてコピー", pt: "Copiar como caminho", zh: "复制文件地址", es: "Copiar como ruta", de: "Als Pfad kopieren", fr: "Copier en tant que chemin d’accès", tr: "Yol olarak kopyala", tw: "複製為路徑", ko: "경로로 복사", uk: "Копіювати як шлях"),
-        winrust_common::t!("Добавить в Пуск", "Add to Start", ja: "スタートに追加", pt: "Adicionar ao Iniciar", zh: "添加到开始菜单", es: "Agregar a Inicio", de: "Zu Start hinzufügen", fr: "Ajouter à Démarrer", tr: "Başlat'a ekle", tw: "新增至開始功能表", ko: "시작 메뉴에 추가", uk: "Додати до Пуску"),
-        winrust_common::t!("Закрепить вверху поиска", "Pin to top of search", ja: "検索の先頭にピン留め", pt: "Fixar no topo da busca", zh: "在搜索中置顶", es: "Fijar al principio de la búsqueda", de: "In der Suche oben anheften", fr: "Épingler en haut de la recherche", tr: "Aramada en üste sabitle", tw: "在搜尋中置頂", ko: "검색 결과 맨 위에 고정", uk: "Закріпити вгорі пошуку"),
-        winrust_common::t!("Переименовать", "Rename", ja: "名前の変更", pt: "Renomear", zh: "重命名", es: "Cambiar nombre", de: "Umbenennen", fr: "Renommer", tr: "Yeniden adlandır", tw: "重新命名", ko: "이름 바꾸기", uk: "Перейменувати"),
-        winrust_common::t!("В корзину", "Move to Recycle Bin", ja: "ごみ箱に移動", pt: "Mover para a Lixeira", zh: "移动到回收站", es: "Mover a la Papelera de reciclaje", de: "In den Papierkorb verschieben", fr: "Déplacer vers la Corbeille", tr: "Geri Dönüşüm Kutusu'na taşı", tw: "移至資源回收筒", ko: "휴지통으로 이동", uk: "У Кошик"),
-        winrust_common::t!("Удалить навсегда и очистить реестр", "Delete forever + clean registry", ja: "完全に削除してレジストリを整理", pt: "Excluir para sempre e limpar o registro", zh: "永久删除并清理注册表", es: "Eliminar para siempre + limpiar el registro", de: "Endgültig löschen + Registrierung bereinigen", fr: "Supprimer définitivement et nettoyer le registre", tr: "Kalıcı sil + kayıt defterini temizle", tw: "永久刪除並清理登錄檔", ko: "영구 삭제 및 레지스트리 정리", uk: "Видалити назавжди й очистити реєстр"),
+        novawin_common::t!("Открыть", "Open", ja: "開く", pt: "Abrir", zh: "打开", es: "Abrir", de: "Öffnen", fr: "Ouvrir", tr: "Aç", tw: "開啟", ko: "열기", uk: "Відкрити"),
+        novawin_common::t!("Запуск от имени администратора", "Run as administrator", ja: "管理者として実行", pt: "Executar como administrador", zh: "以管理员身份运行", es: "Ejecutar como administrador", de: "Als Administrator ausführen", fr: "Exécuter en tant qu’administrateur", tr: "Yönetici olarak çalıştır", tw: "以系統管理員身分執行", ko: "관리자 권한으로 실행", uk: "Запуск від імені адміністратора"),
+        novawin_common::t!("Показать в папке", "Show in folder", ja: "フォルダーで表示", pt: "Mostrar na pasta", zh: "在文件夹中显示", es: "Mostrar en la carpeta", de: "Im Ordner anzeigen", fr: "Afficher dans le dossier", tr: "Klasörde göster", tw: "在資料夾中顯示", ko: "폴더에서 보기", uk: "Показати в теці"),
+        novawin_common::t!("Копировать как путь", "Copy as path", ja: "パスとしてコピー", pt: "Copiar como caminho", zh: "复制文件地址", es: "Copiar como ruta", de: "Als Pfad kopieren", fr: "Copier en tant que chemin d’accès", tr: "Yol olarak kopyala", tw: "複製為路徑", ko: "경로로 복사", uk: "Копіювати як шлях"),
+        novawin_common::t!("Добавить в Пуск", "Add to Start", ja: "スタートに追加", pt: "Adicionar ao Iniciar", zh: "添加到开始菜单", es: "Agregar a Inicio", de: "Zu Start hinzufügen", fr: "Ajouter à Démarrer", tr: "Başlat'a ekle", tw: "新增至開始功能表", ko: "시작 메뉴에 추가", uk: "Додати до Пуску"),
+        novawin_common::t!("Закрепить вверху поиска", "Pin to top of search", ja: "検索の先頭にピン留め", pt: "Fixar no topo da busca", zh: "在搜索中置顶", es: "Fijar al principio de la búsqueda", de: "In der Suche oben anheften", fr: "Épingler en haut de la recherche", tr: "Aramada en üste sabitle", tw: "在搜尋中置頂", ko: "검색 결과 맨 위에 고정", uk: "Закріпити вгорі пошуку"),
+        novawin_common::t!("Переименовать", "Rename", ja: "名前の変更", pt: "Renomear", zh: "重命名", es: "Cambiar nombre", de: "Umbenennen", fr: "Renommer", tr: "Yeniden adlandır", tw: "重新命名", ko: "이름 바꾸기", uk: "Перейменувати"),
+        novawin_common::t!("В корзину", "Move to Recycle Bin", ja: "ごみ箱に移動", pt: "Mover para a Lixeira", zh: "移动到回收站", es: "Mover a la Papelera de reciclaje", de: "In den Papierkorb verschieben", fr: "Déplacer vers la Corbeille", tr: "Geri Dönüşüm Kutusu'na taşı", tw: "移至資源回收筒", ko: "휴지통으로 이동", uk: "У Кошик"),
+        novawin_common::t!("Удалить навсегда и очистить реестр", "Delete forever + clean registry", ja: "完全に削除してレジストリを整理", pt: "Excluir para sempre e limpar o registro", zh: "永久删除并清理注册表", es: "Eliminar para siempre + limpiar el registro", de: "Endgültig löschen + Registrierung bereinigen", fr: "Supprimer définitivement et nettoyer le registre", tr: "Kalıcı sil + kayıt defterini temizle", tw: "永久刪除並清理登錄檔", ko: "영구 삭제 및 레지스트리 정리", uk: "Видалити назавжди й очистити реєстр"),
     ]
 }
 
@@ -116,7 +116,7 @@ pub(crate) unsafe fn open_menu(h: HWND, row: usize, x: i32, y: i32) {
             s.enter = None; // the user went on with the mouse
             let items: Vec<usize> = if s.run {
                 (0..run::menu_len(&path)).collect()
-            } else if winrust_common::apps::id_of(&path).is_some() {
+            } else if novawin_common::apps::id_of(&path).is_some() {
                 vec![0, 4, 5] // open, add to Start, pin in search
             } else {
                 (0..menu_labels().len()).collect()
@@ -156,14 +156,14 @@ pub(crate) unsafe fn run_menu(h: HWND, i: usize) {
         2 => open(h, true),
         3 => set_clip(&format!("\"{p}\"")), // quoted, as Explorer writes it (#847)
         4 => start_toggle(&p),
-        5 => match winrust_common::search::toggle_pin(&p) {
+        5 => match novawin_common::search::toggle_pin(&p) {
             Ok(_) => {
-                let pins = winrust_common::search::pins();
+                let pins = novawin_common::search::pins();
                 st(|s| s.pins = pins);
                 refresh(h); // re-rank now: the pinned row moves to the top (an unpinned one back to its place)
             }
             Err(e) => {
-                ask_box(h, &winrust_common::tf!("Не удалось сохранить закрепление:\n{}", "Cannot save the pin:\n{}", ja: "ピン留めを保存できません:\n{}", pt: "Não foi possível salvar o item fixado:\n{}", zh: "无法保存固定项：\n{}", es: "No se puede guardar el anclaje:\n{}", de: "Anheften kann nicht gespeichert werden:\n{}", fr: "Impossible d’enregistrer l’épingle :\n{}", tr: "Sabitleme kaydedilemedi:\n{}", tw: "無法儲存釘選項目：\n{}", uk: "Не вдалося зберегти закріплення:\n{}", e), MB_OK | MB_ICONERROR);
+                ask_box(h, &novawin_common::tf!("Не удалось сохранить закрепление:\n{}", "Cannot save the pin:\n{}", ja: "ピン留めを保存できません:\n{}", pt: "Não foi possível salvar o item fixado:\n{}", zh: "无法保存固定项：\n{}", es: "No se puede guardar el anclaje:\n{}", de: "Anheften kann nicht gespeichert werden:\n{}", fr: "Impossible d’enregistrer l’épingle :\n{}", tr: "Sabitleme kaydedilemedi:\n{}", tw: "無法儲存釘選項目：\n{}", uk: "Не вдалося зберегти закріплення:\n{}", e), MB_OK | MB_ICONERROR);
             }
         },
         6 => begin_rename(h, &p),
@@ -175,8 +175,8 @@ pub(crate) unsafe fn run_menu(h: HWND, i: usize) {
 /// a Store app and an instant row (calculator, mods) have no path.
 pub(crate) fn path_text(row: &str) -> Option<String> {
     if quick::split(row).is_some() { return None; }
-    let path = match winrust_common::apps::id_of(row) {
-        Some(id) => winrust_common::apps::program_path(id)?,
+    let path = match novawin_common::apps::id_of(row) {
+        Some(id) => novawin_common::apps::program_path(id)?,
         None => row.to_string(),
     };
     Some(format!("\"{path}\""))
@@ -185,7 +185,7 @@ pub(crate) fn path_text(row: &str) -> Option<String> {
 /// Ctrl+Shift+C (configurable): copies the path of the selected result (#1775); the card stays open.
 /// False when the key is another one or the card shows no results to copy from: the key keeps its usual meaning.
 pub(crate) unsafe fn copy_path_key(vk: u32) -> bool {
-    use winrust_common::shortcuts::{Action, current_mods, get};
+    use novawin_common::shortcuts::{Action, current_mods, get};
     if !get(Action::SearchCopyPath).matches(current_mods(), vk) || st(|s| s.run || s.rename.is_some() || s.menu.is_some() || s.purge.is_some()) {
         return false;
     }
@@ -196,7 +196,7 @@ pub(crate) unsafe fn copy_path_key(vk: u32) -> bool {
 /// Rename happens in the input box itself: it shows the current name, Enter applies, Esc cancels.
 pub(crate) unsafe fn begin_rename(h: HWND, p: &str) {
     if protected(p) {
-        ask_box(h, winrust_common::t!("Это защищённое системное расположение.", "This is a protected system location.", ja: "これは保護されたシステムの場所です。", pt: "Este é um local protegido do sistema.", zh: "这是受保护的系统位置。", es: "Esta es una ubicación protegida del sistema.", de: "Dies ist ein geschützter Systemspeicherort.", fr: "Cet emplacement système est protégé.", tr: "Burası korumalı bir sistem konumu.", tw: "這是受保護的系統位置。", uk: "Це захищене системне розташування."), MB_OK | MB_ICONWARNING);
+        ask_box(h, novawin_common::t!("Это защищённое системное расположение.", "This is a protected system location.", ja: "これは保護されたシステムの場所です。", pt: "Este é um local protegido do sistema.", zh: "这是受保护的系统位置。", es: "Esta es una ubicación protegida del sistema.", de: "Dies ist ein geschützter Systemspeicherort.", fr: "Cet emplacement système est protégé.", tr: "Burası korumalı bir sistem konumu.", tw: "這是受保護的系統位置。", uk: "Це захищене системне розташування."), MB_OK | MB_ICONWARNING);
         return;
     }
     KillTimer(h, T_DEBOUNCE);
@@ -242,7 +242,7 @@ pub(crate) unsafe fn finish_rename(h: HWND) {
         let taken = new.to_lowercase() != cur.to_lowercase() && fs::symlink_metadata(&dst).is_ok();
         let renamed = if taken { Err(std::io::ErrorKind::AlreadyExists.into()) } else { fs::rename(&old, &dst) };
         if let Err(e) = renamed {
-            ask_box(h, &format!("{}:\n{e}", winrust_common::t!("Не удалось переименовать", "Cannot rename", zh: "无法重命名", tw: "無法重新命名", ja: "名前を変更できません", pt: "Não foi possível renomear", cs: "Nelze přejmenovat", es: "No se puede cambiar el nombre", de: "Umbenennen nicht möglich", fr: "Impossible de renommer", tr: "Yeniden adlandırılamadı", ko: "이름을 바꿀 수 없습니다", uk: "Не вдалося перейменувати")), MB_OK | MB_ICONERROR);
+            ask_box(h, &format!("{}:\n{e}", novawin_common::t!("Не удалось переименовать", "Cannot rename", zh: "无法重命名", tw: "無法重新命名", ja: "名前を変更できません", pt: "Não foi possível renomear", cs: "Nelze přejmenovat", es: "No se puede cambiar el nombre", de: "Umbenennen nicht möglich", fr: "Impossible de renommer", tr: "Yeniden adlandırılamadı", ko: "이름을 바꿀 수 없습니다", uk: "Не вдалося перейменувати")), MB_OK | MB_ICONERROR);
             return;
         }
         recent::rename(&old, &dst);
@@ -259,7 +259,7 @@ pub(crate) fn recycle(p: &str) -> Result<(), String> {
     op.fFlags = (FOF_ALLOWUNDO | FOF_SILENT | FOF_NOERRORUI) as u16;
     let rc = unsafe { SHFileOperationW(&mut op) };
     let aborted = op.fAnyOperationsAborted;
-    if rc != 0 || aborted != 0 { Err(winrust_common::tf!("Корзина не приняла файл (код {})", "Recycle Bin refused it (code {})", ja: "ごみ箱が受け付けませんでした (コード {})", pt: "A Lixeira recusou (código {})", zh: "回收站拒绝了该项目（代码 {}）", es: "La Papelera lo rechazó (código {})", de: "Der Papierkorb hat es abgelehnt (Code {})", fr: "La Corbeille l’a refusé (code {})", tr: "Geri Dönüşüm Kutusu reddetti (kod {})", tw: "資源回收筒拒絕了（代碼 {}）", uk: "Кошик не прийняв файл (код {})", rc)) } else { Ok(()) }
+    if rc != 0 || aborted != 0 { Err(novawin_common::tf!("Корзина не приняла файл (код {})", "Recycle Bin refused it (code {})", ja: "ごみ箱が受け付けませんでした (コード {})", pt: "A Lixeira recusou (código {})", zh: "回收站拒绝了该项目（代码 {}）", es: "La Papelera lo rechazó (código {})", de: "Der Papierkorb hat es abgelehnt (Code {})", fr: "La Corbeille l’a refusé (code {})", tr: "Geri Dönüşüm Kutusu reddetti (kod {})", tw: "資源回收筒拒絕了（代碼 {}）", uk: "Кошик не прийняв файл (код {})", rc)) } else { Ok(()) }
 }
 
 pub(crate) fn note(text: &str, flags: u32) {
@@ -269,7 +269,7 @@ pub(crate) fn note(text: &str, flags: u32) {
 /// Recycle Bin: reversible, no question asked. "Delete forever" opens the purge panel instead.
 pub(crate) unsafe fn remove(h: HWND, p: &str, purge: bool) {
     if protected(p) {
-        ask_box(h, winrust_common::t!("Это защищённое системное расположение.", "This is a protected system location.", ja: "これは保護されたシステムの場所です。", pt: "Este é um local protegido do sistema.", zh: "这是受保护的系统位置。", es: "Esta es una ubicación protegida del sistema.", de: "Dies ist ein geschützter Systemspeicherort.", fr: "Cet emplacement système est protégé.", tr: "Burası korumalı bir sistem konumu.", tw: "這是受保護的系統位置。", uk: "Це захищене системне розташування."), MB_OK | MB_ICONWARNING);
+        ask_box(h, novawin_common::t!("Это защищённое системное расположение.", "This is a protected system location.", ja: "これは保護されたシステムの場所です。", pt: "Este é um local protegido do sistema.", zh: "这是受保护的系统位置。", es: "Esta es una ubicación protegida del sistema.", de: "Dies ist ein geschützter Systemspeicherort.", fr: "Cet emplacement système est protégé.", tr: "Burası korumalı bir sistem konumu.", tw: "這是受保護的系統位置。", uk: "Це захищене системне розташування."), MB_OK | MB_ICONWARNING);
         return;
     }
     if purge {
@@ -280,7 +280,7 @@ pub(crate) unsafe fn remove(h: HWND, p: &str, purge: bool) {
     let p = p.to_string();
     std::thread::spawn(move || {
         if let Err(e) = recycle(&p) {
-            note(&format!("{}:\n{e}", winrust_common::t!("Не удалось удалить", "Cannot delete", zh: "无法删除", tw: "無法刪除", ja: "削除できません", pt: "Não foi possível excluir", cs: "Nelze odstranit", es: "No se puede eliminar", de: "Löschen nicht möglich", fr: "Suppression impossible", tr: "Silinemedi", ko: "삭제할 수 없습니다", uk: "Не вдалося видалити")), MB_OK | MB_ICONERROR);
+            note(&format!("{}:\n{e}", novawin_common::t!("Не удалось удалить", "Cannot delete", zh: "无法删除", tw: "無法刪除", ja: "削除できません", pt: "Não foi possível excluir", cs: "Nelze odstranit", es: "No se puede eliminar", de: "Löschen nicht möglich", fr: "Suppression impossible", tr: "Silinemedi", ko: "삭제할 수 없습니다", uk: "Не вдалося видалити")), MB_OK | MB_ICONERROR);
         }
     });
 }

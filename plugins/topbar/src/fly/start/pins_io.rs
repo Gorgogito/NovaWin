@@ -1,7 +1,7 @@
 //! Start menu pin persistence, drag-drop file pinning, and loose exe search.
 
 use super::*;
-use winrust_common::apps::score_pre;
+use novawin_common::apps::score_pre;
 
 /// How well an app name matches the query (both lower-case): 0 the name starts with it, 1 a word does, 2 the word
 /// initials do ("vsc" = Visual Studio Code), 3 it is somewhere inside; None = no match.
@@ -30,7 +30,7 @@ pub(in crate::fly) fn pinned_load() {
 
 pub(in crate::fly) fn save_pins(layout: &crate::start_pins::PinLayout) {
     PINNED_GEN.set(PINNED_GEN.get().wrapping_add(1));
-    let _ = winrust_common::style::write_atomic_bytes(&pin_file(), layout.serialize().as_bytes()); // never half a list
+    let _ = novawin_common::style::write_atomic_bytes(&pin_file(), layout.serialize().as_bytes()); // never half a list
 }
 
 pub fn start_pinned(path: &str) -> bool {
@@ -53,8 +53,8 @@ pub(in crate::fly) unsafe fn on_files(hw: HWND, hd: HDROP) {
     DragFinish(hd);
     note(&match added.len() {
         0 => t!("Уже в Пуске", "Already in Start", ja: "すでにスタートにあります", pt: "Já está no Iniciar", zh: "已在开始菜单中", es: "Ya está en Inicio", de: "Bereits im Start", fr: "Déjà dans Démarrer", tr: "Zaten Başlat'ta", tw: "已在開始功能表中", uk: "Уже в «Пуску»").to_string(),
-        1 => winrust_common::tf!("Added to Start: {}", "Added to Start: {}", zh: "已添加到开始菜单：{}", es: "Agregado a Inicio: {}", tw: "已將「{}」釘選到「開始」", uk: "Додано до Пуску: {}", added[0]),
-        n => winrust_common::tf!("Added {n} items to Start", "Added {n} items to Start", zh: "已将 {n} 项添加到开始菜单", es: "Se agregaron {n} elementos a Inicio", tw: "已將 {n} 個項目釘選到「開始」", uk: "Додано елементів до Пуску: {n}"),
+        1 => novawin_common::tf!("Added to Start: {}", "Added to Start: {}", zh: "已添加到开始菜单：{}", es: "Agregado a Inicio: {}", tw: "已將「{}」釘選到「開始」", uk: "Додано до Пуску: {}", added[0]),
+        n => novawin_common::tf!("Added {n} items to Start", "Added {n} items to Start", zh: "已将 {n} 项添加到开始菜单", es: "Se agregaron {n} elementos a Inicio", tw: "已將 {n} 個項目釘選到「開始」", uk: "Додано елементів до Пуску: {n}"),
     });
     KillTimer(hw, 6);
     InvalidateRect(hw, null(), 0);
@@ -122,7 +122,7 @@ fn loose_worker() -> &'static (Mutex<Option<(u64, String, isize)>>, Condvar) {
                     continue;
                 }
                 // straight to the service's pipe: no rs.exe process per query (and no full disk scan when the service is down)
-                let mut found = winrust_common::search::ask_all(&q);
+                let mut found = novawin_common::search::ask_all(&q);
                 // like Windows' Start: no loose .exe (every app folder's helpers), only the desktop's shortcuts (#610)
                 if crate::opt(crate::Opt::StartAll) == 0 {
                     found.retain(|p| p.to_lowercase().ends_with(".lnk"));

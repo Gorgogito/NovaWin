@@ -124,7 +124,7 @@ mod tests {
     #[test]
     fn msi_product_codes_pack_like_windows_installer() {
         assert_eq!(packed_guid("{90120000-0030-0000-0000-0000000FF1CE}").as_deref(), Some("00002109030000000000000000F01FEC"));
-        assert_eq!(packed_guid("WinRust"), None);
+        assert_eq!(packed_guid("NovaWin"), None);
         assert_eq!(packed_guid("{90120000-0030-0000-0000-0000000FF1C}"), None);
     }
 }

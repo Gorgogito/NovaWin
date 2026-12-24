@@ -94,7 +94,7 @@ unsafe extern "system" fn fade_step(hwnd: HWND, _msg: u32, id: usize, _time: u32
         // Animation effects turned off mid-fade: jump to the final frame instead of
         // freezing on the half-blended one. `mix(.., 256)` writes exactly `e.last`,
         // which the tail below presents once before ending the way.
-        let k = if winrust_common::motion::enabled() { f.k() } else { 256 };
+        let k = if novawin_common::motion::enabled() { f.k() } else { 256 };
         // lying down, or of another size by now (its next paint shows it as it is): the way ends here
         if leans || (f.w, f.h) != (wr.right - wr.left, wr.bottom - wr.top) || e.last.len() != f.from.len() {
             e.fade = None;
@@ -129,11 +129,11 @@ unsafe extern "system" fn fade_step(hwnd: HWND, _msg: u32, id: usize, _time: u32
 /// frame on screen is put into `frame`, to be shown once more); painted again on the way, it is shown as far as the
 /// way is. Returns whether a way is under way.
 pub(super) unsafe fn fade_frame(hwnd: HWND, frame: &mut [u32], w: i32, h: i32, lean: bool) -> bool {
-    fade_frame_with(hwnd, frame, w, h, lean, winrust_common::motion::enabled())
+    fade_frame_with(hwnd, frame, w, h, lean, novawin_common::motion::enabled())
 }
 
 pub(super) unsafe fn fade_frame_with(hwnd: HWND, frame: &mut [u32], w: i32, h: i32, lean: bool, animate: bool) -> bool {
-    let look = winrust_common::style::glass_cfg().look;
+    let look = novawin_common::style::glass_cfg().look;
     CACHE.with_borrow_mut(|c| {
         let Some(e) = c.get_mut(&(hwnd as isize)) else { return false };
         if !e.live {

@@ -79,7 +79,7 @@ pub(crate) fn watch_stray_windows() {
     thread::spawn(|| unsafe {
         SetWinEventHook(EVENT_OBJECT_SHOW, EVENT_OBJECT_SHOW, ptr::null_mut(), Some(on_show), 0, 0, WINEVENT_OUTOFCONTEXT);
         let mut m: MSG = std::mem::zeroed();
-        while winrust_common::msg::next(&mut m) { TranslateMessage(&m); DispatchMessageW(&m); }
+        while novawin_common::msg::next(&mut m) { TranslateMessage(&m); DispatchMessageW(&m); }
     });
 }
 
@@ -101,7 +101,7 @@ unsafe extern "system" fn park(h: HWND, _: LPARAM) -> BOOL {
 /// Shell mode only: without explorer's transcoder the system desktop paints only BMP. Next to Explorer (`--overlay`) the
 /// system wallpaper is never touched: Explorer shows the original itself.
 pub(crate) fn set_wallpaper() {
-    let Some(path) = winrust_common::wallpaper::bmp(false) else { return };
+    let Some(path) = novawin_common::wallpaper::bmp(false) else { return };
     unsafe { SystemParametersInfoW(0x14, 0, wide(&path.to_string_lossy()).as_ptr() as _, 0) }; // SPI_SETDESKWALLPAPER
 }
 
@@ -169,14 +169,14 @@ pub(crate) fn hotkey_applied(applied: u32, want: u32, ok: bool) -> u32 {
 /// configurable ones (rust-shortcuts) and follow a change at once. Never returns.
 pub(crate) fn hotkey_loop() {
     use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
-    use winrust_common::shortcuts::{self as sc, Action};
+    use novawin_common::shortcuts::{self as sc, Action};
     use windows_sys::Win32::{Foundation::{LPARAM, WPARAM, HWND as H}, System::LibraryLoader::GetModuleHandleW, UI::Input::KeyboardAndMouse::UnregisterHotKey};
     // what the system accepted per slot, not what was asked for: a failed RegisterHotKey stays pending and is retried on the
     // 30 s timer (once per slot per tick, no faster) until Explorer has let go of Win+D / Win+E
     static APPLIED: [AtomicU32; 2] = [const { AtomicU32::new(NEVER_APPLIED) }; 2];
     unsafe extern "system" fn proc(h: H, m: u32, w: WPARAM, l: LPARAM) -> isize {
-        if m == winrust_common::shortcuts::msg() || m == WM_TIMER {
-            winrust_common::shortcuts::reload();
+        if m == novawin_common::shortcuts::msg() || m == WM_TIMER {
+            novawin_common::shortcuts::reload();
             unsafe { sync(h) };
             return 0;
         }
@@ -202,13 +202,13 @@ pub(crate) fn hotkey_loop() {
         let cls: Vec<u16> = "rs_shell_msg\0".encode_utf16().collect();
         RegisterClassW(&WNDCLASSW { lpfnWndProc: Some(proc), hInstance: hi, lpszClassName: cls.as_ptr(), ..std::mem::zeroed() });
         let win = CreateWindowExW(WS_EX_TOOLWINDOW, cls.as_ptr(), ptr::null(), WS_POPUP, 0, 0, 0, 0, ptr::null_mut(), ptr::null_mut(), hi, ptr::null());
-        winrust_common::shortcuts::allow_broadcast(win as _);
+        novawin_common::shortcuts::allow_broadcast(win as _);
         SetTimer(win, 1, 30_000, None);
         sync(win);
         let mut m: MSG = std::mem::zeroed();
-        while winrust_common::msg::next(&mut m) {
+        while novawin_common::msg::next(&mut m) {
             match (m.message == WM_HOTKEY).then_some(m.wParam) {
-                Some(1) => winrust_common::desktop::toggle_shortcut(), // primary-only when the user opted in
+                Some(1) => novawin_common::desktop::toggle_shortcut(), // primary-only when the user opted in
                 Some(2) => {
                     let fm = find_explorer_exe().unwrap_or_else(|| "explorer.exe".into());
                     let _ = quiet(fm).spawn();
@@ -243,7 +243,7 @@ pub(crate) fn supervise() {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use winrust_common::shortcuts::{Action, NONE};
+    use novawin_common::shortcuts::{Action, NONE};
 
     #[test]
     fn a_hotkey_explorer_still_holds_is_retried_until_it_takes() {

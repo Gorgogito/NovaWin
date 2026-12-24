@@ -4,7 +4,7 @@ use super::*;
 pub(super) fn targets(name: &str) -> Vec<PathBuf> {
     let pf = program_files();
     match name {
-        "WinRust.exe" => vec![self_exe()],
+        "NovaWin.exe" => vec![self_exe()],
         "rs.exe" | "rs-launcher.exe" => vec![prog_dir().join(name)],
         "Task manager.exe" => vec![tm_dir().join("rtaskmgr-win32.exe")],
         "rs-du.exe" => vec![tm_dir().join(name)],

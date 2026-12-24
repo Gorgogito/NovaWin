@@ -137,7 +137,7 @@ mod tests {
     fn a_deleted_task_leaves_its_program_running_and_stop_ends_it() {
         let who = std::process::Command::new("whoami").args(["/user", "/fo", "csv", "/nh"]).output().unwrap();
         let sid = String::from_utf8_lossy(&who.stdout).trim().rsplit(',').next().unwrap().trim_matches('"').to_string();
-        let name = format!("WinRust-test-stop-{}", std::process::id());
+        let name = format!("NovaWin-test-stop-{}", std::process::id());
         let exe = std::env::temp_dir().join(format!("{name}.exe"));
         std::fs::copy(r"C:\Windows\System32\ping.exe", &exe).unwrap();
         // Windows refuses to open the exe of a running program for writing
@@ -166,7 +166,7 @@ mod tests {
         let x = Task { name: "x", exe: Path::new(r"C:\x.exe"), args: "", user: None, highest: true, when: When::Hourly(59) }.xml();
         let v = VARIANT::default();
         // on success there is no task object to return, which the binding reports as an error with an S_OK code
-        let check = |x: &str| match unsafe { root().unwrap().RegisterTask(&BSTR::from("WinRust-test-validate"), &BSTR::from(x), TASK_VALIDATE_ONLY.0, &v, &v, TASK_LOGON_SERVICE_ACCOUNT, &v) } {
+        let check = |x: &str| match unsafe { root().unwrap().RegisterTask(&BSTR::from("NovaWin-test-validate"), &BSTR::from(x), TASK_VALIDATE_ONLY.0, &v, &v, TASK_LOGON_SERVICE_ACCOUNT, &v) } {
             Err(e) if e.code().is_err() => Err(e),
             _ => Ok(()),
         };

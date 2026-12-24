@@ -17,7 +17,7 @@ fn card_title_font(dpi: i32, mono: bool) -> isize {
         if f != 0 {
             unsafe { DeleteObject(f as _) };
         }
-        let face = winrust_common::style::ui_face();
+        let face = novawin_common::style::ui_face();
         let nf = unsafe { CreateFontW(-((13.5 * dpi as f32 / 96.0).round() as i32), 0, 0, 0, 600, 0, 0, 0, 1, 0, 0, 5, 0, wide(face).as_ptr()) as isize };
         cell.set((dpi, mono, nf));
         nf

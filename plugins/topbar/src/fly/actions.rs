@@ -224,7 +224,7 @@ pub(super) unsafe fn run_act(a: Act, rect: RECT, x: i32) {
             let mut items = vec![MItem::new(t!("Выкл.", "Off", ja: "オフ", pt: "Desligado", zh: "关", es: "Desactivado", de: "Aus", fr: "Désactivé", tr: "Kapalı", tw: "關閉", uk: "Вимк.")).on(now == 0)];
             items.extend(crate::quick::NIGHT_STEPS.iter().map(|&k| MItem::new(night_step_label(k)).on(now == k)));
             items[1].sep = true;
-            // WinRust Settings takes a moment to switch it: not on the panel's thread
+            // NovaWin Settings takes a moment to switch it: not on the panel's thread
             menu(pt.x, None, items, |i| {
                 let k = i.checked_sub(1).and_then(|i| crate::quick::NIGHT_STEPS.get(i).copied()).unwrap_or(0);
                 crate::shared::spawn(move || _ = crate::quick::set_night_kelvin(k));
@@ -284,7 +284,7 @@ pub(super) unsafe fn run_act(a: Act, rect: RECT, x: i32) {
             if open_store() {
                 close();
             } else {
-                note(t!("Магазин модов работает вместе с поиском rust-search: установите его в WinRust", "The mod store comes with rust-search: install it from WinRust", ja: "MOD ストアは rust-search と一緒に動作します: WinRust でインストールしてください", pt: "A loja de mods vem com o rust-search: instale-o pela WinRust", zh: "模组商店需要 rust-search：请在 WinRust 中安装", es: "La tienda de mods viene con rust-search: instálalo desde WinRust", de: "Der Mod-Store gehört zu rust-search: Installieren Sie es über WinRust", fr: "La boutique de mods est fournie avec rust-search : installez-le depuis WinRust", tr: "Mod mağazası rust-search ile gelir; WinRust üzerinden yükle", tw: "模組商店隨附於 rust-search：請從 WinRust 安裝", uk: "Магазин модів працює разом із пошуком rust-search: встановіть його у WinRust"));
+                note(t!("Магазин модов работает вместе с поиском rust-search: установите его в NovaWin", "The mod store comes with rust-search: install it from NovaWin", ja: "MOD ストアは rust-search と一緒に動作します: NovaWin でインストールしてください", pt: "A loja de mods vem com o rust-search: instale-o pela NovaWin", zh: "模组商店需要 rust-search：请在 NovaWin 中安装", es: "La tienda de mods viene con rust-search: instálalo desde NovaWin", de: "Der Mod-Store gehört zu rust-search: Installieren Sie es über NovaWin", fr: "La boutique de mods est fournie avec rust-search : installez-le depuis NovaWin", tr: "Mod mağazası rust-search ile gelir; NovaWin üzerinden yükle", tw: "模組商店隨附於 rust-search：請從 NovaWin 安裝", uk: "Магазин модів працює разом із пошуком rust-search: встановіть його у NovaWin"));
             }
         }
         other => actions_panel::run_panel_act(other, rect, x),

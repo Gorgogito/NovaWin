@@ -1,7 +1,7 @@
 //! rust-explorer: the file manager's own theme (#1426), "Theme" in the View menu. As the bar unless chosen otherwise.
 
 use super::*;
-use winrust_common::style::{self, ALL, OwnStyle};
+use novawin_common::style::{self, ALL, OwnStyle};
 
 /// Menu ids: `FIRST` as the bar, then as Windows' apps, then the styles.
 pub(super) const FIRST: usize = 70;

@@ -1,4 +1,4 @@
-use winrust_common::t;
+use novawin_common::t;
 
 // (service, what it is for). A function, not a `const`: `t!` needs the language at run time.
 pub(crate) fn services() -> Vec<(&'static str, &'static str)> {
@@ -83,12 +83,12 @@ pub(crate) const UPD_TASKS: &[&str] = &[
     r"\ZoomUpdateTask",
 ];
 
-pub(crate) const WINGET_TASK: &str = r"\WinRust\Update apps";
+pub(crate) const WINGET_TASK: &str = r"\NovaWin\Update apps";
 
 pub(crate) const DEF_PROCS: &[&str] = &["cargo.exe", "rustc.exe"];
 
-pub(crate) const HOSTS_BEGIN: &str = "# >>> WinRust DNS block >>>";
-pub(crate) const HOSTS_END: &str = "# <<< WinRust DNS block <<<";
+pub(crate) const HOSTS_BEGIN: &str = "# >>> NovaWin DNS block >>>";
+pub(crate) const HOSTS_END: &str = "# <<< NovaWin DNS block <<<";
 
 /// Ad and tracker hosts. No Microsoft domains: Defender reports hosts entries for them as SettingsModifier:Win32/HostsFileHijack.
 pub(crate) const BLOCK: &[&str] = &[

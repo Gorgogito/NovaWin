@@ -199,13 +199,13 @@ mod bar_tests {
 
         unsafe {
             let original = GetThreadDesktop(GetCurrentThreadId());
-            let desk_name = wide(&format!("WinRustCloseTest-{}", std::process::id()));
+            let desk_name = wide(&format!("NovaWinCloseTest-{}", std::process::id()));
             let desk = CreateDesktopW(desk_name.as_ptr(), null(), null(), 0, DESKTOP_CREATEWINDOW | DESKTOP_READOBJECTS | DESKTOP_WRITEOBJECTS, null());
             assert!(!desk.is_null());
             assert_ne!(SetThreadDesktop(desk), 0);
             ImmDisableIME(GetCurrentThreadId()); // avoid msctfmonitor!UninitLocalMsCtfMonitor deadlock on teardown
             let hi = GetModuleHandleW(null());
-            let (switcher_class, app_class) = (wide("WinRustTestSwitcher"), wide("WinRustTestCloseApp"));
+            let (switcher_class, app_class) = (wide("NovaWinTestSwitcher"), wide("NovaWinTestCloseApp"));
             let classes: [(&[u16], WNDPROC); 2] = [(&switcher_class, Some(sw_proc)), (&app_class, Some(app_proc))];
             for (class, proc) in classes {
                 RegisterClassW(&WNDCLASSW { lpfnWndProc: proc, hInstance: hi, lpszClassName: class.as_ptr(), ..zeroed() });

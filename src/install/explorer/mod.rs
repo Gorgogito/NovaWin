@@ -100,7 +100,7 @@ fn mismatched_exports_msg() -> String {
 
 pub(crate) fn rx_install() -> Result<(), String> {
     // Honor a GPO-pinned shell: do not replace Explorer when an administrator has set a custom user interface.
-    if winrust_common::policy::shell_is_gpo_managed(&winrust_common::policy::read_shell_policy()) {
+    if novawin_common::policy::shell_is_gpo_managed(&novawin_common::policy::read_shell_policy()) {
         WARN.lock().unwrap().push(t!(
             "оболочка задана политикой (GPO): замена Explorer пропущена",
             "the shell is set by policy (GPO): replacing Explorer was skipped", ja: "シェルはポリシー (GPO) で設定されています: Explorer の置き換えをスキップしました", pt: "o shell é definido por política (GPO): a substituição do Explorer foi ignorada", zh: "shell 由策略 (GPO) 设置：已跳过替换 Explorer", es: "el shell está definido por una política (GPO): se omitió la sustitución del Explorador", de: "die Shell ist durch eine Richtlinie (GPO) festgelegt: das Ersetzen des Explorers wurde übersprungen", fr: "l’interpréteur est défini par une stratégie (GPO) : le remplacement de l’Explorateur a été ignoré", tr: "kabuk bir ilke (GPO) tarafından ayarlanmış: Explorer'ın değiştirilmesi atlandı", tw: "殼層由原則 (GPO) 設定：已跳過取代檔案總管", uk: "оболонку задано політикою (GPO): заміну Провідника пропущено"
@@ -115,7 +115,7 @@ pub(crate) fn rx_install() -> Result<(), String> {
     let setup_pending = trim_read(RX_SETUP_PENDING)? == Some(1);
     let first_setup = setup_pending || (!rx_dir().join("rust-explorer.exe").is_file() && !has_snapshot);
     let session_sid = init()?.sid.as_str();
-    let saved_sid = winrust_common::reg::get_text(RX_STATE, RX_USER_SID);
+    let saved_sid = novawin_common::reg::get_text(RX_STATE, RX_USER_SID);
     let sid = folder_backup::resolve_target_sid(saved_sid.as_deref(), &export_sids(), Some(session_sid))
         .ok_or_else(mismatched_exports_msg)?;
     let sid = sid.as_str();
@@ -158,7 +158,7 @@ pub(crate) fn rx_install() -> Result<(), String> {
         if first_setup && !has_snapshot {
             AUTO_RESTART_SHELL.capture(trim_read, trim_write)?;
         }
-        if !winrust_common::reg::set_text(RX_STATE, RX_USER_SID, sid) {
+        if !novawin_common::reg::set_text(RX_STATE, RX_USER_SID, sid) {
             return Err(tf!(r"{RX_STATE}\{RX_USER_SID}: не удалось сохранить SID пользователя", r"{RX_STATE}\{RX_USER_SID}: could not save the user SID", ja: r"{RX_STATE}\{RX_USER_SID}: ユーザー SID を保存できませんでした", pt: r"{RX_STATE}\{RX_USER_SID}: não foi possível salvar o SID do usuário", zh: r"{RX_STATE}\{RX_USER_SID}：无法保存用户 SID", es: r"{RX_STATE}\{RX_USER_SID}: no se pudo guardar el SID del usuario", de: r"{RX_STATE}\{RX_USER_SID}: Benutzer-SID konnte nicht gespeichert werden", fr: "{RX_STATE}\\{RX_USER_SID}\u{00a0}: impossible d’enregistrer le SID utilisateur", tr: r"{RX_STATE}\{RX_USER_SID}: kullanıcı SID değeri kaydedilemedi", tw: r"{RX_STATE}\{RX_USER_SID}：無法儲存使用者 SID", uk: r"{RX_STATE}\{RX_USER_SID}: не вдалося зберегти SID користувача", cs: r"{RX_STATE}\{RX_USER_SID}: nepodařilo se uložit SID uživatele", ko: r"{RX_STATE}\{RX_USER_SID}: 사용자 SID를 저장하지 못했습니다"));
         }
         for k in RX_FOLDERS {
@@ -179,7 +179,7 @@ pub(crate) fn rx_install() -> Result<(), String> {
             run("reg", &["add", &run_key, "/v", "rs-overlay", "/t", "REG_SZ", "/d", &format!("\"{}\" --overlay", sh.display()), "/f"])?;
         }
         // on by default, but an update keeps the user's choice: turning it off in the gear menu must survive a reinstall
-        if first_setup || winrust_common::reg::get_dword(&switch_key, "ReplaceExplorer").is_none() {
+        if first_setup || novawin_common::reg::get_dword(&switch_key, "ReplaceExplorer").is_none() {
             run("reg", &["add", &switch_key, "/v", "ReplaceExplorer", "/t", "REG_DWORD", "/d", "1", "/f"])?;
         }
         if first_setup || has_snapshot {
@@ -201,14 +201,14 @@ pub(crate) fn rx_install() -> Result<(), String> {
         let _ = fs::create_dir_all(lnk.parent().unwrap());
         soft(t!("overlay не запущен сейчас: он стартует при следующем входе", "overlay is not running now: it starts at the next logon", ja: "オーバーレイは現在動作していません: 次回のログオン時に起動します", pt: "o overlay não está em execução agora: ele inicia no próximo logon", zh: "rs-overlay 当前未运行：它会在下次登录时启动", es: "el overlay no está en marcha ahora: se iniciará en el próximo inicio de sesión", de: "overlay läuft derzeit nicht: Es startet bei der nächsten Anmeldung", fr: "la surcouche n’est pas active pour le moment : elle démarrera à la prochaine ouverture de session", tr: "Arayüz şuan çalışmıyor:bir sonraki açışında belki gözükür", tw: "overlay 目前未執行：它將在下次登入時啟動", uk: "overlay зараз не запущено: він стартує під час наступного входу"), shortcut(&lnk, &sh, "--overlay"));
         if !(task_ok && crate::task::run("rs-overlay").is_ok()) {
-            let _ = Command::new(winrust_common::launch::system_program("explorer.exe")).arg(&lnk).spawn();
+            let _ = Command::new(novawin_common::launch::system_program("explorer.exe")).arg(&lnk).spawn();
         }
         Ok(())
     });
     // An update that failed after the overlay was stopped (the antivirus took the new rs-shell.exe, a registry write was
     // denied): start the installed one again instead of leaving the session without its desktop until the next sign-in.
     if r.is_err() && stopped && !first_setup && rx_dir().join("rs-shell.exe").is_file() && crate::task::run("rs-overlay").is_err() {
-        let _ = Command::new(winrust_common::launch::system_program("explorer.exe")).arg(rx_lnk()).spawn();
+        let _ = Command::new(novawin_common::launch::system_program("explorer.exe")).arg(rx_lnk()).spawn();
     }
     r
 }
@@ -233,7 +233,7 @@ pub(crate) fn rx_uninstall() -> Result<(), String> {
     if !AUTO_RESTART_SHELL.restore(trim_read, trim_write, remove_dword)? && rx_dir().join("rust-explorer.exe").is_file() {
         WARN.lock().unwrap().push(MISSING_AUTO_RESTART_BACKUP.get().into());
     }
-    let saved_sid = winrust_common::reg::get_text(RX_STATE, RX_USER_SID);
+    let saved_sid = novawin_common::reg::get_text(RX_STATE, RX_USER_SID);
     let exports = export_sids();
     let mut has_backup = false;
     for i in 0..RX_FOLDERS.len() {
@@ -268,7 +268,7 @@ pub(crate) fn rx_uninstall() -> Result<(), String> {
     for n in ["rs-shell.exe", "rust-explorer.exe"] {
         let _ = run("taskkill", &["/f", "/im", n]);
     }
-    winrust_common::settings::ensure_explorer_shell();
+    novawin_common::settings::ensure_explorer_shell();
     // Hand back the shell even on a failed import. Keep the executable and every export for retry.
     folder_restore?;
     if let Some(sid) = session_sid.filter(|s| target_sid.as_deref() != Some(*s)) {

@@ -14,7 +14,7 @@ pub(super) unsafe fn paint(h: HWND) {
     fill(dc, 0, 0, rc.right, rc.bottom, bg);
     fill(dc, 0, 0, rc.right, p(TITLE_H), HEAD);
     // title
-    draw_text(dc, t!("Магазин приложений WinRust", "WinRust app store", ja: "WinRust アプリストア", pt: "Loja de apps da WinRust", zh: "WinRust 应用商店", cs: "Obchod s aplikacemi WinRust", es: "Tienda de apps de WinRust", de: "WinRust App-Store", fr: "Boutique d’applications WinRust", tr: "WinRust uygulama mağazası", tw: "WinRust 應用程式商店", ko: "WinRust 앱 스토어", uk: "Магазин застосунків WinRust"), p(24), p(12), txt, 14, 700, sc);
+    draw_text(dc, t!("Магазин приложений NovaWin", "NovaWin app store", ja: "NovaWin アプリストア", pt: "Loja de apps da NovaWin", zh: "NovaWin 应用商店", cs: "Obchod s aplikacemi NovaWin", es: "Tienda de apps de NovaWin", de: "NovaWin App-Store", fr: "Boutique d’applications NovaWin", tr: "NovaWin uygulama mağazası", tw: "NovaWin 應用程式商店", ko: "NovaWin 앱 스토어", uk: "Магазин застосунків NovaWin"), p(24), p(12), txt, 14, 700, sc);
     // search box
     let sb = (p(SIDE), p(62), p(AW - SIDE), p(102));
     let br = CreateSolidBrush(rgb(c_menu_bg())); let rr = RECT { left: sb.0, top: sb.1, right: sb.2, bottom: sb.3 }; FillRect(dc, &rr, br); DeleteObject(br);
@@ -74,7 +74,7 @@ fn draw_text(dc: HDC, s: &str, x: i32, y: i32, fg: Rgb, size: i32, weight: i32, 
     unsafe {
         let f = ss(|st| {
             *st.fonts.entry((size, weight)).or_insert_with(|| {
-                CreateFontW(-((size as f32 * sc).round() as i32), 0,0,0, weight,0,0,0, DEFAULT_CHARSET as _,0,0,CLEARTYPE_QUALITY as _,0, wide(winrust_common::style::sans_face()).as_ptr()) as isize
+                CreateFontW(-((size as f32 * sc).round() as i32), 0,0,0, weight,0,0,0, DEFAULT_CHARSET as _,0,0,CLEARTYPE_QUALITY as _,0, wide(novawin_common::style::sans_face()).as_ptr()) as isize
             })
         });
         let of = SelectObject(dc, f as *mut _);

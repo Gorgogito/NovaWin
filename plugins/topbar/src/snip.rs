@@ -20,7 +20,7 @@ fn session_of(pid: u32) -> Option<u32> {
 }
 
 fn matching_process_in_session(session: u32, matches: impl Fn(&str) -> bool) -> bool {
-    winrust_common::proc::list().into_iter().any(|(pid, name)| matches(&name) && session_of(pid) == Some(session))
+    novawin_common::proc::list().into_iter().any(|(pid, name)| matches(&name) && session_of(pid) == Some(session))
 }
 
 /// The low-level keyboard hook must not enumerate processes on a key press.
@@ -41,8 +41,8 @@ pub(crate) fn windows_capture() {
     static BUSY: AtomicBool = AtomicBool::new(false);
     crate::shared::spawn_one(&BUSY, || unsafe {
         AllowSetForegroundWindow(u32::MAX); // ASFW_ANY: the capture has to come to the front
-        let explorer = winrust_common::launch::system_program("explorer.exe");
-        let started = winrust_common::launch::executable_args(std::path::Path::new(&explorer), &["ms-screenclip:"]);
+        let explorer = novawin_common::launch::system_program("explorer.exe");
+        let started = novawin_common::launch::executable_args(std::path::Path::new(&explorer), &["ms-screenclip:"]);
         let session = session_of(std::process::id()).unwrap_or(0);
         if !started || !came_up(|| matching_process_in_session(session, is_windows_capture_exe), || std::thread::sleep(std::time::Duration::from_millis(100)), 50) {
             PostMessageW(crate::BAR.load(Relaxed) as _, crate::SNIP, 0, 0);
@@ -219,7 +219,7 @@ mod tests {
         let this_exe = std::env::current_exe().unwrap();
         let name = this_exe.file_name().unwrap().to_string_lossy();
         assert!(matching_process_in_session(this_session, |exe| exe.eq_ignore_ascii_case(&name)));
-        assert!(!matching_process_in_session(this_session, |exe| exe == "definitely-not-a-winrust-test-process.exe"));
+        assert!(!matching_process_in_session(this_session, |exe| exe == "definitely-not-a-novawin-test-process.exe"));
     }
 
     #[test]

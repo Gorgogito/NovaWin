@@ -62,7 +62,7 @@ pub(crate) unsafe fn scaled_wallpaper(dc: HDC, path: Option<&std::path::Path>, w
                 GetObjectW(frame as _, size_of::<BITMAP>() as i32, &mut info as *mut _ as _);
                 let src = CreateCompatibleDC(dc);
                 let was = SelectObject(src, frame as _);
-                let (x, y, cw, ch) = winrust_common::live_wallpaper::fill_crop(info.bmWidth, info.bmHeight, w, h);
+                let (x, y, cw, ch) = novawin_common::live_wallpaper::fill_crop(info.bmWidth, info.bmHeight, w, h);
                 SetStretchBltMode(mem, HALFTONE);
                 StretchBlt(mem, 0, 0, w, h, src, x, y, cw, ch, SRCCOPY);
                 SelectObject(src, was);
@@ -76,7 +76,7 @@ pub(crate) unsafe fn scaled_wallpaper(dc: HDC, path: Option<&std::path::Path>, w
                 GdipGetImageWidth(img, &mut iw);
                 GdipGetImageHeight(img, &mut ih);
                 if GdipCreateFromHDC(mem, &mut g) == Ok {
-                    let (x, y, cw, ch) = winrust_common::live_wallpaper::fill_crop(iw as i32, ih as i32, w, h);
+                    let (x, y, cw, ch) = novawin_common::live_wallpaper::fill_crop(iw as i32, ih as i32, w, h);
                     GdipSetInterpolationMode(g, InterpolationModeHighQualityBicubic);
                     // mirrored at its edges: past them is nothing, and scaling a small picture up (a solid color) mixes that in as stripes
                     let mut attrs = null_mut();

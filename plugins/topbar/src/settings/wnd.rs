@@ -29,7 +29,7 @@ pub(crate) unsafe fn bar_settings() {
     WIN.set(h);
     refresh_page();
     frame(h);
-    winrust_common::icons::apply(h, 1);
+    novawin_common::icons::apply(h, 1);
     ShowWindow(h, SW_SHOW);
     SetForegroundWindow(h);
 }
@@ -172,12 +172,12 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
             }
             InvalidateRect(h, null(), 0);
         }
-        winrust_common::touch::WM_GESTURENOTIFY => {
-            winrust_common::touch::allow_vertical_pan(h);
+        novawin_common::touch::WM_GESTURENOTIFY => {
+            novawin_common::touch::allow_vertical_pan(h);
             return DefWindowProcW(h, msg, wp, lp);
         }
-        winrust_common::touch::WM_GESTURE => {
-            if let Some(dy) = winrust_common::touch::vertical_pan_logical(h, lp, crate::sc(96).max(96) as u32) {
+        novawin_common::touch::WM_GESTURE => {
+            if let Some(dy) = novawin_common::touch::vertical_pan_logical(h, lp, crate::sc(96).max(96) as u32) {
                 if dy != 0 {
                     SCROLL.set(SCROLL.get().saturating_add(dy).max(0)); // paint clamps the bottom end
                     POINTER.set(None);
@@ -240,7 +240,7 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
             i18n::style::reload(); // the bar's own window procedure may not have run yet
             SetWindowTextW(h, wide(title()).as_ptr());
             frame(h);
-            winrust_common::icons::apply(h, 1);
+            novawin_common::icons::apply(h, 1);
             InvalidateRect(h, null(), 0);
         }
         m if m == i18n::shortcuts::msg() => {

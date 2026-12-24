@@ -1,4 +1,4 @@
-//! WinRust auto-update state, background checks, settings, and rows.
+//! NovaWin auto-update state, background checks, settings, and rows.
 
 use super::*;
 
@@ -30,10 +30,10 @@ pub(super) fn current_wr_state() -> WrCheck {
     if let Some(c) = WR_CHECK.lock().unwrap().clone() {
         return c;
     }
-    let (_ts, raw_latest, raw_note) = winrust_common::install::read_update_state();
-    let cur = winrust_common::install::installed_version().and_then(|v| winrust_common::install::parse_ver(&v));
+    let (_ts, raw_latest, raw_note) = novawin_common::install::read_update_state();
+    let cur = novawin_common::install::installed_version().and_then(|v| novawin_common::install::parse_ver(&v));
     let latest = raw_latest.filter(|l| {
-        match (winrust_common::install::parse_ver(l), &cur) {
+        match (novawin_common::install::parse_ver(l), &cur) {
             (Some(lv), Some(cv)) => lv > *cv,
             _ => true,
         }
@@ -46,18 +46,18 @@ pub(super) fn current_wr_state() -> WrCheck {
     WrCheck { latest, note, ..Default::default() }
 }
 
-/// Automatically checks once when entering the WinRust Updates page if no previous check has been recorded yet.
-pub(crate) fn maybe_auto_check_winrust() {
+/// Automatically checks once when entering the NovaWin Updates page if no previous check has been recorded yet.
+pub(crate) fn maybe_auto_check_novawin() {
     if WR_CHECK.lock().unwrap().is_some() {
         return;
     }
-    let (checked, latest, note) = winrust_common::install::read_update_state();
+    let (checked, latest, note) = novawin_common::install::read_update_state();
     if checked.is_none() && latest.is_none() && note.is_empty() {
-        check_winrust_unelevated();
+        check_novawin_unelevated();
     }
 }
 
-pub(crate) fn check_winrust_unelevated() {
+pub(crate) fn check_novawin_unelevated() {
     {
         let mut g = WR_CHECK.lock().unwrap();
         if g.as_ref().is_some_and(|c| c.busy) {
@@ -73,9 +73,9 @@ pub(crate) fn check_winrust_unelevated() {
         });
     }
     ping();
-    let installed = winrust_version();
+    let installed = novawin_version();
     std::thread::spawn(move || {
-        let res = winrust_common::install::check_latest_unelevated(&installed);
+        let res = novawin_common::install::check_latest_unelevated(&installed);
         let next = match res {
             Ok(Some(v)) => WrCheck {
                 busy: false,
@@ -107,11 +107,11 @@ pub(crate) fn check_winrust_unelevated() {
     });
 }
 
-pub(crate) fn winrust_update_rows() -> Vec<Row> {
+pub(crate) fn novawin_update_rows() -> Vec<Row> {
     let head = |s: &str| Row::Header(s.into());
     let st = current_wr_state();
-    let statuses = winrust_common::install::component_statuses(st.latest.as_deref());
-    let stale_count = statuses.iter().filter(|(_, _, cs)| *cs == winrust_common::install::CompState::RestartNeeded).count();
+    let statuses = novawin_common::install::component_statuses(st.latest.as_deref());
+    let stale_count = statuses.iter().filter(|(_, _, cs)| *cs == novawin_common::install::CompState::RestartNeeded).count();
 
     let status = if st.busy || st.is_error {
         st.note.clone()
@@ -130,8 +130,8 @@ pub(crate) fn winrust_update_rows() -> Vec<Row> {
     };
 
     let mut rows = vec![
-        head("WinRust"),
-        Row::Info(t!("Установленная версия", "Installed version", ja: "インストール済みバージョン", pt: "Versão instalada", zh: "已安装版本", es: "Versión instalada", de: "Installierte Version", fr: "Version installée", tr: "Kurulu sürüm", tw: "已安裝版本", ko: "설치된 버전", uk: "Встановлена версія").into(), winrust_version()),
+        head("NovaWin"),
+        Row::Info(t!("Установленная версия", "Installed version", ja: "インストール済みバージョン", pt: "Versão instalada", zh: "已安装版本", es: "Versión instalada", de: "Installierte Version", fr: "Version installée", tr: "Kurulu sürüm", tw: "已安裝版本", ko: "설치된 버전", uk: "Встановлена версія").into(), novawin_version()),
         Row::Info(t!("Состояние", "Status", ja: "状態", pt: "Status", zh: "状态", es: "Estado", de: "Status", fr: "État", tr: "Durum", tw: "狀態", ko: "상태", uk: "Стан").into(), status),
     ];
     if let Some(label) = &st.prog_label {
@@ -139,32 +139,32 @@ pub(crate) fn winrust_update_rows() -> Vec<Row> {
     }
     rows.push(Row::Switch(
         t!("Автообновление (при запуске и раз в час при сети)", "Auto-update (at boot and hourly when online)", ja: "自動更新 (起動時とオンライン時に1時間ごと)", pt: "Atualização automática (ao iniciar e a cada hora online)", zh: "自动更新（启动时及联网后每小时）", es: "Actualización automática (al iniciar y cada hora con conexión)", de: "Auto-Update (beim Start und stündlich bei Verbindung)", fr: "Mise à jour auto (au démarrage et toutes les heures en ligne)", tr: "Otomatik güncelleme (açılışta ve çevrimiçiyken saatlik)", tw: "自動更新（開機時及連線後每小時）", ko: "자동 업데이트 (부팅 시 및 온라인 상태일 때 매시간)", uk: "Автооновлення (під час запуску та щогодини за наявності мережі)").into(),
-        winrust_autoupdate_on,
-        Op::WinRustAutoUpdate,
+        novawin_autoupdate_on,
+        Op::NovaWinAutoUpdate,
     ));
     rows.push(Row::Switch(
         t!("Только уведомлять (спрашивать перед установкой)", "Notify only (ask before installing)", ja: "通知のみ (インストール前に確認)", pt: "Apenas notificar (perguntar antes de instalar)", zh: "仅通知（安装前询问）", es: "Solo notificar (preguntar antes de instalar)", de: "Nur benachrichtigen (vor Installation fragen)", fr: "Notifier seulement (demander avant d’installer)", tr: "Yalnızca bildir (yüklemeden önce sor)", tw: "僅通知（安裝前詢問）", ko: "알림만 표시 (설치 전 확인)", uk: "Лише сповіщати (питати перед встановленням)").into(),
-        winrust_notify_only_on,
-        Op::WinRustNotifyOnly,
+        novawin_notify_only_on,
+        Op::NovaWinNotifyOnly,
     ));
     if !st.busy {
         rows.push(Row::Item(
-            t!("Проверить обновления WinRust", "Check for WinRust updates", ja: "WinRust の更新を確認", pt: "Procurar atualizações do WinRust", zh: "检查 WinRust 更新", es: "Buscar actualizaciones de WinRust", de: "Nach WinRust-Updates suchen", fr: "Rechercher des mises à jour de WinRust", tr: "WinRust güncellemelerini denetle", tw: "檢查 WinRust 更新", ko: "WinRust 업데이트 확인", uk: "Перевірити оновлення WinRust").into(),
+            t!("Проверить обновления NovaWin", "Check for NovaWin updates", ja: "NovaWin の更新を確認", pt: "Procurar atualizações do NovaWin", zh: "检查 NovaWin 更新", es: "Buscar actualizaciones de NovaWin", de: "Nach NovaWin-Updates suchen", fr: "Rechercher des mises à jour de NovaWin", tr: "NovaWin güncellemelerini denetle", tw: "檢查 NovaWin 更新", ko: "NovaWin 업데이트 확인", uk: "Перевірити оновлення NovaWin").into(),
             String::new(),
-            Cmd::WinRustUpdate,
+            Cmd::NovaWinUpdate,
         ));
         if let Some(v) = &st.latest {
             rows.push(Row::Item(
                 tf!("Обновить сейчас ({v})", "Update now ({v})", ja: "今すぐ更新 ({v})", pt: "Atualizar agora ({v})", zh: "立即更新 ({v})", es: "Actualizar ahora ({v})", de: "Jetzt aktualisieren ({v})", fr: "Mettre à jour maintenant ({v})", tr: "Şimdi güncelle ({v})", tw: "立即更新 ({v})", ko: "지금 업데이트 ({v})", uk: "Оновити зараз ({v})"),
                 String::new(),
-                Cmd::WinRustApply(v.clone()),
+                Cmd::NovaWinApply(v.clone()),
             ));
         }
         if stale_count > 0 {
             rows.push(Row::Item(
                 t!("Перезапустить все обновлённые приложения", "Restart all updated apps", ja: "更新されたアプリをすべて再起動", pt: "Reiniciar todos os apps atualizados", zh: "重启所有已更新的应用", es: "Reiniciar todas las aplicaciones actualizadas", de: "Alle aktualisierten Apps neu starten", fr: "Redémarrer toutes les applications mises à jour", tr: "Güncellenen tüm uygulamaları yeniden başlat", tw: "重新啟動所有已更新的應用程式", ko: "업데이트된 모든 앱 다시 시작", uk: "Перезапустити всі оновлені програми").into(),
                 tf!("{stale_count}", "{stale_count}", tw: "{stale_count}", uk: "{stale_count}", es: "{stale_count}"),
-                Cmd::WinRustRestartAll,
+                Cmd::NovaWinRestartAll,
             ));
         }
     }
@@ -181,23 +181,23 @@ pub(crate) fn winrust_update_rows() -> Vec<Row> {
     } else {
         for (id, label, cs) in statuses {
             match cs {
-                winrust_common::install::CompState::RestartNeeded if !st.busy => {
+                novawin_common::install::CompState::RestartNeeded if !st.busy => {
                     rows.push(Row::Item(
                         label.into(),
                         t!("Нужен перезапуск", "Restart needed", ja: "再起動が必要", pt: "Reinício necessário", zh: "需要重启", es: "Reinicio necesario", de: "Neustart erforderlich", fr: "Redémarrage requis", tr: "Yeniden başlatma gerekli", tw: "需要重新啟動", ko: "다시 시작 필요", uk: "Потрібен перезапуск").into(),
-                        Cmd::WinRustRestart(id),
+                        Cmd::NovaWinRestart(id),
                     ));
                 }
-                winrust_common::install::CompState::RestartNeeded => {
+                novawin_common::install::CompState::RestartNeeded => {
                     rows.push(Row::Info(label.into(), t!("Перезапуск…", "Restarting…", ja: "再起動中…", pt: "Reiniciando…", zh: "正在重启…", es: "Reiniciando…", de: "Wird neu gestartet…", fr: "Redémarrage…", tr: "Yeniden başlatılıyor…", tw: "正在重新啟動…", ko: "다시 시작 중…", uk: "Перезапуск…").into()));
                 }
-                winrust_common::install::CompState::UpdateAvailable => {
+                novawin_common::install::CompState::UpdateAvailable => {
                     rows.push(Row::Info(label.into(), t!("Есть обновление", "Update available", ja: "更新あり", pt: "Atualização disponível", zh: "有可用更新", es: "Actualización disponible", de: "Update verfügbar", fr: "Mise à jour disponible", tr: "Güncelleme mevcut", tw: "有可用更新", ko: "업데이트 가능", uk: "Є оновлення").into()));
                 }
-                winrust_common::install::CompState::UpToDate if !checked_any => {
+                novawin_common::install::CompState::UpToDate if !checked_any => {
                     rows.push(Row::Info(label.into(), t!("Установлено", "Installed", ja: "インストール済み", pt: "Instalado", zh: "已安装", es: "Instalado", de: "Installiert", fr: "Installé", tr: "Yüklü", tw: "已安裝", ko: "설치됨", uk: "Встановлено").into()));
                 }
-                winrust_common::install::CompState::UpToDate => {
+                novawin_common::install::CompState::UpToDate => {
                     rows.push(Row::Info(label.into(), t!("Актуально", "Up to date", ja: "最新です", pt: "Atualizado", zh: "已是最新", es: "Al día", de: "Aktuell", fr: "À jour", tr: "Güncel", tw: "已是最新", ko: "최신", uk: "Актуально").into()));
                 }
             }
@@ -206,23 +206,23 @@ pub(crate) fn winrust_update_rows() -> Vec<Row> {
     rows
 }
 
-pub(crate) fn winrust_version() -> String {
-    winrust_common::install::installed_version().unwrap_or_else(|| "-".into())
+pub(crate) fn novawin_version() -> String {
+    novawin_common::install::installed_version().unwrap_or_else(|| "-".into())
 }
 
-pub(crate) fn winrust_autoupdate_on() -> Option<bool> {
-    winrust_common::install::autoupdate_state()
+pub(crate) fn novawin_autoupdate_on() -> Option<bool> {
+    novawin_common::install::autoupdate_state()
 }
 
-pub(crate) fn set_winrust_autoupdate(on: bool) {
-    run_winrust(if on { "autoupdate on" } else { "autoupdate off" });
+pub(crate) fn set_novawin_autoupdate(on: bool) {
+    run_novawin(if on { "autoupdate on" } else { "autoupdate off" });
 }
 
-pub(crate) fn winrust_notify_only_on() -> Option<bool> {
-    winrust_common::install::self_exe().is_file().then(winrust_common::install::notify_only_enabled)
+pub(crate) fn novawin_notify_only_on() -> Option<bool> {
+    novawin_common::install::self_exe().is_file().then(novawin_common::install::notify_only_enabled)
 }
 
-pub(crate) fn set_winrust_notify_only(on: bool) {
-    run_winrust(if on { "autoupdate notify on" } else { "autoupdate notify off" });
+pub(crate) fn set_novawin_notify_only(on: bool) {
+    run_novawin(if on { "autoupdate notify on" } else { "autoupdate notify off" });
 }
 

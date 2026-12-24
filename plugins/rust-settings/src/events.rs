@@ -2,7 +2,7 @@
 
 use crate::*;
 use std::ptr::null;
-use winrust_common::touch::WM_GESTURE;
+use novawin_common::touch::WM_GESTURE;
 
 /// Scrolls the open list, the sidebar or the page.
 pub(crate) unsafe fn on_wheel(hwnd: HWND, wp: WPARAM, lp: LPARAM) -> LRESULT {
@@ -50,7 +50,7 @@ pub(crate) unsafe fn on_gesture(hwnd: HWND, wp: WPARAM, lp: LPARAM) -> LRESULT {
     unsafe {
         if APP.with_borrow(|a| a.pick.is_some()) {
             let step = (28 * APP.with_borrow(|a| a.dpi.max(96)) / 96).max(1);
-            return if let Some(steps) = winrust_common::touch::vertical_pan_steps(hwnd, lp, step) {
+            return if let Some(steps) = novawin_common::touch::vertical_pan_steps(hwnd, lp, step) {
                 if steps != 0 {
                     APP.with_borrow_mut(|a| {
                         if let Some(pk) = a.pick.as_mut() {
@@ -70,7 +70,7 @@ pub(crate) unsafe fn on_gesture(hwnd: HWND, wp: WPARAM, lp: LPARAM) -> LRESULT {
             };
         }
         let dpi = APP.with_borrow(|a| a.dpi.max(96) as u32);
-        if let Some(dy) = winrust_common::touch::vertical_pan_logical(hwnd, lp, dpi) {
+        if let Some(dy) = novawin_common::touch::vertical_pan_logical(hwnd, lp, dpi) {
             if dy != 0 {
                 APP.with_borrow_mut(|a| a.hover = None);
                 clamp_scroll(hwnd, dy);

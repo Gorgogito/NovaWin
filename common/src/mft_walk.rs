@@ -227,7 +227,7 @@ pub(crate) fn walk_dir(root_path: Vec<u16>, label: &str, buf_size: usize, thread
     thread::scope(|s| {
         let mut handles = vec![];
         for _ in 0..threads {
-            match thread::Builder::new().name("winrust-walk".into()).spawn_scoped(s, || walk_worker(&jobs, label, buf_size)) {
+            match thread::Builder::new().name("novawin-walk".into()).spawn_scoped(s, || walk_worker(&jobs, label, buf_size)) {
                 Ok(h) => handles.push(h),
                 Err(e) => {
                     if spawn_error.is_none() { spawn_error = Some(e.raw_os_error().unwrap_or(0) as u32); }

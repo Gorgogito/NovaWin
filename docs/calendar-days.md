@@ -1,7 +1,7 @@
 # Days off and working days in the calendar
 
 The calendar under the taskbar clock can mark days off, working days that were moved to a weekend, and name days.
-WinRust ships no holiday data and downloads none: the marks come from a text file that you write or get from somebody
+NovaWin ships no holiday data and downloads none: the marks come from a text file that you write or get from somebody
 you trust. Without the file the calendar looks as before.
 
 Create `%APPDATA%\topbar-days.txt` (UTF-8, what Notepad saves by default), one day per line:

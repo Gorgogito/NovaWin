@@ -10,7 +10,7 @@ pub(super) fn mix(a: u32, b: u32, t: f32) -> u32 {
 }
 
 pub(super) fn theme() -> Theme {
-    use winrust_common::style as st;
+    use novawin_common::style as st;
     let (p, s) = (st::pal(), st::style());
     let (glass, light, white) = (glass::aurora_style(), s.light(), rgb(255, 255, 255));
     if !glass {
@@ -44,7 +44,7 @@ pub(super) unsafe fn text(dc: HDC, font: isize, s: &str, r: RECT, color: u32, fl
     unsafe {
         SelectObject(dc, font as _);
         SetBkMode(dc, TRANSPARENT as _);
-        winrust_common::dwrite::draw_text(dc, s, r, color, flags | DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS);
+        novawin_common::dwrite::draw_text(dc, s, r, color, flags | DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS);
     }
 }
 
@@ -52,7 +52,7 @@ pub(super) unsafe fn text(dc: HDC, font: isize, s: &str, r: RECT, color: u32, fl
 pub(super) unsafe fn text_width(dc: HDC, font: isize, s: &str) -> i32 {
     unsafe {
         SelectObject(dc, font as _);
-        winrust_common::dwrite::measure_text(dc, s, 0, DT_SINGLELINE | DT_NOPREFIX).0
+        novawin_common::dwrite::measure_text(dc, s, 0, DT_SINGLELINE | DT_NOPREFIX).0
     }
 }
 
@@ -132,15 +132,15 @@ pub(super) fn refresh_fonts() {
     thread_local! {
         static LAST_FACE: std::cell::RefCell<String> = const { std::cell::RefCell::new(String::new()) };
     }
-    let mono = winrust_common::style::style().mono();
-    let face = winrust_common::style::ui_face();
+    let mono = novawin_common::style::style().mono();
+    let face = novawin_common::style::ui_face();
     APP.with_borrow_mut(|a| {
         let same_face = LAST_FACE.with_borrow(|f| f.as_str() == face);
         if a.fonts[0] != 0 && a.mono == mono && same_face {
             return;
         }
         let font = |h: f32, w: i32, face: &str| unsafe { CreateFontW(-((h * a.dpi as f32 / 96.0).round() as i32), 0, 0, 0, w, 0, 0, 0, 1, 0, 0, 5, 0, wide(face).as_ptr()) as isize };
-        let icons = winrust_common::style::icon_face();
+        let icons = novawin_common::style::icon_face();
         let new = [font(14.5, 400, face), font(25.0, 600, face), font(16.0, 400, icons), font(12.0, 400, face), font(14.5, 600, face), font(13.0, 400, icons), font(10.0, 400, icons)];
         for f in a.fonts.into_iter().filter(|&f| f != 0) {
             unsafe { DeleteObject(f as _) };

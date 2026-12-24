@@ -18,6 +18,7 @@ LIMIT = 300
 TABLES = {
     'common/src/tables.rs',
     'plugins/topbar/src/emoji_data.rs',
+    'plugins/topbar/src/emoji_es.rs',
     'plugins/topbar/src/emoji_tw.rs',
 }
 

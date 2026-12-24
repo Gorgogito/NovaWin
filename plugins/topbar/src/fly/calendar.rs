@@ -23,8 +23,8 @@ pub(super) fn month_name(m: i32) -> &'static str {
 
 /// The calendar header: "Сентябрь 2026", "2026年9月".
 pub(super) fn month_title(y: i32, m: i32) -> String {
-    match winrust_common::lang!() {
-        winrust_common::Lang::Ja | winrust_common::Lang::Zh | winrust_common::Lang::ZhTw => format!("{y}年{m}月"),
+    match novawin_common::lang!() {
+        novawin_common::Lang::Ja | novawin_common::Lang::Zh | novawin_common::Lang::ZhTw => format!("{y}年{m}月"),
         _ => format!("{} {y}", month_name(m)),
     }
 }
@@ -142,9 +142,9 @@ pub(super) fn rem_commit() {
 /// The lunar label locale: Some(false) for Simplified Chinese, Some(true) for
 /// Traditional Chinese, None when the UI language should not show lunar dates.
 pub(super) fn lunar_ui() -> Option<bool> {
-    match winrust_common::lang!() {
-        winrust_common::Lang::Zh => Some(false),
-        winrust_common::Lang::ZhTw => Some(true),
+    match novawin_common::lang!() {
+        novawin_common::Lang::Zh => Some(false),
+        novawin_common::Lang::ZhTw => Some(true),
         _ => None,
     }
 }

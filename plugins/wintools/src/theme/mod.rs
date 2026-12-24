@@ -7,7 +7,7 @@ use windows_sys::Win32::{
     Graphics::{Dwm::DwmSetWindowAttribute, Gdi::*},
     UI::Shell::{DefSubclassProc, SetWindowSubclass},
 };
-use winrust_common::style::{self, Style, pal};
+use novawin_common::style::{self, Style, pal};
 
 thread_local! {
     static BG: Cell<(u32, isize)> = const { Cell::new((0, 0)) };
@@ -77,7 +77,7 @@ pub(super) fn fill(dc: HDC, r: &RECT, colour: u32) {
 pub(super) fn label(dc: HDC, s: &str, r: RECT, colour: u32, format: u32) {
     unsafe {
         SetBkMode(dc, TRANSPARENT as i32);
-        winrust_common::dwrite::draw_text(dc, s, r, colour, format | DT_SINGLELINE | DT_VCENTER);
+        novawin_common::dwrite::draw_text(dc, s, r, colour, format | DT_SINGLELINE | DT_VCENTER);
     }
 }
 

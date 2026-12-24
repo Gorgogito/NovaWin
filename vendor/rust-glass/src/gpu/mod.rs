@@ -41,7 +41,7 @@ const HALF_SHAPE: u32 = 6;
 static NO_VULKAN: AtomicBool = AtomicBool::new(false);
 
 /// Draws with DirectX 12 or Metal only, for a machine whose Vulkan driver crashes. Call it before the first window or
-/// [`Headless`](crate::headless::Headless). The environment variable `WGPU_BACKEND` still wins. Added for WinRust.
+/// [`Headless`](crate::headless::Headless). The environment variable `WGPU_BACKEND` still wins. Added for NovaWin.
 pub fn avoid_vulkan() {
     NO_VULKAN.store(true, Ordering::Relaxed);
 }
@@ -49,7 +49,7 @@ pub fn avoid_vulkan() {
 static ONE_CARD: AtomicBool = AtomicBool::new(false);
 
 /// This machine has a single graphics card, so [`Headless`](crate::headless::Headless) has none to choose from: when
-/// Vulkan drives it, DirectX 12 is not started only to be asked for its cards too, which keeps tens of MB. Added for WinRust.
+/// Vulkan drives it, DirectX 12 is not started only to be asked for its cards too, which keeps tens of MB. Added for NovaWin.
 pub fn one_card() {
     ONE_CARD.store(true, Ordering::Relaxed);
 }
@@ -79,7 +79,7 @@ impl Gpu {
         wgpu::Instance::new(desc.with_env())
     }
 
-    /// The device for drawing without a window. Added for WinRust, see [`one_card`].
+    /// The device for drawing without a window. Added for NovaWin, see [`one_card`].
     pub(crate) fn headless() -> Result<Self, String> {
         let chosen = NO_VULKAN.load(Ordering::Relaxed) || std::env::var_os("WGPU_BACKEND").is_some();
         if ONE_CARD.load(Ordering::Relaxed) && !chosen {

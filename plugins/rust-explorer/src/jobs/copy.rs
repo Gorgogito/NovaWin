@@ -4,7 +4,7 @@ use super::under::Under;
 use super::walk::{Entry, folder_link_in, free_name_beside, is_folder_link, path_inside, walk_in};
 use crate::exact as fs;
 use std::{path::{Path, PathBuf}, sync::{Mutex, atomic::{AtomicBool, AtomicU64, Ordering::Relaxed}}};
-use winrust_common::{t, tf};
+use novawin_common::{t, tf};
 use windows_sys::Win32::Foundation::ERROR_REQUEST_ABORTED;
 
 /// Outcome of a copy that did not fail: finished, cancelled and rolled back (see `rollback`), or a

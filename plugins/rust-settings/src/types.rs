@@ -113,10 +113,10 @@ pub(crate) enum Op {
     Hot,    // mobile hotspot on/off
     HotName, // asks for the hotspot's network name
     HotPass, // asks for the hotspot's password
-    UiLang, // the language of every WinRust program
-    Look(u8), // a setting of the WinRust bar, see look.rs
-    WinRustAutoUpdate, // turns WinRust's scheduled auto-update on/off
-    WinRustNotifyOnly, // switch between silent auto-install and notify-before-install
+    UiLang, // the language of every NovaWin program
+    Look(u8), // a setting of the NovaWin bar, see look.rs
+    NovaWinAutoUpdate, // turns NovaWin's scheduled auto-update on/off
+    NovaWinNotifyOnly, // switch between silent auto-install and notify-before-install
     LiveScreen, // which display the video rows below act on
     LiveVolume,
     LiveSpeed,
@@ -135,21 +135,21 @@ pub(crate) enum Op {
 }
 
 /// The languages the drop-down offers, in the order it shows them.
-pub(crate) const LANGS: [winrust_common::Lang; 13] = [winrust_common::Lang::En, winrust_common::Lang::Ru, winrust_common::Lang::Ja, winrust_common::Lang::Pt, winrust_common::Lang::Zh, winrust_common::Lang::Cs, winrust_common::Lang::Es, winrust_common::Lang::De, winrust_common::Lang::Fr, winrust_common::Lang::Tr, winrust_common::Lang::ZhTw, winrust_common::Lang::Ko, winrust_common::Lang::Uk];
+pub(crate) const LANGS: [novawin_common::Lang; 13] = [novawin_common::Lang::Es, novawin_common::Lang::En, novawin_common::Lang::Ru, novawin_common::Lang::Ja, novawin_common::Lang::Pt, novawin_common::Lang::Zh, novawin_common::Lang::Cs, novawin_common::Lang::De, novawin_common::Lang::Fr, novawin_common::Lang::Tr, novawin_common::Lang::ZhTw, novawin_common::Lang::Ko, novawin_common::Lang::Uk];
 
 #[derive(Clone)]
 pub(crate) enum Cmd {
     Vpn(ext::Vpn),
     CleanTemp,
     EmptyBin,
-    /// Check for a newer WinRust without admin rights (read-only).
-    WinRustUpdate,
-    /// Apply a detected WinRust update in-place inside Settings (asks UAC when clicked).
-    WinRustApply(String),
+    /// Check for a newer NovaWin without admin rights (read-only).
+    NovaWinUpdate,
+    /// Apply a detected NovaWin update in-place inside Settings (asks UAC when clicked).
+    NovaWinApply(String),
     /// Restart one stale updated component in-place from Settings.
-    WinRustRestart(&'static str),
+    NovaWinRestart(&'static str),
     /// Restart all stale updated components in-place from Settings.
-    WinRustRestartAll,
+    NovaWinRestartAll,
     /// The uninstall command and the program's icon (file, index).
     Uninstall(String, Option<(String, i32)>),
     BtPair(String),
@@ -170,7 +170,7 @@ pub(crate) enum Cmd {
     Engine,
     /// Asks for a video of the user's own and plays it.
     AddVideo,
-    /// Removes a video file owned by WinRust after a second click.
+    /// Removes a video file owned by NovaWin after a second click.
     RemoveVideo(String),
     ResetColors,
     UiFont,
@@ -235,7 +235,7 @@ pub(crate) enum Prompt {
     NightSchedule,
 }
 
-/// The colours of the shared WinRust style (the topbar settings window picks it), derived once per paint, see `theme`.
+/// The colours of the shared NovaWin style (the topbar settings window picks it), derived once per paint, see `theme`.
 #[derive(Clone, Copy)]
 pub(crate) struct Theme {
     pub(crate) bg: u32,

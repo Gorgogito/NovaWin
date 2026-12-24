@@ -1,23 +1,23 @@
 use crate::*;
 
-const AUMID: &str = "WinRust.Updater";
-const AUMID_KEY: &str = r"HKCU\Software\Classes\AppUserModelId\WinRust.Updater";
-const PROTO_KEY: &str = r"HKCU\Software\Classes\winrust-update";
+const AUMID: &str = "NovaWin.Updater";
+const AUMID_KEY: &str = r"HKCU\Software\Classes\AppUserModelId\NovaWin.Updater";
+const PROTO_KEY: &str = r"HKCU\Software\Classes\novawin-update";
 
 fn xml_esc(s: &str) -> String {
     s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;").replace('\'', "&apos;")
 }
 
-/// Strictly parses `winrust-update://apply/v0.8.8` and returns `Some("v0.8.8")` only for valid version strings.
+/// Strictly parses `novawin-update://apply/v0.8.8` and returns `Some("v0.8.8")` only for valid version strings.
 pub(crate) fn parse_apply_uri(uri: &str) -> Option<String> {
     i18n::install::parse_apply_uri(uri)
 }
 
-/// Opens `rust-settings` (`winrust-update://apply/<ver>`) when installed, or the standalone `WinRust Updater.exe` otherwise.
+/// Opens `rust-settings` (`novawin-update://apply/<ver>`) when installed, or the standalone `NovaWin Updater.exe` otherwise.
 pub(crate) fn launch_update(ver: &str) {
     if i18n::install::settings_installed() {
-        let uri = format!("winrust-update://apply/{ver}");
-        let _ = winrust_common::launch::executable_args(&i18n::install::settings_exe(), &[&uri]);
+        let uri = format!("novawin-update://apply/{ver}");
+        let _ = novawin_common::launch::executable_args(&i18n::install::settings_exe(), &[&uri]);
     } else {
         let exe = {
             let u = i18n::install::updater_exe();
@@ -50,15 +50,15 @@ fn toast_command() -> String {
 
 fn register_toast() {
     let cmd = toast_command();
-    let _ = run("reg", &["add", AUMID_KEY, "/v", "DisplayName", "/t", "REG_SZ", "/d", "WinRust Updater", "/f"]);
+    let _ = run("reg", &["add", AUMID_KEY, "/v", "DisplayName", "/t", "REG_SZ", "/d", "NovaWin Updater", "/f"]);
     let _ = run("reg", &["add", AUMID_KEY, "/v", "ShowInSettings", "/t", "REG_DWORD", "/d", "1", "/f"]);
-    let _ = run("reg", &["add", PROTO_KEY, "/ve", "/t", "REG_SZ", "/d", "URL:WinRust Update", "/f"]);
+    let _ = run("reg", &["add", PROTO_KEY, "/ve", "/t", "REG_SZ", "/d", "URL:NovaWin Update", "/f"]);
     let _ = run("reg", &["add", PROTO_KEY, "/v", "URL Protocol", "/t", "REG_SZ", "/d", "", "/f"]);
     let _ = run("reg", &["add", &format!(r"{PROTO_KEY}\shell\open\command"), "/ve", "/t", "REG_SZ", "/d", &cmd, "/f"]);
 }
 
-/// Keeps an existing `winrust-update://` protocol registration pointing at `rust-settings.exe` when Settings is
-/// installed, or at `WinRust Updater.exe` when Settings is removed.
+/// Keeps an existing `novawin-update://` protocol registration pointing at `rust-settings.exe` when Settings is
+/// installed, or at `NovaWin Updater.exe` when Settings is removed.
 pub(crate) fn refresh_toast_if_registered() {
     if out("reg", &["query", PROTO_KEY]).is_ok() {
         register_toast();
@@ -76,33 +76,33 @@ pub(crate) fn unregister_toast() {
 
 pub(super) fn notify_title(ver: &str) -> String {
     tf!(
-        "Доступно обновление WinRust {ver}",
-        "WinRust {ver} is available",
-        ja: "WinRust {ver} が利用可能です",
-        pt: "WinRust {ver} está disponível",
-        zh: "WinRust {ver} 可用",
-        es: "WinRust {ver} está disponible",
-        de: "WinRust {ver} ist verfügbar",
-        fr: "WinRust {ver} est disponible",
-        tr: "WinRust {ver} kullanılabilir",
-        tw: "WinRust {ver} 已推出",
-        ko: "WinRust {ver} 업데이트 사용 가능", uk: "Доступне оновлення WinRust {ver}"
+        "Доступно обновление NovaWin {ver}",
+        "NovaWin {ver} is available",
+        ja: "NovaWin {ver} が利用可能です",
+        pt: "NovaWin {ver} está disponível",
+        zh: "NovaWin {ver} 可用",
+        es: "NovaWin {ver} está disponible",
+        de: "NovaWin {ver} ist verfügbar",
+        fr: "NovaWin {ver} est disponible",
+        tr: "NovaWin {ver} kullanılabilir",
+        tw: "NovaWin {ver} 已推出",
+        ko: "NovaWin {ver} 업데이트 사용 가능", uk: "Доступне оновлення NovaWin {ver}"
     )
 }
 
 pub(super) fn notify_body() -> &'static str {
     t!(
         "Нажмите «Обновить», чтобы обновить установленные компоненты.",
-        "Update your installed WinRust components when you're ready.",
+        "Update your installed NovaWin components when you're ready.",
         ja: "準備ができたらインストール済みコンポーネントを更新できます。",
-        pt: "Atualize seus componentes instalados do WinRust quando quiser.",
-        zh: "随时更新已安装的 WinRust 组件。",
-        es: "Actualiza los componentes instalados de WinRust cuando quieras.",
-        de: "Aktualisiere deine installierten WinRust-Komponenten, wenn du bereit bist.",
-        fr: "Mettez à jour vos composants WinRust installés quand vous êtes prêt.",
-        tr: "Hazır olduğunuzda kurulu WinRust bileşenlerini güncelleyin.",
-        tw: "準備好後即可更新已安裝的 WinRust 元件。",
-        ko: "준비가 되면 설치된 WinRust 구성 요소를 업데이트하세요.", uk: "Натисніть «Оновити», щоб оновити встановлені компоненти."
+        pt: "Atualize seus componentes instalados do NovaWin quando quiser.",
+        zh: "随时更新已安装的 NovaWin 组件。",
+        es: "Actualiza los componentes instalados de NovaWin cuando quieras.",
+        de: "Aktualisiere deine installierten NovaWin-Komponenten, wenn du bereit bist.",
+        fr: "Mettez à jour vos composants NovaWin installés quand vous êtes prêt.",
+        tr: "Hazır olduğunuzda kurulu NovaWin bileşenlerini güncelleyin.",
+        tw: "準備好後即可更新已安裝的 NovaWin 元件。",
+        ko: "준비가 되면 설치된 NovaWin 구성 요소를 업데이트하세요.", uk: "Натисніть «Оновити», щоб оновити встановлені компоненти."
     )
 }
 
@@ -127,7 +127,7 @@ pub(super) fn show_windows_toast(version: &str) -> Result<(), String> {
     let body = xml_esc(notify_body());
     let not_now = xml_esc(label_not_now());
     let update_now = xml_esc(label_update_now());
-    let uri = xml_esc(&format!("winrust-update://apply/{version}"));
+    let uri = xml_esc(&format!("novawin-update://apply/{version}"));
     let xml_str = format!(
         r#"<toast activationType="protocol" launch="{uri}"><visual><binding template="ToastGeneric"><text>{title}</text><text>{body}</text></binding></visual><actions><action content="{not_now}" activationType="system" arguments="dismiss"/><action content="{update_now}" activationType="protocol" arguments="{uri}"/></actions></toast>"#
     );

@@ -3,7 +3,7 @@ use super::*;
 
 /// Leftovers of earlier swaps whose program has exited since.
 pub(super) fn sweep() {
-    let names = PAYLOAD.iter().map(|(n, _)| *n).chain(["WinRust.exe"]);
+    let names = PAYLOAD.iter().map(|(n, _)| *n).chain(["NovaWin.exe"]);
     names.clone().flat_map(targets).for_each(|t| super::swap::recover(&t));
     let dirs: Vec<PathBuf> = names.flat_map(targets).filter_map(|t| t.parent().map(Path::to_path_buf)).collect();
     for d in dirs {
@@ -56,7 +56,7 @@ pub(super) fn run_self_apply() -> Result<String, String> {
     }
 }
 
-/// Stage 2 invoked synchronously by a freshly swapped `WinRust.exe` so embedded plugins apply right away.
+/// Stage 2 invoked synchronously by a freshly swapped `NovaWin.exe` so embedded plugins apply right away.
 pub(crate) fn autoupdate_apply() -> Result<String, String> {
     let work = home().join(format!("update-{}", std::process::id()));
     let _ = fs::remove_dir_all(&work);
@@ -80,26 +80,26 @@ pub(crate) fn autoupdate(approved: Option<&str>) -> Result<String, String> {
         return Ok(t!("обновление уже выполняется", "autoupdate: already running", ja: "自動更新: 実行中です", pt: "autoupdate: já em execução", zh: "自动更新：正在运行", es: "actualización automática: ya está en ejecución", tw: "自動更新：正在執行中", uk: "автооновлення: уже виконується").into());
     };
     sweep();
-    // an older release left WinRust Disk in the real WizTree's folder (#410): move it to its own before anything else
+    // an older release left NovaWin Disk in the real WizTree's folder (#410): move it to its own before anything else
     if wz_old_install() {
         match wz_install() {
-            Ok(()) => log(&format!("autoupdate: WinRust Disk -> {}", wz_dir().display())),
-            Err(e) => log(&format!("autoupdate: WinRust Disk: {e}")),
+            Ok(()) => log(&format!("autoupdate: NovaWin Disk -> {}", wz_dir().display())),
+            Err(e) => log(&format!("autoupdate: NovaWin Disk: {e}")),
         }
     }
     let work = home().join(format!("update-{}", std::process::id())); // under Program Files: a normal user cannot swap a file between check and copy
     let _ = fs::remove_dir_all(&work);
     fs::create_dir_all(&work).map_err(|e| format!("{}: {e}", work.display()))?;
     let r = check(&work, approved);
-    let swapped_self = r.as_ref().is_ok_and(|m| m.contains("WinRust.exe"));
+    let swapped_self = r.as_ref().is_ok_and(|m| m.contains("NovaWin.exe"));
     if swapped_self {
         if let Ok(v) = fs::read_to_string(version_file()) {
             sync_arp_version(&v);
         }
     }
     let _ = fs::remove_dir_all(&work);
-    // Release UpdateLock before invoking the newly swapped WinRust.exe so legacy releases (like v0.8.7)
-    // that fall back to `WinRust.exe autoupdate` can acquire the mutex cleanly.
+    // Release UpdateLock before invoking the newly swapped NovaWin.exe so legacy releases (like v0.8.7)
+    // that fall back to `NovaWin.exe autoupdate` can acquire the mutex cleanly.
     drop(lock);
     let plugins_pending = fs::read_to_string(version_file()).ok().is_some_and(|v| {
         let v = v.trim();
@@ -139,7 +139,7 @@ pub(crate) fn autoupdate(approved: Option<&str>) -> Result<String, String> {
     outcome
 }
 
-/// A release may ship WinRust.exe alone (the plugins ride inside it). Once the auto-updater has put such a release in
+/// A release may ship NovaWin.exe alone (the plugins ride inside it). Once the auto-updater has put such a release in
 /// (version.txt is this copy's own version), this copy replaces installed plugins that differ from the ones it carries,
 /// once per version (plugins.txt). A plugin updated by hand afterwards (`update`, a dev build) is left alone.
 pub(super) fn from_self(work: &Path) -> Result<String, String> {

@@ -9,24 +9,24 @@ pub(crate) use wintools::{wt_dir, wt_install, wt_uninstall};
 
 // ---------- wiztree, photoview, debloat: small stand-alone tools, one exe each in its own Program Files folder ----------
 
-/// WinRust Disk's own folder. It used to be Program Files\wiztree, which on a case-blind file system is the folder of the
+/// NovaWin Disk's own folder. It used to be Program Files\wiztree, which on a case-blind file system is the folder of the
 /// real WizTree: installing overwrote its WizTree.exe, the updater kept doing so, and removing deleted the folder (#410).
 pub(crate) fn wz_dir() -> PathBuf {
-    program_files().join("winrust-disk")
+    program_files().join("novawin-disk")
 }
 
-/// Where v0.8.1 and older put WinRust Disk.
+/// Where v0.8.1 and older put NovaWin Disk.
 fn wz_old() -> PathBuf {
     program_files().join(r"wiztree\wiztree.exe")
 }
 
-/// Our wiztree.exe, not the real WizTree.exe that may share its path: ours carries the WinRust name in its texts.
+/// Our wiztree.exe, not the real WizTree.exe that may share its path: ours carries the NovaWin name in its texts.
 fn ours(exe: &Path) -> bool {
     fs::read(exe).is_ok_and(|b| has_mark(&b))
 }
 
 fn has_mark(b: &[u8]) -> bool {
-    b.windows(7).any(|w| w == b"WinRust")
+    b.windows(7).any(|w| w == b"NovaWin")
 }
 
 /// An install of v0.8.1 or older is still in Program Files\wiztree.

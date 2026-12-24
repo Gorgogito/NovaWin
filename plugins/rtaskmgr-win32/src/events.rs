@@ -4,7 +4,7 @@ use std::rc::Rc;
 use winapi::um::winuser::*;
 
 fn sync_hotkey(hwnd: winapi::shared::windef::HWND) {
-    use winrust_common::shortcuts::{get, Action};
+    use novawin_common::shortcuts::{get, Action};
     unsafe { UnregisterHotKey(hwnd, 1) };
     let s = get(Action::TaskmgrToggle);
     if !s.is_none() {
@@ -21,7 +21,7 @@ pub(crate) fn run_loop(app: Rc<App>) {
     // global hotkey (default Ctrl+Alt+T), changeable in rust-shortcuts
     let hwnd = app.win.handle.hwnd().unwrap();
     sync_hotkey(hwnd);
-    winrust_common::shortcuts::allow_broadcast(hwnd as _); // this window may be elevated
+    novawin_common::shortcuts::allow_broadcast(hwnd as _); // this window may be elevated
 
     // второй запуск присылает это сообщение: показать окно вместо второго диспетчера задач
     let activate_msg = single::activate_message();
@@ -37,8 +37,8 @@ pub(crate) fn run_loop(app: Rc<App>) {
                 a.refresh_system_theme();
                 None
             }
-            m if m == winrust_common::style::msg() => {
-                winrust_common::style::reload();
+            m if m == novawin_common::style::msg() => {
+                novawin_common::style::reload();
                 a.apply_theme();
                 None
             }
@@ -86,12 +86,12 @@ pub(crate) fn run_loop(app: Rc<App>) {
                 a.on_wheel(((w >> 16) & 0xFFFF) as i16);
                 Some(0)
             }
-            winrust_common::touch::WM_GESTURENOTIFY => unsafe {
-                winrust_common::touch::allow_vertical_pan(hwnd as _);
+            novawin_common::touch::WM_GESTURENOTIFY => unsafe {
+                novawin_common::touch::allow_vertical_pan(hwnd as _);
                 None
             },
-            winrust_common::touch::WM_GESTURE => unsafe {
-                if let Some(steps) = winrust_common::touch::vertical_pan_steps(hwnd as _, l, 24) {
+            novawin_common::touch::WM_GESTURE => unsafe {
+                if let Some(steps) = novawin_common::touch::vertical_pan_steps(hwnd as _, l, 24) {
                     if steps != 0 {
                         a.on_wheel((-steps).saturating_mul(120).clamp(i16::MIN as i32, i16::MAX as i32) as i16);
                     }
@@ -124,8 +124,8 @@ pub(crate) fn run_loop(app: Rc<App>) {
                 winapi::um::wingdi::SetBkColor(w as _, th.panel.c());
                 Some(a.edit_brush.get())
             },
-            m if m == winrust_common::shortcuts::msg() => {
-                winrust_common::shortcuts::reload();
+            m if m == novawin_common::shortcuts::msg() => {
+                novawin_common::shortcuts::reload();
                 sync_hotkey(hwnd);
                 a.invalidate();
                 Some(0)
@@ -190,7 +190,7 @@ pub(crate) fn run_loop(app: Rc<App>) {
     // started by a hotkey or another process: Windows may keep it behind the app in front (#272)
     if app.win.visible() {
         if let Some(h) = app.win.handle.hwnd() {
-            winrust_common::fg::force(h as _);
+            novawin_common::fg::force(h as _);
         }
     }
 

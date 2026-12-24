@@ -6,7 +6,7 @@ use super::*;
 pub(crate) unsafe fn paint(dc: HDC, cr: RECT, fonts: [HFONT; 4]) {
     let [f_txt, f_small, f_glyph, _] = fonts;
     let h = cr.bottom;
-    winrust_common::dwrite::begin_text_frame(dc, cr.right, h); // one pass for all the labels: each on its own cost 2 ms
+    novawin_common::dwrite::begin_text_frame(dc, cr.right, h); // one pass for all the labels: each on its own cost 2 ms
     let _l = liquid::Span::new("    layout");
     let l = layout(cr.right);
     drop(_l);
@@ -216,5 +216,5 @@ pub(crate) unsafe fn paint(dc: HDC, cr: RECT, fonts: [HFONT; 4]) {
     wash(dc, cb, lit(CLOCK, hot == CLOCK || fly::is_open(fly::Kind::Cal) && !fly::month_only()), sc(8));
     SelectObject(dc, f_txt);
     text(dc, &clock_line(), cb, ink, DT_CENTER);
-    winrust_common::dwrite::finish_text_frame();
+    novawin_common::dwrite::finish_text_frame();
 }

@@ -4,7 +4,7 @@ use windows_sys::Win32::{
     Graphics::Gdi::*,
     UI::Shell::DefSubclassProc,
 };
-use winrust_common::style::{self, pal};
+use novawin_common::style::{self, pal};
 
 pub(super) fn draw_menu(d: &DRAWITEMSTRUCT) {
     let p = pal();
@@ -33,7 +33,7 @@ pub(super) fn measure_menu(h: HWND, m: &mut MEASUREITEMSTRUCT) {
     let (cx, cy) = unsafe {
         let dc = GetDC(h);
         let old = SelectObject(dc, ui_font());
-        let sz = winrust_common::dwrite::measure_text(dc, &expanded, 0, DT_SINGLELINE | DT_NOPREFIX);
+        let sz = novawin_common::dwrite::measure_text(dc, &expanded, 0, DT_SINGLELINE | DT_NOPREFIX);
         SelectObject(dc, old);
         ReleaseDC(h, dc);
         sz

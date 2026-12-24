@@ -26,7 +26,7 @@ const CLOSE_WAIT: Duration = Duration::from_secs(3);
 /// Starts watching (the desktop process, on its UI thread: the hook calls back through its message loop). Only when
 /// the file manager stands in for Explorer (ReplaceExplorer): next to Explorer its windows are left alone.
 pub fn start(owner: HWND) {
-    if winrust_common::replacement_file_manager().is_none() {
+    if novawin_common::replacement_file_manager().is_none() {
         return;
     }
     OWNER.store(owner as isize, Relaxed);
@@ -119,7 +119,7 @@ fn hand_over(h: isize, dir: PathBuf, file: Option<PathBuf>) {
 /// windowless process after its window is closed from outside (#1957). Once the window is gone, end it unless it shows
 /// another one.
 fn end_host(h: isize, pid: u32) {
-    if pid == 0 || pid == std::process::id() || !winrust_common::proc::is_folder_host(pid) {
+    if pid == 0 || pid == std::process::id() || !novawin_common::proc::is_folder_host(pid) {
         return;
     }
     std::thread::spawn(move || {
@@ -127,7 +127,7 @@ fn end_host(h: isize, pid: u32) {
         loop {
             if unsafe { IsWindow(h as HWND) } == 0 {
                 if !shows_a_window(pid) {
-                    winrust_common::proc::kill_folder_host(pid);
+                    novawin_common::proc::kill_folder_host(pid);
                 }
                 return;
             }

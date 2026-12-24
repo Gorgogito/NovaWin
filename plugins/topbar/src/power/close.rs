@@ -84,7 +84,7 @@ fn wait_exit(pids: &[u32], max: std::time::Duration) {
 }
 
 fn stop_with_arg(exe: &str, arg: &'static str) -> Vec<SavedProc> {
-    use winrust_common::proc;
+    use novawin_common::proc;
     let pids: Vec<u32> = proc::pids(exe).into_iter().filter(|&p| proc::cmdline(p).is_some_and(|c| c.contains(arg))).collect();
     let mut saved: Vec<SavedProc> = Vec::new();
     for &p in &pids {
@@ -105,7 +105,7 @@ struct RealCloseEnv {
 
 impl CloseEnv for RealCloseEnv {
     fn explorer_ready(&mut self) -> bool {
-        winrust_common::settings::explorer_ready()
+        novawin_common::settings::explorer_ready()
     }
     fn stop_overlay(&mut self) -> Vec<SavedProc> {
         stop_with_arg("rs-shell.exe", "--overlay")
@@ -117,7 +117,7 @@ impl CloseEnv for RealCloseEnv {
         stop_with_arg("rust-explorer.exe", "--desktop")
     }
     fn start_explorer(&mut self) -> bool {
-        use winrust_common::{proc, settings};
+        use novawin_common::{proc, settings};
         let mut stale = proc::pids("ShellAppRuntime.exe");
         stale.extend(proc::shell_explorers());
         stale.iter().copied().for_each(proc::kill);
@@ -129,14 +129,14 @@ impl CloseEnv for RealCloseEnv {
         thread::sleep(std::time::Duration::from_millis(100));
     }
     fn cleanup_failed_explorer(&mut self) {
-        use winrust_common::proc;
+        use novawin_common::proc;
         let stale = proc::shell_explorers();
         stale.iter().copied().for_each(proc::kill);
         wait_exit(&stale, std::time::Duration::from_secs(2));
     }
     fn respawn(&mut self, procs: &[SavedProc]) {
         for p in procs {
-            let _ = winrust_common::launch::executable_args(&p.exe, &[p.arg]);
+            let _ = novawin_common::launch::executable_args(&p.exe, &[p.arg]);
         }
     }
     fn restore_host(&mut self) {
@@ -149,7 +149,7 @@ impl CloseEnv for RealCloseEnv {
 }
 
 /// "Close the bar" (#302): releases our tray host and desktop so Explorer can take over the shell,
-/// verifies Explorer is actually ready, and rolls back to WinRust if starting Explorer fails or times out.
+/// verifies Explorer is actually ready, and rolls back to NovaWin if starting Explorer fails or times out.
 pub(crate) fn close_bar() {
     if CLOSING.swap(true, std::sync::atomic::Ordering::AcqRel) {
         return;

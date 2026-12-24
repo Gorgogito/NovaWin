@@ -6,16 +6,16 @@ use std::{
     ptr,
     time::{Duration, Instant},
 };
-use winrust_common::{reg, startup};
+use novawin_common::{reg, startup};
 
 pub(crate) type Values = [(String, u32, Vec<u8>)];
 
 
-/// The command of the rust-settings colour filter's Run entry ("WinRustNightLight"), when the filter is on and the entry is
+/// The command of the rust-settings colour filter's Run entry ("NovaWinNightLight"), when the filter is on and the entry is
 /// not turned off in Task Manager.
 pub(crate) fn night_light_cmd(run: &Values, approved: &Values) -> Option<String> {
     let off = startup::parse_disabled(approved);
-    startup::parse_run_values(run).into_iter().find(|(n, _)| n.eq_ignore_ascii_case("WinRustNightLight") && !off.contains(&n.to_lowercase())).map(|(_, c)| c)
+    startup::parse_run_values(run).into_iter().find(|(n, _)| n.eq_ignore_ascii_case("NovaWinNightLight") && !off.contains(&n.to_lowercase())).map(|(_, c)| c)
 }
 
 /// The colour filter came up some 30 s after sign-in, with the rest of the Run keys once the bar and the desktop are up (or
@@ -127,7 +127,7 @@ pub(crate) const AUTOSTART_QUIET: Duration = Duration::from_secs(35);
 pub(crate) fn startup_run() -> bool {
     let k = format!(r"HKCU\{}", session_info());
     // read in place: this runs every 3 s during logon (it started two reg.exe processes each time)
-    ["RunStuffHasBeenRun", "StartupHasBeenRun"].iter().all(|n| winrust_common::reg::exists(&format!(r"{k}\{n}"), None))
+    ["RunStuffHasBeenRun", "StartupHasBeenRun"].iter().all(|n| novawin_common::reg::exists(&format!(r"{k}\{n}"), None))
 }
 
 fn session_info() -> String {
@@ -146,7 +146,7 @@ pub(crate) fn mark_session_value(name: &str) {
 }
 
 fn session_value(name: &str) -> bool {
-    winrust_common::reg::exists(&format!(r"HKCU\{}\{name}", session_info()), None)
+    novawin_common::reg::exists(&format!(r"HKCU\{}\{name}", session_info()), None)
 }
 
 /// Tells ShellAppRuntime this session's Run keys are done. Without the marker it runs them itself, including the entries
@@ -158,13 +158,13 @@ pub(crate) fn mark_autostart_done() {
 /// Our own volatile marker, written after the overlay ends Explorer and starts any autostart entries it missed.
 /// A later overlay start in the same session must not reopen apps the user closed (#1296).
 pub(crate) fn autostart_handled() -> bool {
-    session_value("WinRustAutostartDone")
+    session_value("NovaWinAutostartDone")
 }
 
 pub(crate) fn launch(c: &str) {
     if let Some((exe, args)) = split_exe_command(c) {
         // Uses CreateProcessW -> ShellExecuteW (or as_session_user when elevated), avoiding `cmd /c start` space/metacharacter parsing
-        let ok = winrust_common::launch::new_instance(&exe, &args, "");
+        let ok = novawin_common::launch::new_instance(&exe, &args, "");
         log(&format!("start {c} -> {ok}"));
         return;
     }

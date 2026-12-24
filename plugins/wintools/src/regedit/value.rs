@@ -1,6 +1,6 @@
 use crate::gui::*;
 use std::ptr::null_mut;
-use winrust_common::reg;
+use novawin_common::reg;
 use windows_sys::Win32::System::Registry::*;
 
 pub(super) const ROOTS: [(&str, HKEY); 5] = [

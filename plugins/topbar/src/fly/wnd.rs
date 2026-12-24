@@ -26,8 +26,8 @@ unsafe fn proc_at(hw: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
     }
     let (x, y) = ((lp & 0xffff) as i16 as i32, (lp >> 16 & 0xffff) as i16 as i32);
     match msg {
-        msg if msg == winrust_common::fg::WM_FORCE => {
-            winrust_common::fg::take_foreground(hw);
+        msg if msg == novawin_common::fg::WM_FORCE => {
+            novawin_common::fg::take_foreground(hw);
             return 0;
         }
         READS_READY => deliver_reads(hw, k),
@@ -154,7 +154,7 @@ unsafe fn proc_at(hw: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
             InvalidateRect(hw, null(), 0);
         }
         WM_MOUSEMOVE | WM_LBUTTONDOWN | WM_RBUTTONUP | WM_MBUTTONUP | WM_LBUTTONUP | WM_MOUSEWHEEL
-            | winrust_common::touch::WM_GESTURENOTIFY | winrust_common::touch::WM_GESTURE => {
+            | novawin_common::touch::WM_GESTURENOTIFY | novawin_common::touch::WM_GESTURE => {
             return wnd_mouse::on_mouse(hw, msg, wp, lp, k, x, y);
         }
         WM_KEYDOWN | WM_CHAR => {

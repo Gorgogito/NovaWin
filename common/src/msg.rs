@@ -1,4 +1,4 @@
-//! The message loop: `while winrust_common::msg::next(&mut m) { .. }`.
+//! The message loop: `while novawin_common::msg::next(&mut m) { .. }`.
 use std::{ptr::null_mut, thread::sleep, time::Duration};
 use windows_sys::Win32::UI::WindowsAndMessaging::{GetMessageW, MSG};
 

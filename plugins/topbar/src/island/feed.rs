@@ -20,7 +20,7 @@ pub(crate) unsafe fn update() {
         if h.is_null() {
             return;
         }
-        let start = if winrust_common::motion::enabled() {
+        let start = if novawin_common::motion::enabled() {
             (NUB.0 * 0.5, 2.0) // grows in from a dot
         } else {
             dims(target(false, false, rest_mode(), false, covered(), false), false, false)

@@ -252,11 +252,11 @@ mod tests {
 
     #[test]
     fn variables_are_replaced_once() {
-        let own = format!("WINRUST_EXPAND_{}", std::process::id());
+        let own = format!("NOVAWIN_EXPAND_{}", std::process::id());
         unsafe { std::env::set_var(&own, format!("a%{own}%")) };
         assert_eq!(expand(&format!("%{own}%\\x")), format!("a%{own}%\\x"));
         let root = std::env::var("SystemRoot").unwrap();
-        assert_eq!(expand(r"100% %no-such-winrust% %SystemRoot%\x"), format!(r"100% %no-such-winrust% {root}\x"));
+        assert_eq!(expand(r"100% %no-such-novawin% %SystemRoot%\x"), format!(r"100% %no-such-novawin% {root}\x"));
         assert_eq!((expand("%%"), expand("")), ("%%".into(), String::new()));
     }
 

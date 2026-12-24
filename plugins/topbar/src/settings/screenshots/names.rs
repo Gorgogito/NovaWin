@@ -5,7 +5,7 @@ const STYLES: [&str; 3] = ["%Y-%m-%d %H-%M-%S", "%Y%m%d_%H%M%S", "%window %Y-%m-
 
 /// Only split the literal prefix. Keep any custom placeholders and escaped percent signs intact.
 fn parts(name: &str) -> (String, &str) {
-    let name = if name.is_empty() { shotcfg::DEFAULT_NAME } else { name };
+    let name = if name.is_empty() { shotcfg::default_name() } else { name };
     let mut rest = name;
     while let Some((_, tail)) = rest.split_once('%') {
         if let Some(next) = tail.strip_prefix('%') {
@@ -44,7 +44,7 @@ pub(super) unsafe fn rows(rows: &mut Vec<Row>, name: &str) {
     rows.push(head(t!("Имя файла снимка", "Screenshot file name", zh: "截图文件名", tw: "螢幕擷取檔名", ja: "スクリーンショットのファイル名", pt: "Nome do arquivo da captura", cs: "Název souboru snímku", es: "Nombre de archivo de la captura", de: "Dateiname für Screenshots", fr: "Nom du fichier de capture", tr: "Ekran görüntüsü dosya adı", ko: "스크린샷 파일 이름", uk: "Ім’я файлу знімка")));
     for style in STYLES {
         let current = prefix.clone();
-        rows.push(radio(shotcfg::file_name(style, date, "WinRust"), style == suffix, move || {
+        rows.push(radio(shotcfg::file_name(style, date, "NovaWin"), style == suffix, move || {
             let _ = save(&current, style);
         }));
     }
@@ -56,7 +56,7 @@ pub(super) unsafe fn rows(rows: &mut Vec<Row>, name: &str) {
         let edit = prefix.clone();
         rows.push(Row::new(t!("Префикс имени файла", "File name prefix", zh: "文件名前缀", tw: "檔名前綴", ja: "ファイル名の接頭辞", pt: "Prefixo do nome do arquivo", cs: "Předpona názvu souboru", es: "Prefijo del nombre de archivo", de: "Dateinamenpräfix", fr: "Préfixe du nom de fichier", tr: "Dosya adı öneki", ko: "파일 이름 접두사", uk: "Префікс імені файлу"), Kind::Action, move |_| open_field(FieldMode::ShotPrefix, edit.clone())).hint(&prefix));
     }
-    let example = shotcfg::file_name(&template(&prefix, suffix), date, "WinRust");
+    let example = shotcfg::file_name(&template(&prefix, suffix), date, "NovaWin");
     rows.push(Row::new(format!("{example}.{ext}"), Kind::Note, |_| {}));
 }
 
@@ -67,7 +67,7 @@ mod tests {
     #[test]
     fn editing_a_prefix_keeps_placeholders_and_treats_percent_as_text() {
         let (prefix, suffix) = parts("");
-        assert_eq!(template(&prefix, suffix), shotcfg::DEFAULT_NAME);
+        assert_eq!(template(&prefix, suffix), shotcfg::default_name());
         let name = template("100% ", "%window-%H");
         assert_eq!(parts(&name), ("100% ".into(), "%window-%H"));
         assert_eq!(shotcfg::file_name(&name, [2026, 12, 24, 9, 0, 0], "Editor"), "100% Editor-09");

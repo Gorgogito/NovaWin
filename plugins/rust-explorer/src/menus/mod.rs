@@ -55,7 +55,7 @@ pub(super) fn zip_menu(h: HWND, paths: &[PathBuf]) {
 }
 
 
-/// The short menu for the selection: WinRust's own, so it shows at once. `extra` = the items the long menu has on top,
+/// The short menu for the selection: NovaWin's own, so it shows at once. `extra` = the items the long menu has on top,
 /// their labels are reused here. Returns `(picked_id, share_entries)` (id 0: none).
 pub(super) fn quick_menu(h: HWND, paths: &[PathBuf], extra: &[(u32, &str)], shortcut: bool, at: Option<POINT>) -> (u32, Vec<share::ShareEntry>) {
     let single = paths.len() == 1;

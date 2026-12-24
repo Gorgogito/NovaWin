@@ -21,7 +21,7 @@ pub(crate) unsafe fn install(bar: *mut std::ffi::c_void) {
     let helper: Option<IDropTargetHelper> = CoCreateInstance(&CLSID_DragDropHelper, None, CLSCTX_INPROC_SERVER).ok();
     let t: IDropTarget = BarDropT { bar: bar as isize, helper }.into();
     // Registering works in an elevated bar too, but normal-rights apps' drags never reach it there: `poll` has to follow the mouse
-    if !winrust_common::proc::elevated() && RegisterDragDrop(HWND(bar), &t).is_ok() {
+    if !novawin_common::proc::elevated() && RegisterDragDrop(HWND(bar), &t).is_ok() {
         INSTALLED.set(true);
     }
     // The fallback stays on no matter how the registration went: drops that carry no OLE (an elevated bar

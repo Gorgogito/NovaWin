@@ -7,7 +7,7 @@ use crate::{
 use std::cell::{Cell, RefCell};
 use std::ptr::null;
 use windows_sys::Win32::Graphics::Gdi::*;
-use winrust_common::{quiet, style::pal, t};
+use novawin_common::{quiet, style::pal, t};
 
 pub(super) const HEAD: i32 = 116;
 pub(super) const LIST_ID: usize = 1;
@@ -54,7 +54,7 @@ pub(super) fn paint_centre(h: HWND, dc: HDC, r: RECT) {
         let mid = (px(HEAD) + r.bottom) / 2;
         draw::glyph(dc, "\u{EA8F}", RECT { top: mid - px(90), bottom: mid - px(20), ..r }, mix(p.dim, p.bg, 0.3), 32);
         draw::text(dc, t!("Уведомлений нет", "No notifications", tw: "沒有通知", uk: "Сповіщень немає", es: "Sin notificaciones"), RECT { top: mid - px(10), bottom: mid + px(18), ..r }, p.text, &Font::new("Segoe UI", 13, 600), DT_CENTER | DT_VCENTER | DT_SINGLELINE);
-        let sub = t!("Здесь появятся уведомления WinRust", "WinRust notifications will appear here", tw: "WinRust 通知將會顯示在這裡", uk: "Тут з'являться сповіщення WinRust", es: "Las notificaciones de WinRust aparecerán aquí");
+        let sub = t!("Здесь появятся уведомления NovaWin", "NovaWin notifications will appear here", tw: "NovaWin 通知將會顯示在這裡", uk: "Тут з'являться сповіщення NovaWin", es: "Las notificaciones de NovaWin aparecerán aquí");
         draw::text(dc, sub, RECT { top: mid + px(20), bottom: mid + px(44), ..r }, p.dim, &ui, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
     }
 }
@@ -128,7 +128,7 @@ pub(super) fn knob_step(h: HWND) {
         if k == target {
             KillTimer(h, 3);
         } else {
-            winrust_common::frames::next(h, 3);
+            novawin_common::frames::next(h, 3);
         }
     }
 }

@@ -53,13 +53,13 @@ pub(crate) use nav_layout::*;
 pub(crate) use nav_paint::*;
 pub(crate) use chrome::proc;
 
-// The colours come from the WinRust style the topbar gear picks (normal, terminal, dock, tiling): the same palette as the bar.
-pub use winrust_common::style::{pal, ui_face};
+// The colours come from the NovaWin style the topbar gear picks (normal, terminal, dock, tiling): the same palette as the bar.
+pub use novawin_common::style::{pal, ui_face};
 // sunk surfaces: darker than the window on the dark styles, white on the light one
 // a background the user picked is used as is: darkened, a white one turned grey (#355)
-pub(crate) fn own_bg() -> bool { winrust_common::style::custom_colors().is_some_and(|c| c[0] != u32::MAX) }
-pub fn listbg() -> u32 { if own_bg() { pal().bg } else if winrust_common::style::style().light() { winrust_common::style::card() } else { mix(pal().bg, 0, 0.22) } }
-pub fn pill() -> u32 { if own_bg() { mix(pal().bg, pal().text, 0.06) } else if winrust_common::style::style().light() { mix(pal().bg, pal().text, 0.06) } else { mix(pal().bg, 0, 0.35) } }
+pub(crate) fn own_bg() -> bool { novawin_common::style::custom_colors().is_some_and(|c| c[0] != u32::MAX) }
+pub fn listbg() -> u32 { if own_bg() { pal().bg } else if novawin_common::style::style().light() { novawin_common::style::card() } else { mix(pal().bg, 0, 0.22) } }
+pub fn pill() -> u32 { if own_bg() { mix(pal().bg, pal().text, 0.06) } else if novawin_common::style::style().light() { mix(pal().bg, pal().text, 0.06) } else { mix(pal().bg, 0, 0.35) } }
 pub fn off() -> u32 { mix(pal().dim, pal().bg, 0.45) }
 
 pub const CHROME_H: i32 = 88;
@@ -141,6 +141,7 @@ pub(crate) fn crumbs_of(dir: &Path) -> Vec<(String, PathBuf)> {
         match c {
             std::path::Component::RootDir => None, // folded into the drive part
             std::path::Component::Prefix(p) => { acc.push("\\"); Some((p.as_os_str().to_string_lossy().into_owned(), acc.clone())) }
+            _ if acc.as_os_str() == crate::sh::PORTABLE => Some((crate::sh::portable_label().into(), acc.clone())),
             _ => Some((c.as_os_str().to_string_lossy().into_owned(), acc.clone())),
         }
     }).collect()
@@ -199,7 +200,7 @@ pub(crate) fn mix(a: u32, b: u32, t: f32) -> u32 {
 /// off it is simply the target value (no frames scheduled).
 pub(crate) fn hv(key: i32, on: bool) -> f32 {
     let target = if on { 1.0 } else { 0.0 };
-    if !winrust_common::motion::enabled() {
+    if !novawin_common::motion::enabled() {
         return target;
     }
     let t = now();
@@ -216,7 +217,7 @@ pub(crate) fn hv(key: i32, on: bool) -> f32 {
 
 /// 1.0 right after a click, easing to 0 over 320 ms. No flash when Windows' animation effects are off.
 pub(crate) fn press_t(key: i32) -> f32 {
-    if !winrust_common::motion::enabled() {
+    if !novawin_common::motion::enabled() {
         return 0.0;
     }
     let (k, t0) = PRESS.get();
@@ -229,7 +230,7 @@ pub(crate) fn press_t(key: i32) -> f32 {
 /// Starts a paint pass of another child window that shares the hover / press easing (details pane).
 pub(crate) fn frame_begin() { BUSY.set(false); }
 /// Ends such a pass: another frame while something still eases.
-pub(crate) fn frame_end(h: HWND) { unsafe { if BUSY.get() { winrust_common::frames::next(h, 4); } else { KillTimer(h, 4); } } }
+pub(crate) fn frame_end(h: HWND) { unsafe { if BUSY.get() { novawin_common::frames::next(h, 4); } else { KillTimer(h, 4); } } }
 /// Flashes `key` like a toolbar button click (the press easing).
 pub(crate) fn press(key: i32) { PRESS.set((key, now())); }
 /// Eased hover (0..1) of an element of another child window sharing this easing.

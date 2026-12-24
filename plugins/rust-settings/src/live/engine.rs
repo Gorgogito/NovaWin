@@ -3,7 +3,7 @@
 use super::{RUN, RUN_NAME, SCREEN, Video, is_video, own, own_dir, screen_text};
 use crate::*;
 use std::path::{Path, PathBuf};
-use winrust_common::live_wallpaper::{Live, displays};
+use novawin_common::live_wallpaper::{Live, displays};
 
 /// Wallpaper Engine's Steam app id.
 const APP_ID: &str = "431960";
@@ -140,7 +140,7 @@ pub(super) fn engine_play(exe: &Path, video: Option<&str>) {
     let (exe, video) = (exe.to_path_buf(), video.map(str::to_string));
     std::thread::spawn(move || {
         const NO_WINDOW: u32 = 0x0800_0000;
-        let running = || ["wallpaper64.exe", "wallpaper32.exe"].iter().any(|n| !winrust_common::proc::pids(n).is_empty());
+        let running = || ["wallpaper64.exe", "wallpaper32.exe"].iter().any(|n| !novawin_common::proc::pids(n).is_empty());
         if !running() {
             if video.is_none() {
                 return; // nothing shows: nothing to take away
@@ -181,7 +181,7 @@ pub(crate) fn engine_stop_if(exe: &Path, target: &Path) -> bool {
         return false;
     }
     const NO_WINDOW: u32 = 0x0800_0000;
-    if ["wallpaper64.exe", "wallpaper32.exe"].iter().any(|n| !winrust_common::proc::pids(n).is_empty()) {
+    if ["wallpaper64.exe", "wallpaper32.exe"].iter().any(|n| !novawin_common::proc::pids(n).is_empty()) {
         for m in monitors {
             let _ = std::process::Command::new(exe)
                 .args(["-control", "closeWallpaper", "-monitor", &m.to_string()])
@@ -195,7 +195,7 @@ pub(crate) fn engine_stop_if(exe: &Path, target: &Path) -> bool {
 /// Wallpaper Engine's own window, to browse the Workshop or change a wallpaper's settings.
 pub fn open_engine() {
     if let Some(exe) = engine() {
-        winrust_common::launch::executable_args(&exe, &[]);
+        novawin_common::launch::executable_args(&exe, &[]);
     }
 }
 
@@ -209,7 +209,7 @@ pub(super) fn engine_rows(mut rows: Vec<Row>, exe: &Path) -> Vec<Row> {
     rows.push(Row::Item(t!("Выключить живые обои", "Turn live wallpaper off", ja: "ライブ壁紙をオフにする", pt: "Desativar plano de fundo animado", zh: "关闭动态壁纸", es: "Desactivar el fondo animado", de: "Live-Hintergrund ausschalten", fr: "Désactiver le fond animé", tr: "Canlı duvar kâğıdını kapat", tw: "關閉動態桌布", ko: "라이브 배경 화면 끄기", uk: "Вимкнути живі шпалери").into(), String::new(), Cmd::LiveOff));
     let own = own_dir().map(|d| own(&d)).unwrap_or_default();
     if !own.is_empty() {
-        rows.push(Row::Header(t!("Ваши видео", "Your videos", ja: "自分の動画", pt: "Seus vídeos", zh: "你的视频", es: "Tus vídeos", de: "Eigene Videos", fr: "Vos vidéos", tr: "Videolarınız", tw: "你的影片", ko: "내 동영상", uk: "Ваші відео").into()));
+        rows.push(Row::Header(t!("Ваши видео", "Your videos", ja: "自分の動画", pt: "Seus vídeos", zh: "你的视频", es: "Tus videos", de: "Eigene Videos", fr: "Vos vidéos", tr: "Videolarınız", tw: "你的影片", ko: "내 동영상", uk: "Ваші відео").into()));
         rows.extend(own.iter().cloned().map(|v| Row::Item(v.title.clone(), String::new(), Cmd::Video(v))));
         rows.extend(super::remove_rows(&own));
     }

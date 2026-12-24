@@ -1,11 +1,11 @@
 //! rust-settings: live wallpapers. With Wallpaper Engine installed, it plays them: every Workshop subscription (scenes, web
-//! pages and videos; a new one shows up the next time Settings opens) and the user's own videos (Videos\WinRust Wallpapers)
+//! pages and videos; a new one shows up the next time Settings opens) and the user's own videos (Videos\NovaWin Wallpapers)
 //! go to it through its command line (`-control openWallpaper`), and what it shows is read from its config.json. Without
 //! it there are only the user's own videos, played by rs-wallpaper.exe next to this exe.
 
 use super::*;
 use std::{cell::Cell, path::Path, path::PathBuf};
-use winrust_common::live_wallpaper::{Live, displays};
+use novawin_common::live_wallpaper::{Live, displays};
 
 
 mod engine;
@@ -15,14 +15,14 @@ use engine::{engine_play, engine_preview, engine_rows, engine_shown, same};
 pub use remove::remove;
 pub(super) use remove::remove_rows;
 
-pub(super) use winrust_common::startup::RUN_KEY as RUN;
-pub(super) const RUN_NAME: &str = "WinRustWallpaper";
+pub(super) use novawin_common::startup::RUN_KEY as RUN;
+pub(super) const RUN_NAME: &str = "NovaWinWallpaper";
 const VOLUMES: [u32; 5] = [0, 25, 50, 75, 100];
 const SPEEDS: [u32; 6] = [50, 75, 100, 125, 150, 200];
 /// What Media Foundation plays without extra codecs.
 const EXTS: [&str; 4] = ["mp4", "m4v", "mov", "wmv"];
 pub fn filter() -> String {
-    format!("{}\0*.mp4;*.m4v;*.mov;*.wmv", winrust_common::t!("Видео", "Video", zh: "视频", tw: "影片", ja: "動画", pt: "Vídeo", cs: "Video", es: "Vídeo", de: "Videos", fr: "Vidéos", tr: "Video", ko: "비디오", uk: "Відео"))
+    format!("{}\0*.mp4;*.m4v;*.mov;*.wmv", novawin_common::t!("Видео", "Video", zh: "视频", tw: "影片", ja: "動画", pt: "Vídeo", cs: "Video", es: "Video", de: "Videos", fr: "Vidéos", tr: "Video", ko: "비디오", uk: "Відео"))
 }
 
 thread_local! { pub(super) static SCREEN: Cell<usize> = const { Cell::new(1) } } // n = the n-th display (the first to begin with), 0 = all
@@ -45,7 +45,7 @@ pub(super) fn own_dir() -> Option<PathBuf> {
         let p = SHGetKnownFolderPath(&FOLDERID_Videos, KF_FLAG_DEFAULT, None).ok()?;
         let dir = p.to_string().ok().map(PathBuf::from);
         windows::Win32::System::Com::CoTaskMemFree(Some(p.0 as _));
-        Some(dir?.join("WinRust Wallpapers"))
+        Some(dir?.join("NovaWin Wallpapers"))
     }
 }
 
@@ -80,7 +80,7 @@ fn keep(src: &Path, dir: &Path) -> std::io::Result<PathBuf> {
 /// Keeps a copy of the user's video and plays it.
 pub fn add(src: &Path) -> Result<(), String> {
     if !is_video(src) {
-        return Err(t!("Нужно видео: mp4, m4v, mov или wmv", "A video is needed: mp4, m4v, mov or wmv", ja: "動画が必要です: mp4、m4v、mov、wmv", pt: "É preciso um vídeo: mp4, m4v, mov ou wmv", zh: "需要视频文件：mp4、m4v、mov 或 wmv", es: "Se necesita un vídeo: mp4, m4v, mov o wmv", de: "Ein Video wird benötigt: mp4, m4v, mov oder wmv", fr: "Il faut une vidéo : mp4, m4v, mov ou wmv", tr: "Video gerekli: mp4, m4v, mov veya wmv", tw: "需要影片：mp4、m4v、mov 或 wmv", ko: "동영상이 필요합니다: mp4, m4v, mov, wmv", uk: "Потрібне відео: mp4, m4v, mov або wmv").into());
+        return Err(t!("Нужно видео: mp4, m4v, mov или wmv", "A video is needed: mp4, m4v, mov or wmv", ja: "動画が必要です: mp4、m4v、mov、wmv", pt: "É preciso um vídeo: mp4, m4v, mov ou wmv", zh: "需要视频文件：mp4、m4v、mov 或 wmv", es: "Se necesita un video: mp4, m4v, mov o wmv", de: "Ein Video wird benötigt: mp4, m4v, mov oder wmv", fr: "Il faut une vidéo : mp4, m4v, mov ou wmv", tr: "Video gerekli: mp4, m4v, mov veya wmv", tw: "需要影片：mp4、m4v、mov 或 wmv", ko: "동영상이 필요합니다: mp4, m4v, mov, wmv", uk: "Потрібне відео: mp4, m4v, mov або wmv").into());
     }
     let dir = own_dir().ok_or_else(|| "Videos?".to_string())?;
     let dst = keep(src, &dir).map_err(|e| e.to_string())?;
@@ -134,7 +134,7 @@ pub fn play(video: Option<&str>) -> Result<(), String> {
     }
     let exe = std::env::current_exe().map_err(|e| e.to_string())?.with_file_name("rs-wallpaper.exe");
     if video.is_some() && !exe.is_file() {
-        return Err(t!("Нет rs-wallpaper.exe: переустановите «Параметры» через WinRust", "rs-wallpaper.exe is missing: reinstall Settings with WinRust", ja: "rs-wallpaper.exe がありません。WinRust で設定を再インストールしてください", pt: "Falta rs-wallpaper.exe: reinstale as Configurações pelo WinRust", zh: "缺少 rs-wallpaper.exe：请用 WinRust 重新安装“设置”", es: "Falta rs-wallpaper.exe: reinstala Configuración con WinRust", de: "rs-wallpaper.exe fehlt: Einstellungen mit WinRust neu installieren", fr: "rs-wallpaper.exe est absent : réinstallez Paramètres avec WinRust", tr: "rs-wallpaper.exe yok: Ayarlar’ı WinRust ile yeniden kurun", tw: "缺少 rs-wallpaper.exe：請用 WinRust 重新安裝「設定」", ko: "rs-wallpaper.exe가 없습니다. WinRust로 설정을 다시 설치하세요", uk: "Немає rs-wallpaper.exe: перевстановіть «Параметри» через WinRust").into());
+        return Err(t!("Нет rs-wallpaper.exe: переустановите «Параметры» через NovaWin", "rs-wallpaper.exe is missing: reinstall Settings with NovaWin", ja: "rs-wallpaper.exe がありません。NovaWin で設定を再インストールしてください", pt: "Falta rs-wallpaper.exe: reinstale as Configurações pelo NovaWin", zh: "缺少 rs-wallpaper.exe：请用 NovaWin 重新安装“设置”", es: "Falta rs-wallpaper.exe: reinstala Configuración con NovaWin", de: "rs-wallpaper.exe fehlt: Einstellungen mit NovaWin neu installieren", fr: "rs-wallpaper.exe est absent : réinstallez Paramètres avec NovaWin", tr: "rs-wallpaper.exe yok: Ayarlar’ı NovaWin ile yeniden kurun", tw: "缺少 rs-wallpaper.exe：請用 NovaWin 重新安裝「設定」", ko: "rs-wallpaper.exe가 없습니다. NovaWin로 설정을 다시 설치하세요", uk: "Немає rs-wallpaper.exe: перевстановіть «Параметри» через NovaWin").into());
     }
     let mut live = Live::load();
     live.set_video(screen().as_deref(), video.unwrap_or_default());
@@ -143,7 +143,7 @@ pub fn play(video: Option<&str>) -> Result<(), String> {
     sys::set_hkcu_string(RUN, RUN_NAME, &run);
     if video.is_some() {
         // a second copy exits at once: the running one follows the file
-        winrust_common::launch::executable_args(&exe, &[]);
+        novawin_common::launch::executable_args(&exe, &[]);
     }
     Ok(())
 }
@@ -209,14 +209,14 @@ fn pause_on() -> Option<bool> { Some(Live::load().pause) }
 pub(super) fn rows() -> Vec<Row> {
     let mut rows = vec![
         Row::Header(t!("Живые обои", "Live wallpapers", ja: "ライブ壁紙", pt: "Planos de fundo animados", zh: "动态壁纸", es: "Fondos animados", de: "Live-Hintergründe", fr: "Fonds animés", tr: "Canlı duvar kâğıtları", tw: "動態桌布", ko: "라이브 배경 화면", uk: "Живі шпалери").into()),
-        Row::Item(t!("Добавить видео…", "Add a video…", ja: "動画を追加…", pt: "Adicionar vídeo…", zh: "添加视频…", es: "Añadir un vídeo…", de: "Video hinzufügen …", fr: "Ajouter une vidéo…", tr: "Video ekle…", tw: "新增影片…", ko: "동영상 추가…", uk: "Додати відео…").into(), String::new(), Cmd::AddVideo),
+        Row::Item(t!("Добавить видео…", "Add a video…", ja: "動画を追加…", pt: "Adicionar vídeo…", zh: "添加视频…", es: "Agregar un video…", de: "Video hinzufügen …", fr: "Ajouter une vidéo…", tr: "Video ekle…", tw: "新增影片…", ko: "동영상 추가…", uk: "Додати відео…").into(), String::new(), Cmd::AddVideo),
     ];
     if let Some(exe) = engine() {
         return engine_rows(rows, &exe);
     }
     let videos = own_dir().map(|d| own(&d)).unwrap_or_default();
     if videos.is_empty() {
-        rows.push(Row::Info(t!("Видео", "Videos", ja: "動画", pt: "Vídeos", zh: "视频", es: "Vídeos", de: "Videos", fr: "Vidéos", tr: "Videolar", tw: "影片", ko: "동영상", uk: "Відео").into(), t!("пока нет", "none yet", ja: "まだありません", pt: "nenhum ainda", zh: "暂无", es: "todavía ninguno", de: "noch keine", fr: "aucune pour l’instant", tr: "henüz yok", tw: "尚無", ko: "아직 없음", uk: "поки немає").into()));
+        rows.push(Row::Info(t!("Видео", "Videos", ja: "動画", pt: "Vídeos", zh: "视频", es: "Videos", de: "Videos", fr: "Vidéos", tr: "Videolar", tw: "影片", ko: "동영상", uk: "Відео").into(), t!("пока нет", "none yet", ja: "まだありません", pt: "nenhum ainda", zh: "暂无", es: "todavía ninguno", de: "noch keine", fr: "aucune pour l’instant", tr: "henüz yok", tw: "尚無", ko: "아직 없음", uk: "поки немає").into()));
         return rows;
     }
     if displays().len() > 1 {
@@ -240,7 +240,7 @@ pub(super) fn rows() -> Vec<Row> {
 mod tests {
     #[test]
     fn remove_in_deletes_only_direct_videos_and_clears_active_entries() {
-        let base = std::env::temp_dir().join(format!("winrust-live-rm-{}", std::process::id()));
+        let base = std::env::temp_dir().join(format!("novawin-live-rm-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&base);
         let (own, outside, nested) = (base.join("own"), base.join("outside"), base.join("own").join("sub"));
         std::fs::create_dir_all(&nested).unwrap();
@@ -302,7 +302,7 @@ mod tests {
 
     #[test]
     fn own_videos_are_kept_once_and_listed_by_name() {
-        let base = std::env::temp_dir().join(format!("winrust-own-{}", std::process::id()));
+        let base = std::env::temp_dir().join(format!("novawin-own-{}", std::process::id()));
         let (from, to) = (base.join("from"), base.join("to"));
         std::fs::create_dir_all(&from).unwrap();
         std::fs::write(from.join("Rain.MP4"), b"a").unwrap();
@@ -317,7 +317,7 @@ mod tests {
 
     #[test]
     fn every_kind_of_project_is_listed_with_a_preview_inside_its_folder() {
-        let dir = std::env::temp_dir().join(format!("winrust-we-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("novawin-we-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("p.jpg"), b"x").unwrap();
         let project = |t: &str, preview: &str, title: &str| std::fs::write(dir.join("project.json"), format!(r#"{{"general":{{"properties":{{"type":"color"}}}},"type":"{t}","file":"scene.json","preview":"{preview}","title":"{title}"}}"#)).unwrap();
@@ -329,7 +329,7 @@ mod tests {
         }
         project("scene", "..\\\\p.jpg", ""); // a preview outside the folder is not used; no title: the folder's name
         let p = super::engine::project(&dir).unwrap();
-        assert!(p.preview.is_none() && p.title.starts_with("winrust-we-"));
+        assert!(p.preview.is_none() && p.title.starts_with("novawin-we-"));
         project("", "p.jpg", "T"); // a preset, not a wallpaper
         assert!(super::engine::project(&dir).is_none());
         let _ = std::fs::remove_dir_all(dir);
@@ -353,9 +353,9 @@ mod tests {
         assert!(super::same(item, "D:/SteamLibrary/steamapps/workshop/content/431960/2722810197/project.json"));
         assert!(super::same(item, "d:/steamlibrary/steamapps/workshop/content/431960/2722810197/scene.pkg"));
         assert!(!super::same(item, "D:/SteamLibrary/steamapps/workshop/content/431960/27228101970/scene.pkg"));
-        assert!(super::same(r"C:\Users\a\Videos\WinRust Wallpapers\Rain.mp4", "C:/Users/a/Videos/WinRust Wallpapers/Rain.mp4"));
-        assert!(super::same(r"\\?\C:\Users\a\Videos\WinRust Wallpapers\Rain.mp4", "C:/Users/a/Videos/WinRust Wallpapers/Rain.mp4"));
+        assert!(super::same(r"C:\Users\a\Videos\NovaWin Wallpapers\Rain.mp4", "C:/Users/a/Videos/NovaWin Wallpapers/Rain.mp4"));
+        assert!(super::same(r"\\?\C:\Users\a\Videos\NovaWin Wallpapers\Rain.mp4", "C:/Users/a/Videos/NovaWin Wallpapers/Rain.mp4"));
         assert!(super::same(r"\\?\UNC\server\share\Rain.mp4", "//server/share/Rain.mp4"));
-        assert!(!super::same(r"C:\Users\a\Videos\WinRust Wallpapers\Rain.mp4", "C:/Users/a/Videos/WinRust Wallpapers/Rain (2).mp4"));
+        assert!(!super::same(r"C:\Users\a\Videos\NovaWin Wallpapers\Rain.mp4", "C:/Users/a/Videos/NovaWin Wallpapers/Rain (2).mp4"));
     }
 }

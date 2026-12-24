@@ -96,7 +96,7 @@ fn rename_look(k: usize, s: &str) -> Result<(), String> {
 
 fn import_code(s: &str) -> Result<(), String> {
     let Some(mut th) = i18n::style::Theme::from_share_code(s) else {
-        return Err(t!("Это не код вида WinRust", "This is not a WinRust look code", ja: "WinRust の外観コードではありません", pt: "Este não é um código de aparência do WinRust", zh: "这不是 WinRust 外观代码", es: "Este no es un código de aspecto de WinRust", tw: "這不是 WinRust 外觀代碼", uk: "Це не код вигляду WinRust").to_string());
+        return Err(t!("Это не код вида NovaWin", "This is not a NovaWin look code", ja: "NovaWin の外観コードではありません", pt: "Este não é um código de aparência do NovaWin", zh: "这不是 NovaWin 外观代码", es: "Este no es un código de aspecto de NovaWin", tw: "這不是 NovaWin 外觀代碼", uk: "Це не код вигляду NovaWin").to_string());
     };
     let mut list = i18n::style::themes();
     let name = clean_name(&th.name);

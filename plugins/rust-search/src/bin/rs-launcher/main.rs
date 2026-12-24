@@ -65,8 +65,8 @@ use windows_sys::Win32::{
     },
 };
 
-use winrust_common::content;
-use winrust_common::style::{pal, style, ui_face};
+use novawin_common::content;
+use novawin_common::style::{pal, style, ui_face};
 mod format;
 mod hotkeys;
 mod ime;
@@ -95,7 +95,7 @@ use state::*;
 use wndproc::*;
 
 fn kill_search_host() {
-    winrust_common::proc::pids("SearchHost.exe").into_iter().for_each(winrust_common::proc::kill);
+    novawin_common::proc::pids("SearchHost.exe").into_iter().for_each(novawin_common::proc::kill);
 }
 
 /// Ends SearchHost the moment it opens a window (a WinEvent, no polling: a process snapshot costs ~9 ms, every 2 s that was
@@ -108,8 +108,8 @@ fn search_host_guard() {
         if id != 0 || child != 0 || unsafe { GetWindowThreadProcessId(w, &mut pid) } == 0 || pid == 0 || LAST.replace(pid) == pid {
             return;
         }
-        if winrust_common::proc::exe_name(pid).is_some_and(|n| n.eq_ignore_ascii_case("SearchHost.exe")) {
-            winrust_common::proc::kill(pid);
+        if novawin_common::proc::exe_name(pid).is_some_and(|n| n.eq_ignore_ascii_case("SearchHost.exe")) {
+            novawin_common::proc::kill(pid);
         }
     }
     kill_search_host();
@@ -118,7 +118,7 @@ fn search_host_guard() {
         SetWinEventHook(0x8000, 0x8000, null_mut(), Some(created), 0, 0, 0x0002);
         SetTimer(null_mut(), 0, 30_000, None);
         let mut m: MSG = zeroed();
-        while winrust_common::msg::next(&mut m) {
+        while novawin_common::msg::next(&mut m) {
             if m.message == WM_TIMER {
                 kill_search_host();
             }
@@ -127,16 +127,16 @@ fn search_host_guard() {
 }
 
 fn main() {
-    if winrust_common::extract::serve_filter() {
+    if novawin_common::extract::serve_filter() {
         return;
     }
-    if winrust_common::launch::args().nth(1).as_deref() == Some("--check") {
-        std::process::exit(mods_rt::check_cli(&winrust_common::launch::args().nth(2).unwrap_or_default()));
+    if novawin_common::launch::args().nth(1).as_deref() == Some("--check") {
+        std::process::exit(mods_rt::check_cli(&novawin_common::launch::args().nth(2).unwrap_or_default()));
     }
-    if winrust_common::launch::args().nth(1).as_deref() == Some("--autostart") {
+    if novawin_common::launch::args().nth(1).as_deref() == Some("--autostart") {
         let exe = std::env::current_exe().unwrap();
         let ok = std::process::Command::new("reg")
-            .args(winrust_common::reg::user_args(&["add", r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "/v", "rs-launcher", "/t", "REG_SZ", "/d", &format!("\"{}\"", exe.display()), "/f"]))
+            .args(novawin_common::reg::user_args(&["add", r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "/v", "rs-launcher", "/t", "REG_SZ", "/d", &format!("\"{}\"", exe.display()), "/f"]))
             .status()
             .map(|s| s.success())
             .unwrap_or(false);
@@ -168,20 +168,20 @@ fn main() {
         });
         let main = CreateWindowExW(WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_TOPMOST, cls.as_ptr(), wide(launcher_title()).as_ptr(), WS_POPUP, 0, 0, 10, 10, null_mut(), null_mut(), hi, null());
         if main.is_null() {
-            let msg = wide(&winrust_common::tf!("cannot create window (error {})", "cannot create window (error {})", zh: "无法创建搜索窗口（错误代码 {}）", es: "no se puede crear la ventana (error {})", tw: "無法建立視窗（錯誤 {}）", uk: "не вдалося створити вікно (помилка {})", GetLastError()));
+            let msg = wide(&novawin_common::tf!("cannot create window (error {})", "cannot create window (error {})", zh: "无法创建搜索窗口（错误代码 {}）", es: "no se puede crear la ventana (error {})", tw: "無法建立視窗（錯誤 {}）", uk: "не вдалося створити вікно (помилка {})", GetLastError()));
             MessageBoxW(null_mut(), msg.as_ptr(), wide(launcher_title()).as_ptr(), MB_ICONERROR);
             return;
         }
 
-        winrust_common::shortcuts::allow_broadcast(main as _);
+        novawin_common::shortcuts::allow_broadcast(main as _);
         SetTimer(main, T_SHORTCUTS, 30_000, None);
         st(|s| s.scale = scale);
-        winrust_common::apps::refresh_if_older(std::time::Duration::ZERO); // read once now: the first search must not wait
+        novawin_common::apps::refresh_if_older(std::time::Duration::ZERO); // read once now: the first search must not wait
         apply_style(main);
 
         if sync_hotkeys(main, true) == Some(false) {
-            let key = winrust_common::shortcuts::get(winrust_common::shortcuts::Action::SearchOpen).display();
-            let text = winrust_common::tf!("{} занят (запускатель уже работает?)", "{} is taken (is the launcher already running?)", ja: "{} は使用中です（ランチャーが既に実行中では？）", pt: "{} está em uso (o iniciador já está em execução?)", zh: "{} 已被占用（启动器是否已在运行？）", es: "{} está ocupado (¿el iniciador ya está en ejecución?)", tw: "{} 已被佔用（啟動器是否已在執行中？）", uk: "{} зайнято (запускач уже працює?)", key);
+            let key = novawin_common::shortcuts::get(novawin_common::shortcuts::Action::SearchOpen).display();
+            let text = novawin_common::tf!("{} занят (запускатель уже работает?)", "{} is taken (is the launcher already running?)", ja: "{} は使用中です（ランチャーが既に実行中では？）", pt: "{} está em uso (o iniciador já está em execução?)", zh: "{} 已被占用（启动器是否已在运行？）", es: "{} está ocupado (¿el iniciador ya está en ejecución?)", tw: "{} 已被佔用（啟動器是否已在執行中？）", uk: "{} зайнято (запускач уже працює?)", key);
             MessageBoxW(null_mut(), wide(&text).as_ptr(), wide(launcher_title()).as_ptr(), MB_ICONERROR);
             return;
         }
@@ -189,12 +189,12 @@ fn main() {
         run_startups(&st(|s| s.mods.clone()));
         // SearchHost is started by svchost as a packaged app, which ignores the IFEO block the installer sets: end it whenever it appears.
         // Only when the installer's block is present (an uninstalled / unblocked setup must get its search back).
-        let blocked = winrust_common::reg::exists(r"HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\SearchHost.exe", Some("Debugger"));
+        let blocked = novawin_common::reg::exists(r"HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\SearchHost.exe", Some("Debugger"));
         if blocked {
             std::thread::spawn(search_host_guard);
         }
         let mut msg: MSG = zeroed();
-        while winrust_common::msg::next(&mut msg) {
+        while novawin_common::msg::next(&mut msg) {
             TranslateMessage(&msg);
             DispatchMessageW(&msg);
         }
@@ -264,7 +264,7 @@ mod tests {
 
     #[test]
     fn purge_working_hint_follows_search_shortcuts() {
-        use winrust_common::shortcuts::{Action, MOD_CONTROL, NONE, Shortcut};
+        use novawin_common::shortcuts::{Action, MOD_CONTROL, NONE, Shortcut};
         assert!(purge_working_hint(Action::SearchOpen.default(), Action::SearchWinS.default()).contains("Alt+Space"));
         assert!(purge_working_hint(Shortcut::new(MOD_CONTROL, 0x20), Action::SearchWinS.default()).contains("Ctrl+Space"));
         assert!(purge_working_hint(NONE, Action::SearchWinS.default()).contains("Win+S"));
@@ -274,7 +274,7 @@ mod tests {
 
     #[test]
     fn launcher_hotkey_sig_tracks_only_search_hotkeys_and_bar() {
-        use winrust_common::shortcuts::{defaults, Action, MOD_CONTROL, Shortcut};
+        use novawin_common::shortcuts::{defaults, Action, MOD_CONTROL, Shortcut};
         let t = defaults();
         let mut other_tool = t;
         other_tool[Action::ExplorerRefresh as usize] = Shortcut::new(MOD_CONTROL, 0x52);

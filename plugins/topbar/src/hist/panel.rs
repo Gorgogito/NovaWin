@@ -135,7 +135,7 @@ pub unsafe fn show(bar: HWND, _cx: i32) {
     }
     let target = GetForegroundWindow();
     let hi = GetModuleHandleW(null());
-    let cls = crate::wide("WinRustClipboard");
+    let cls = crate::wide("NovaWinClipboard");
     if !CLASS_READY.replace(true) {
         let wc = WNDCLASSW {
             lpfnWndProc: Some(proc),

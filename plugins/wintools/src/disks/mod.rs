@@ -11,7 +11,7 @@ use windows_sys::Win32::{
     Storage::FileSystem::*,
     System::{IO::DeviceIoControl, Ioctl::*},
 };
-use winrust_common::{t, tf};
+use novawin_common::{t, tf};
 
 mod map;
 mod ops;
@@ -175,7 +175,7 @@ pub(super) fn load() {
 pub(super) fn current(h: HWND) -> Option<Volume> {
     let v = selected(list_h()).and_then(|i| ROWS.with_borrow(|r| r.get(i).cloned().flatten()));
     if v.is_none() {
-        info(h, t!("Выберите том", "Select a volume", tw: "請選擇磁碟區", uk: "Виберіть том", es: "Seleccione un volumen"));
+        info(h, t!("Выберите том", "Select a volume", tw: "請選擇磁碟區", uk: "Виберіть том", es: "Selecciona un volumen"));
     }
     v
 }

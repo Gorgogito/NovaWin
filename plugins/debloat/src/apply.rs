@@ -9,7 +9,7 @@ use std::{
     fs::{self, File, OpenOptions},
     io::{self, Write},
 };
-use winrust_common::{
+use novawin_common::{
     t, tf,
     tweaks::{TELEMETRY_TASKS, bg_regs, ntfs_regs, vbs_regs},
 };
@@ -95,8 +95,8 @@ fn apply_services(list: &[(&str, &str)], log: &mut Log) -> Result<u32, String> {
             Some("disabled") => println!("{}", tf!("пропуск {0}: уже отключена", "skip   {0}: already disabled", ja: "スキップ {0}: すでに無効です", pt: "ignorar {0}: já está desativado", zh: "跳过   {0}：已禁用", es: "omite  {0}: ya deshabilitado", de: "überspr. {0}: bereits deaktiviert", fr: "ignoré   {0} : déjà désactivé", tr: "atla   {0}: zaten kapalı", tw: "略過   {0}：已停用", uk: "пропуск {0}: уже вимкнено", svc)),
             Some(mode) => {
                 log.line(&format!("svc|{svc}|{mode}"))?; // log BEFORE changing
-                let ok = winrust_common::svc::set_start(svc, "disabled");
-                winrust_common::svc::stop(svc);
+                let ok = novawin_common::svc::set_start(svc, "disabled");
+                novawin_common::svc::stop(svc);
                 failed += !ok as u32;
                 println!("{}", tf!("{0}  {1}: {2} -> disabled", "{0}  {1}: {2} -> disabled", ja: "{0}  {1}: {2} -> disabled", pt: "{0}  {1}: {2} -> disabled", zh: "{0}  {1}: {2} -> disabled", es: "{0}  {1}: {2} -> deshabilitado", fr: "{0}  {1} : {2} -> désactivé", tr: "{0}  {1}: {2} -> kapalı", tw: "{0}  {1}：{2} -> disabled", uk: "{0}  {1}: {2} -> вимкнено", done(ok), svc, mode));
             }
@@ -162,7 +162,7 @@ fn apply_updaters(log: &mut Log) -> Result<u32, String> {
         // as the signed-in user (winget is a per-user app), elevated so installers do not ask; no window (conhost --headless).
         // Nothing is looked up in folders the user can write (PATH, the WindowsApps alias, their PowerShell modules): a planted
         // winget.cmd there would run as administrator. winget.exe is taken from the installed package itself.
-        let user = env::var(winrust_common::reg::SID_ENV).ok().filter(|s| winrust_common::reg::valid_sid(s)).map_or("([Security.Principal.WindowsIdentity]::GetCurrent().Name)".to_string(), |s| psq(&s));
+        let user = env::var(novawin_common::reg::SID_ENV).ok().filter(|s| novawin_common::reg::valid_sid(s)).map_or("([Security.Principal.WindowsIdentity]::GetCurrent().Name)".to_string(), |s| psq(&s));
         let system32 = format!(r"{}\System32", env::var("SystemRoot").unwrap_or_else(|_| r"C:\Windows".into()));
         let upgrade = r"$env:PSModulePath=$PSHOME+'\Modules'; $p=Get-AppxPackage Microsoft.DesktopAppInstaller | Where-Object {$_.PackageFamilyName -eq 'Microsoft.DesktopAppInstaller_8wekyb3d8bbwe'} | Select-Object -First 1; & ($p.InstallLocation+'\winget.exe') upgrade --all --silent --accept-source-agreements --accept-package-agreements --disable-interactivity";
         let conhost = psq(&format!(r"{system32}\conhost.exe"));
@@ -173,7 +173,7 @@ fn apply_updaters(log: &mut Log) -> Result<u32, String> {
              $t=New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At 12:00; \
              $s=New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable -AllowStartIfOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 2); \
              $p=New-ScheduledTaskPrincipal -UserId {user} -LogonType Interactive -RunLevel Highest; \
-             Register-ScheduledTask -TaskPath '\\WinRust\\' -TaskName 'Update apps' -Action $a -Trigger $t -Settings $s -Principal $p -Force -ErrorAction Stop | Out-Null"
+             Register-ScheduledTask -TaskPath '\\NovaWin\\' -TaskName 'Update apps' -Action $a -Trigger $t -Settings $s -Principal $p -Force -ErrorAction Stop | Out-Null"
         );
         let ok = ps(&script).0;
         failed += !ok as u32;

@@ -107,7 +107,7 @@ pub(super) unsafe fn step(fs: bool) -> bool {
         // Instant, not the tick count: that one only moves every 16 ms, and frames come closer than that
         let at = std::time::Instant::now();
         let dt = s.last_frame.replace(at).map_or(0.016, |last| (at - last).as_secs_f32().clamp(0.001, 0.05)) * speed();
-        let animate = winrust_common::motion::enabled();
+        let animate = novawin_common::motion::enabled();
         let ta = match size {
             _ if fs => 0.0,
             Size::Hidden => 0.0,

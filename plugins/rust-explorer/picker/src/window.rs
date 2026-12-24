@@ -162,8 +162,8 @@ pub(crate) unsafe fn refresh(h: HWND,v:&View,filters:&[(&str,&str)]) {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) enum PickerKey { Up, Refresh, Address, Search }
 
-pub(crate) fn picker_shortcut(table: &winrust_common::shortcuts::Table, vk: u32, mods: u32, on_list: bool) -> Option<PickerKey> {
-    use winrust_common::shortcuts::{Action, MOD_ALT, MOD_CONTROL, MOD_WIN};
+pub(crate) fn picker_shortcut(table: &novawin_common::shortcuts::Table, vk: u32, mods: u32, on_list: bool) -> Option<PickerKey> {
+    use novawin_common::shortcuts::{Action, MOD_ALT, MOD_CONTROL, MOD_WIN};
     let allow_in_edit = mods & (MOD_CONTROL | MOD_ALT | MOD_WIN) != 0 || matches!(vk, 0x70..=0x87);
     if on_list && table[Action::ExplorerParent as usize].matches(mods, vk) {
         return Some(PickerKey::Up);

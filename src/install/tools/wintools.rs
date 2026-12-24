@@ -1,6 +1,6 @@
 use super::*;
 use super::super::wintools_links::{self, WT_LINKS};
-use winrust_common::assoc::{WT_REPLACES, WT_TYPES};
+use novawin_common::assoc::{WT_REPLACES, WT_TYPES};
 
 pub(crate) fn wt_dir() -> PathBuf {
     program_files().join("wintools")
@@ -25,7 +25,7 @@ fn wt_redirect() -> Result<(), String> {
         }
         // Windows 11 filters notepad.exe to its Store app, which skips the Debugger above
         if reg_dword(&key, "UseFilter") == Some(1) {
-            run("reg", &["add", &key, "/v", "WinRustUseFilter", "/t", "REG_DWORD", "/d", "1", "/f"])?;
+            run("reg", &["add", &key, "/v", "NovaWinUseFilter", "/t", "REG_DWORD", "/d", "1", "/f"])?;
             run("reg", &["add", &key, "/v", "UseFilter", "/t", "REG_DWORD", "/d", "0", "/f"])?;
         }
         run("reg", &["add", &key, "/v", "Debugger", "/t", "REG_SZ", "/d", &exe, "/f"])?;
@@ -39,9 +39,9 @@ fn wt_restore() -> Result<(), String> {
         if wt_redirected(&key) {
             run("reg", &["delete", &key, "/v", "Debugger", "/f"])?;
         }
-        if reg_dword(&key, "WinRustUseFilter") == Some(1) {
+        if reg_dword(&key, "NovaWinUseFilter") == Some(1) {
             run("reg", &["add", &key, "/v", "UseFilter", "/t", "REG_DWORD", "/d", "1", "/f"])?;
-            run("reg", &["delete", &key, "/v", "WinRustUseFilter", "/f"])?;
+            run("reg", &["delete", &key, "/v", "NovaWinUseFilter", "/f"])?;
         }
     }
     Ok(())
@@ -82,7 +82,7 @@ fn wt_open_with() -> Result<(), String> {
         let what = i18n::tables::extra(what, what);
         add(&format!(r"HKLM\SOFTWARE\Classes\{prog}"), None, what)?;
         add(&format!(r"HKLM\SOFTWARE\Classes\{prog}\shell\open\command"), None, &format!("\"{exe}\" {tool} \"%1\""))?;
-        let caps = format!(r"SOFTWARE\WinRust\wintools\{tool}\Capabilities");
+        let caps = format!(r"SOFTWARE\NovaWin\wintools\{tool}\Capabilities");
         add(&format!(r"HKLM\{caps}"), Some("ApplicationName"), i18n::tables::extra(app, app))?;
         add(&format!(r"HKLM\{caps}"), Some("ApplicationDescription"), what)?;
         for e in exts {
@@ -102,7 +102,7 @@ fn wt_open_without() {
         let _ = run("reg", &["delete", r"HKLM\SOFTWARE\RegisteredApplications", "/v", app, "/f"]);
         let _ = run("reg", &["delete", &format!(r"HKLM\SOFTWARE\Classes\{prog}"), "/f"]);
     }
-    let _ = run("reg", &["delete", r"HKLM\SOFTWARE\WinRust\wintools", "/f"]);
+    let _ = run("reg", &["delete", r"HKLM\SOFTWARE\NovaWin\wintools", "/f"]);
 }
 
 pub(crate) fn wt_uninstall() -> Result<(), String> {

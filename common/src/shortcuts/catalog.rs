@@ -77,13 +77,13 @@ impl Tool {
         match self {
             Tool::Search => pf(r"rs-search\rs.exe") || pf(r"rs-search\rs-launcher.exe"),
             Tool::Topbar => pf(r"topbar\topbar.exe") || user_bin("topbar.exe") || !crate::proc::pids("topbar.exe").is_empty(),
-            Tool::Explorer => pf(r"rust-explorer\rust-explorer.exe") || pf(r"winrust-files\rs-files.exe") || user_bin("rust-explorer.exe"),
+            Tool::Explorer => pf(r"rust-explorer\rust-explorer.exe") || pf(r"novawin-files\rs-files.exe") || user_bin("rust-explorer.exe"),
             Tool::TaskMgr => pf(r"rtaskmgr\rtaskmgr-win32.exe"),
             Tool::PhotoView => pf(r"photoview\photoview.exe"),
             Tool::WizTree => {
-                pf(r"winrust-disk\wiztree.exe")
+                pf(r"novawin-disk\wiztree.exe")
                     || std::fs::read(program_file(r"wiztree\wiztree.exe"))
-                        .is_ok_and(|b| b.windows(12).any(|w| w == b"WinRust Disk"))
+                        .is_ok_and(|b| b.windows(12).any(|w| w == b"NovaWin Disk"))
             }
         }
     }
@@ -207,7 +207,7 @@ pub fn parse_table(text: &str) -> Table {
 /// Commented reference of every shortcut, used when opening `shortcuts.txt` directly in an editor.
 pub fn template_text(t: &Table) -> String {
     let mut out = String::from(
-        "# WinRust keyboard shortcuts\n\
+        "# NovaWin keyboard shortcuts\n\
          # Remove the leading '#' on a line to set a shortcut, or set it to 'none' to disable.\n\
          # Example: search.open = Ctrl+Space\n",
     );

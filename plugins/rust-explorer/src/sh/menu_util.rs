@@ -120,7 +120,7 @@ pub(crate) fn keep_on_screen(before: Vec<isize>) {
         for _ in 0..40 {
             std::thread::sleep(std::time::Duration::from_millis(150));
             for h in top_windows().into_iter().filter(|h| !before.contains(h)) {
-                let _ = winrust_common::place::reposition_dialog(h as _, false);
+                let _ = novawin_common::place::reposition_dialog(h as _, false);
             }
         }
     });

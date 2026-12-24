@@ -111,7 +111,7 @@ mod tests {
             let mut f: CHARFORMATW = std::mem::zeroed();
             f.cbSize = size_of::<CHARFORMATW>() as u32;
             send(e, 0x43A /* EM_GETCHARFORMAT */, SCF_DEFAULT as usize, &mut f as *mut _ as isize);
-            assert_eq!(f.crTextColor, winrust_common::style::pal().text);
+            assert_eq!(f.crTextColor, novawin_common::style::pal().text);
             assert_eq!((send(e, EM_GETMODIFY, 0, 0), send(e, EM_CANUNDO, 0, 0)), (0, 0));
 
             SelectObject(dc, old);

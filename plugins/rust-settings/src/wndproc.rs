@@ -26,15 +26,15 @@ pub(crate) unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: 
 
 unsafe fn handle(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
     unsafe {
-        if msg == winrust_common::style::msg() {
-            winrust_common::style::reload(); // the style or UI font changed: repaint in it
+        if msg == novawin_common::style::msg() {
+            novawin_common::style::reload(); // the style or UI font changed: repaint in it
             frame(hwnd);
-            winrust_common::icons::apply(hwnd, 1);
+            novawin_common::icons::apply(hwnd, 1);
             sync_ui_font_row(hwnd);
             return 0;
         }
-        if msg == winrust_common::shortcuts::msg() {
-            winrust_common::shortcuts::reload();
+        if msg == novawin_common::shortcuts::msg() {
+            novawin_common::shortcuts::reload();
             if APP.with_borrow(|a| a.page == SHORTCUTS_PAGE) {
                 refresh_page(hwnd);
             } else {
@@ -174,17 +174,17 @@ unsafe fn handle(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
                 if APP.with_borrow(|a| a.pick.as_ref().is_none_or(|pk| pk.t0.elapsed().as_millis() > 220)) {
                     KillTimer(hwnd, 4);
                 } else {
-                    winrust_common::frames::next(hwnd, 4);
+                    novawin_common::frames::next(hwnd, 4);
                 }
                 InvalidateRect(hwnd, null(), 0);
                 0
             }
             WM_MOUSEWHEEL => on_wheel(hwnd, wp, lp),
-            winrust_common::touch::WM_GESTURENOTIFY => {
-                winrust_common::touch::allow_vertical_pan(hwnd);
+            novawin_common::touch::WM_GESTURENOTIFY => {
+                novawin_common::touch::allow_vertical_pan(hwnd);
                 DefWindowProcW(hwnd, msg, wp, lp)
             }
-            winrust_common::touch::WM_GESTURE => on_gesture(hwnd, wp, lp),
+            novawin_common::touch::WM_GESTURE => on_gesture(hwnd, wp, lp),
             WM_TIMER if wp == 2 => on_refresh_timer(hwnd),
             WM_TIMER => {
                 // the countdown of an unconfirmed display change: at 0 it goes back by itself

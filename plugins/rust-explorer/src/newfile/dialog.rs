@@ -45,14 +45,14 @@ pub(super) fn cancel_label() -> &'static str { t!("Отмена", "Cancel", ja: 
 pub(super) unsafe fn button(dc: HDC, r: RECT, label: &str, primary: bool, is_hot: bool) {
     let p = ui::pal();
     let bg = if primary {
-        if is_hot { winrust_common::style::mix(p.accent, p.text, 0.15) } else { p.accent }
+        if is_hot { novawin_common::style::mix(p.accent, p.text, 0.15) } else { p.accent }
     } else if is_hot {
-        winrust_common::style::mix(p.bg, p.text, 0.14)
+        novawin_common::style::mix(p.bg, p.text, 0.14)
     } else {
-        winrust_common::style::mix(p.bg, p.text, 0.08)
+        novawin_common::style::mix(p.bg, p.text, 0.08)
     };
     ui::fill(dc, r, bg, ui::sc(16));
-    let fg = if primary { winrust_common::style::rgb(255, 255, 255) } else { p.text };
+    let fg = if primary { novawin_common::style::rgb(255, 255, 255) } else { p.text };
     ui::text(dc, label, r, fg, DT_CENTER | DT_SINGLELINE | DT_VCENTER);
 }
 
@@ -98,7 +98,7 @@ unsafe fn dlg_text(h: HWND) -> String {
 unsafe fn dlg_submit() {
     let Some((win, ext_h, name_h)) = DLG.with_borrow(|d| d.as_ref().map(|d| (d.win, d.ext, d.name))) else { return };
     let Some(ext) = normalize_ext(&dlg_text(ext_h)) else {
-        DLG.with_borrow_mut(|d| if let Some(d) = d { d.error = t!("Введите правильное расширение, например .md", "Enter a valid extension, for example .md", ja: "有効な拡張子を入力してください (例: .md)", pt: "Digite uma extensão válida, por exemplo .md", zh: "请输入有效的扩展名，例如 .md", es: "Escriba una extensión válida, por ejemplo .md", de: "Geben Sie eine gültige Erweiterung ein, zum Beispiel .md", fr: "Saisissez une extension valide, par exemple .md", tr: "Geçerli bir uzantı girin, örneğin .md", tw: "請輸入有效的副檔名，例如 .md", uk: "Введіть правильне розширення, наприклад .md").into(); });
+        DLG.with_borrow_mut(|d| if let Some(d) = d { d.error = t!("Введите правильное расширение, например .md", "Enter a valid extension, for example .md", ja: "有効な拡張子を入力してください (例: .md)", pt: "Digite uma extensão válida, por exemplo .md", zh: "请输入有效的扩展名，例如 .md", es: "Escribe una extensión válida, por ejemplo .md", de: "Geben Sie eine gültige Erweiterung ein, zum Beispiel .md", fr: "Saisissez une extension valide, par exemple .md", tr: "Geçerli bir uzantı girin, örneğin .md", tw: "請輸入有效的副檔名，例如 .md", uk: "Введіть правильне розширення, наприклад .md").into(); });
         InvalidateRect(win, ptr::null(), 0);
         return;
     };

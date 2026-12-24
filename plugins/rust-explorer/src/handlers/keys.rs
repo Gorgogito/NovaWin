@@ -6,18 +6,18 @@ use super::utf16_prefix_len;
 use crate::*;
 
 pub(crate) fn allow_close_tab_globally(on_list: bool, mods: u32) -> bool {
-    on_list || mods & (winrust_common::shortcuts::MOD_CONTROL | winrust_common::shortcuts::MOD_ALT | winrust_common::shortcuts::MOD_WIN) != 0
+    on_list || mods & (novawin_common::shortcuts::MOD_CONTROL | novawin_common::shortcuts::MOD_ALT | novawin_common::shortcuts::MOD_WIN) != 0
 }
 
 pub(crate) fn allow_fullscreen_key(in_text_input: bool, mods: u32, vk: u32) -> bool {
     !in_text_input
-        || mods & (winrust_common::shortcuts::MOD_CONTROL | winrust_common::shortcuts::MOD_ALT | winrust_common::shortcuts::MOD_WIN) != 0
+        || mods & (novawin_common::shortcuts::MOD_CONTROL | novawin_common::shortcuts::MOD_ALT | novawin_common::shortcuts::MOD_WIN) != 0
         || matches!(vk, 0x70..=0x87)
 }
 
 /// Resolves a key press in the file list to a configurable Explorer action (or legacy Ctrl+N / F3 / F4 / Alt+D fallback).
-fn resolve_explorer_shortcut(table: &winrust_common::shortcuts::Table, vk: u32, mods: u32, is_desk: bool, is_this_pc: bool) -> Option<winrust_common::shortcuts::Action> {
-    use winrust_common::shortcuts::{ALL, Action, Tool, MOD_ALT, MOD_CONTROL};
+fn resolve_explorer_shortcut(table: &novawin_common::shortcuts::Table, vk: u32, mods: u32, is_desk: bool, is_this_pc: bool) -> Option<novawin_common::shortcuts::Action> {
+    use novawin_common::shortcuts::{ALL, Action, Tool, MOD_ALT, MOD_CONTROL};
     let is = |a: Action| table[a as usize].matches(mods, vk);
     if !is_desk {
         for a in [
@@ -67,7 +67,7 @@ fn resolve_explorer_shortcut(table: &winrust_common::shortcuts::Table, vk: u32, 
 
 /// Handles configurable shortcuts and fixed list keys for the file list. Returns true when consumed.
 pub(crate) unsafe fn handle_list_key(h: HWND, vk: u32, mods: u32) -> bool {
-    use winrust_common::shortcuts::{self as sc, Action};
+    use novawin_common::shortcuts::{self as sc, Action};
     if sc::is_modifier_vk(vk) {
         return false;
     }
@@ -204,7 +204,7 @@ pub(crate) unsafe fn handle_list_key(h: HWND, vk: u32, mods: u32) -> bool {
 mod tests {
     #[test]
     fn ctrl_n_opens_tab_and_ctrl_shift_n_creates_folder_by_default() {
-        use winrust_common::shortcuts::{defaults, Action, Shortcut, MOD_CONTROL, MOD_SHIFT};
+        use novawin_common::shortcuts::{defaults, Action, Shortcut, MOD_CONTROL, MOD_SHIFT};
         let t = defaults();
         assert_eq!(Action::ExplorerNewFolder.default(), Shortcut::new(MOD_CONTROL | MOD_SHIFT, 0x4E));
         assert_eq!(Action::ExplorerNewTab.default(), Shortcut::new(MOD_CONTROL, 0x54));
@@ -228,12 +228,12 @@ mod tests {
 
         // F3 -> Search, Alt+D -> Address bar
         assert_eq!(super::resolve_explorer_shortcut(&t, 0x72, 0, false, false), Some(Action::ExplorerSearch));
-        assert_eq!(super::resolve_explorer_shortcut(&t, 0x44, winrust_common::shortcuts::MOD_ALT, false, false), Some(Action::ExplorerAddress));
+        assert_eq!(super::resolve_explorer_shortcut(&t, 0x44, novawin_common::shortcuts::MOD_ALT, false, false), Some(Action::ExplorerAddress));
     }
 
     #[test]
     fn delete_and_copy_path_are_configurable() {
-        use winrust_common::shortcuts::{defaults, Action, Shortcut, MOD_CONTROL, MOD_SHIFT};
+        use novawin_common::shortcuts::{defaults, Action, Shortcut, MOD_CONTROL, MOD_SHIFT};
         let t = defaults();
         assert_eq!(super::resolve_explorer_shortcut(&t, 0x2E, 0, false, false), Some(Action::ExplorerDelete));
         assert_eq!(super::resolve_explorer_shortcut(&t, 0x43, MOD_CONTROL | MOD_SHIFT, false, false), Some(Action::ExplorerCopyPath));
@@ -252,7 +252,7 @@ mod tests {
 
     #[test]
     fn ctrl_d_delete_fallback_respects_disable_and_override() {
-        use winrust_common::shortcuts::{defaults, Action, Shortcut, MOD_CONTROL, NONE};
+        use novawin_common::shortcuts::{defaults, Action, Shortcut, MOD_CONTROL, NONE};
         let t = defaults();
         assert_eq!(super::resolve_explorer_shortcut(&t, 0x44, MOD_CONTROL, false, false), Some(Action::ExplorerDelete));
 
@@ -267,7 +267,7 @@ mod tests {
 
     #[test]
     fn close_tab_requires_a_modifier_outside_the_file_list() {
-        use winrust_common::shortcuts::{MOD_CONTROL, MOD_SHIFT};
+        use novawin_common::shortcuts::{MOD_CONTROL, MOD_SHIFT};
         assert!(super::allow_close_tab_globally(true, 0));
         assert!(!super::allow_close_tab_globally(false, 0));
         assert!(!super::allow_close_tab_globally(false, MOD_SHIFT));
@@ -276,7 +276,7 @@ mod tests {
 
     #[test]
     fn fullscreen_key_allows_function_keys_and_modifiers_in_text_input() {
-        use winrust_common::shortcuts::{MOD_ALT, MOD_CONTROL};
+        use novawin_common::shortcuts::{MOD_ALT, MOD_CONTROL};
         assert!(super::allow_fullscreen_key(true, 0, 0x7A)); // F11 works in edit boxes
         assert!(super::allow_fullscreen_key(true, MOD_CONTROL, b'F' as u32));
         assert!(super::allow_fullscreen_key(true, MOD_ALT, b'F' as u32));

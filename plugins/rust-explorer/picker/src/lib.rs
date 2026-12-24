@@ -1,4 +1,4 @@
-//! WinRust's file-only Open dialog. The caller keeps its original picker as a fallback.
+//! NovaWin's file-only Open dialog. The caller keeps its original picker as a fallback.
 #![allow(unsafe_op_in_unsafe_fn)]
 mod listing;
 mod paint;
@@ -9,7 +9,7 @@ use windows_sys::Win32::{
     System::LibraryLoader::GetModuleHandleW,
     UI::{Controls::*, Input::KeyboardAndMouse::*, WindowsAndMessaging::*},
 };
-use winrust_common::{style::{pal, style, ui_face, icon_face}, t};
+use novawin_common::{style::{pal, style, ui_face, icon_face}, t};
 
 pub(crate) const READY: u32 = WM_APP+1;
 pub(crate) const ACTION: u32 = WM_APP+2;
@@ -23,7 +23,7 @@ pub(crate) const STATUS: i32 = 1006;
 pub(crate) const NATIVE: i32 = 1007;
 pub(crate) const BACK: i32 = 1008;
 pub(crate) const PLACE: i32 = 1010;
-pub(crate) const CLASS: &str = "WinRust.OpenPicker";
+pub(crate) const CLASS: &str = "NovaWin.OpenPicker";
 
 pub(crate) fn w(text: &str) -> Vec<u16> { text.encode_utf16().chain(Some(0)).collect() }
 
@@ -127,7 +127,7 @@ unsafe fn run(h: HWND,v: &View,folder: PathBuf, filters:&[(&str,&str)], host:HWN
             Some(((m.wParam & 0xffff) as i32,(m.wParam>>16) as u32))
         } else if key && m.hwnd != control(TYPES) {
             let vk=m.wParam as u32;
-            let mods=winrust_common::shortcuts::current_mods();
+            let mods=novawin_common::shortcuts::current_mods();
             let on_list=m.hwnd==control(LIST);
             match m.wParam as u16 {
                 VK_ESCAPE=>Some((IDCANCEL,0)),
@@ -136,7 +136,7 @@ unsafe fn run(h: HWND,v: &View,folder: PathBuf, filters:&[(&str,&str)], host:HWN
                 VK_RETURN if on_list=>Some((LIST,LBN_DBLCLK)),
                 VK_RETURN if matches!(GetDlgCtrlID(m.hwnd),BACK|UP|NATIVE|IDCANCEL|1010..=1014)=>Some((GetDlgCtrlID(m.hwnd),0)),
                 VK_RETURN=>Some((IDOK,0)),
-                _=>match picker_shortcut(&winrust_common::shortcuts::snapshot(), vk, mods, on_list) {
+                _=>match picker_shortcut(&novawin_common::shortcuts::snapshot(), vk, mods, on_list) {
                     Some(PickerKey::Up)=>Some((UP,0)),
                     Some(PickerKey::Refresh)=>Some((LOCATION,0)),
                     k @ Some(PickerKey::Address | PickerKey::Search)=>{
@@ -192,7 +192,7 @@ pub fn choose(owner: HWND, spec: &str, fallback: impl FnOnce() -> Option<PathBuf
         Choice::Cancel=>return None,
         Choice::File(path)=>path,
         Choice::Windows=>{
-            let prop=windows_sys::core::w!("WinRust.DirectPicker");
+            let prop=windows_sys::core::w!("NovaWin.DirectPicker");
             let marked=!owner.is_null() && unsafe { SetPropW(owner,prop,owner) }!=0;
             let file=fallback();
             if marked { unsafe { RemovePropW(owner,prop); } }
@@ -234,7 +234,7 @@ pub fn open(owner: HWND, folder: Option<&Path>, spec: &str, external: bool) -> C
         let dpi=owner_dpi(owner);
         let width=(860*dpi/96).min(r.right-r.left);
         let height=(570*dpi/96).min(r.bottom-r.top);
-        let title=format!("{}  ·  WinRust Explorer",t!("Открыть","Open",ja:"開く",pt:"Abrir",zh:"打开", es: "Abrir",tw:"開啟", uk: "Відкрити"));
+        let title=format!("{}  ·  NovaWin Explorer",t!("Открыть","Open",ja:"開く",pt:"Abrir",zh:"打开", es: "Abrir",tw:"開啟", uk: "Відкрити"));
         // Cross-process ownership attaches the input queues. Keep the host free
         // to process its hide request and its own validation messages.
         let (parent,host)=if external { (null_mut(),owner) } else { (owner,null_mut()) };
@@ -264,7 +264,7 @@ mod tests {
 
     #[test]
     fn picker_shortcuts_follow_registry_and_protect_text_edits() {
-        use winrust_common::shortcuts::{defaults, Action, Shortcut, MOD_CONTROL, MOD_SHIFT};
+        use novawin_common::shortcuts::{defaults, Action, Shortcut, MOD_CONTROL, MOD_SHIFT};
         let t = defaults();
         assert_eq!(picker_shortcut(&t, 0x08, 0, true), Some(PickerKey::Up));
         assert_eq!(picker_shortcut(&t, 0x08, 0, false), None);

@@ -100,7 +100,7 @@ pub(super) unsafe fn display_or_mute(_hwnd: HWND, op: Op) {
         Op::BarHere => {
             // the topbar reads the list once a second
             if let (Some(key), Some(on)) = (display::selected_key(), bar_here_on()) {
-                let _ = winrust_common::bar_displays::set_hidden(&key, on);
+                let _ = novawin_common::bar_displays::set_hidden(&key, on);
             }
             bar_here_changed();
         }
@@ -132,14 +132,14 @@ pub(super) unsafe fn display_or_mute(_hwnd: HWND, op: Op) {
         Op::Proxy => unsafe { open_prompt(_hwnd, Prompt::Proxy(false)) },
         Op::Pac => unsafe { open_prompt(_hwnd, Prompt::Proxy(true)) },
         Op::NightSchedule => unsafe { open_prompt(_hwnd, Prompt::NightSchedule) },
-        Op::WinRustAutoUpdate => {
-            if let Some(on) = winrust_autoupdate_on() {
-                set_winrust_autoupdate(!on);
+        Op::NovaWinAutoUpdate => {
+            if let Some(on) = novawin_autoupdate_on() {
+                set_novawin_autoupdate(!on);
             }
         }
-        Op::WinRustNotifyOnly => {
-            if let Some(on) = winrust_notify_only_on() {
-                set_winrust_notify_only(!on);
+        Op::NovaWinNotifyOnly => {
+            if let Some(on) = novawin_notify_only_on() {
+                set_novawin_notify_only(!on);
             }
         }
         _ => {}

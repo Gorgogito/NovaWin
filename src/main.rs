@@ -1,4 +1,4 @@
-// WinRust installer (plugin-launcher.exe): a small dark Win32 window and a command line that install / remove the plugins.
+// NovaWin installer (plugin-launcher.exe): a small dark Win32 window and a command line that install / remove the plugins.
 // The plugin exes are embedded (payload.txt, build.rs); a cargo target\release build reads payload\ two levels up in the repository. Needs admin (see app.manifest).
 //   main.rs     the plugin table (PLUGINS) and shared state
 //   install/    what each plugin changes in the system and how it is undone
@@ -6,8 +6,8 @@
 #![windows_subsystem = "windows"]
 #![allow(unsafe_op_in_unsafe_fn)]
 #[macro_use]
-extern crate winrust_common;
-use winrust_common as i18n;
+extern crate novawin_common;
+use novawin_common as i18n;
 mod cli;
 mod install;
 mod notify_ui;
@@ -52,8 +52,8 @@ const BORDER: u32 = rgb(62, 62, 62);
 const TEXT: u32 = rgb(240, 240, 240);
 const DIM: u32 = rgb(160, 160, 160);
 const ACCENT: u32 = rgb(118, 185, 0);
-const GOOD: u32 = winrust_common::style::GOOD;
-const BAD: u32 = winrust_common::style::BAD;
+const GOOD: u32 = novawin_common::style::GOOD;
+const BAD: u32 = novawin_common::style::BAD;
 const WM_DONE: u32 = WM_APP + 1;
 const WM_MOUSELEAVE: u32 = 0x02A3; // not exported by windows-sys under the enabled features
 
@@ -140,7 +140,7 @@ const PLUGINS: &[Plugin] = &[
         name: "wiztree",
         title: Tr("Анализ диска", "Disk analysis", "ディスク分析", "Análise de disco", "磁盘分析"),
         group: APPS,
-        desc: Tr("Анализ диска: карта занятого места (treemap) по MFT за секунды. Ярлык «WinRust Disk» в меню Пуск, запускается от администратора.", "Disk analysis: a treemap of used space from the MFT in seconds. A 'WinRust Disk' shortcut in the Start menu, runs as administrator.", "ディスク分析: MFT から使用領域のツリーマップを数秒で表示します。スタート メニューに「WinRust Disk」のショートカットが作られ、管理者として実行されます。", "Análise de disco: um treemap do espaço usado, a partir da MFT, em segundos. Um atalho 'WinRust Disk' no menu Iniciar, executado como administrador.", "磁盘分析：几秒内从 MFT 画出已用空间的矩形树图。开始菜单里有「WinRust Disk」快捷方式，以管理员身份运行。"),
+        desc: Tr("Анализ диска: карта занятого места (treemap) по MFT за секунды. Ярлык «NovaWin Disk» в меню Пуск, запускается от администратора.", "Disk analysis: a treemap of used space from the MFT in seconds. A 'NovaWin Disk' shortcut in the Start menu, runs as administrator.", "ディスク分析: MFT から使用領域のツリーマップを数秒で表示します。スタート メニューに「NovaWin Disk」のショートカットが作られ、管理者として実行されます。", "Análise de disco: um treemap do espaço usado, a partir da MFT, em segundos. Um atalho 'NovaWin Disk' no menu Iniciar, executado como administrador.", "磁盘分析：几秒内从 MFT 画出已用空间的矩形树图。开始菜单里有「NovaWin Disk」快捷方式，以管理员身份运行。"),
         warn: Tr("Ничего системного не меняется: файл в Program Files и ярлык в меню Пуск.", "Nothing in the system is changed: a file in Program Files and a Start menu shortcut.", "システムは何も変更されません: Program Files 内のファイルとスタート メニューのショートカットのみです。", "Nada no sistema é alterado: um arquivo em Program Files e um atalho no menu Iniciar.", "不更改系统里的任何东西：只在 Program Files 里放一个文件，并建一个开始菜单快捷方式。"),
         installed: || wz_dir().join("wiztree.exe").is_file() || wz_old_install(),
         actions: Some((wz_install, wz_uninstall)),
@@ -165,7 +165,7 @@ const PLUGINS: &[Plugin] = &[
         title: Tr("Параметры", "Settings", "設定", "Configurações", "设置"),
         group: APPS,
         desc: Tr("Параметры на Rust: экран (разрешение, частота), звук (громкость), тема, о системе. Win+I и меню панели открывают их, а не Параметры Windows, поэтому Проводник не нужен. Остальные разделы открывают системные.", "Settings in Rust: display (resolution, refresh rate), sound (volume), theme, about. Win+I and the bar menus open it instead of Windows Settings, so Explorer is not needed. Other pages open the system ones.", "Rust 製の設定: ディスプレイ (解像度、リフレッシュ レート)、サウンド (音量)、テーマ、バージョン情報。Win+I とバーのメニューが Windows の設定の代わりにこれを開くため、エクスプローラーは不要です。その他のページはシステムの設定を開きます。", "Configurações em Rust: tela (resolução, taxa de atualização), som (volume), tema, sobre. Win+I e os menus da barra a abrem no lugar das Configurações do Windows, então o Explorer não é necessário. As outras páginas abrem as do sistema.", "用 Rust 写的设置：显示（分辨率、刷新率）、声音（音量）、主题、关于。Win+I 和栏上的菜单会打开它而不是 Windows 设置，因此不需要资源管理器。其它页面仍然打开系统自带的。"),
-        warn: Tr("Ничего системного не меняется: файл в Program Files и ярлык «WinRust Settings» в меню Пуск. Win+I начинает открывать их; удалите плагин, и всё вернётся.", "Nothing in the system is changed: a file in Program Files and a 'WinRust Settings' Start menu shortcut. Win+I starts opening this window; uninstall the plugin and it goes back.", "システムは何も変更されません: Program Files 内のファイルと、スタート メニューの「WinRust Settings」ショートカットのみです。Win+I でこのウィンドウが開くようになります。プラグインをアンインストールすると元に戻ります。", "Nada no sistema é alterado: um arquivo em Program Files e um atalho 'WinRust Settings' no menu Iniciar. O Win+I passa a abrir esta janela; desinstale o plugin e ele volta ao normal.", "不更改系统里的任何东西：只在 Program Files 里放一个文件，并建一个「WinRust Settings」开始菜单快捷方式。Win+I 会开始打开这个窗口；卸载插件后就会恢复原状。"),
+        warn: Tr("Ничего системного не меняется: файл в Program Files и ярлык «NovaWin Settings» в меню Пуск. Win+I начинает открывать их; удалите плагин, и всё вернётся.", "Nothing in the system is changed: a file in Program Files and a 'NovaWin Settings' Start menu shortcut. Win+I starts opening this window; uninstall the plugin and it goes back.", "システムは何も変更されません: Program Files 内のファイルと、スタート メニューの「NovaWin Settings」ショートカットのみです。Win+I でこのウィンドウが開くようになります。プラグインをアンインストールすると元に戻ります。", "Nada no sistema é alterado: um arquivo em Program Files e um atalho 'NovaWin Settings' no menu Iniciar. O Win+I passa a abrir esta janela; desinstale o plugin e ele volta ao normal.", "不更改系统里的任何东西：只在 Program Files 里放一个文件，并建一个「NovaWin Settings」开始菜单快捷方式。Win+I 会开始打开这个窗口；卸载插件后就会恢复原状。"),
         installed: || st_dir().join("rust-settings.exe").is_file(),
         actions: Some((st_install, st_uninstall)),
         settings: false,
@@ -176,8 +176,8 @@ const PLUGINS: &[Plugin] = &[
         name: "rust-shortcuts",
         title: Tr("Горячие клавиши", "Shortcuts", "ショートカット", "Atalhos", "快捷键设置"),
         group: APPS,
-        desc: Tr("Настройка горячих клавиш для всех установленных программ WinRust: глобальные и внутри окон, с проверкой конфликтов.", "Shortcut settings for every installed WinRust tool: global and in-window keys, with conflict checks.", "インストール済みのすべての WinRust ツールのショートカット設定: グローバルとウィンドウ内、競合チェック付き。", "Configuração de atalhos para todos os programas da WinRust instalados: globais e por janela, com detecção de conflitos.", "为所有已安装的 WinRust 工具调整快捷键：涵盖全局热键与窗口内快捷键，并支持冲突检测。"),
-        warn: Tr("Ничего системного не меняется: файл в Program Files и ярлык «WinRust Shortcuts» в меню Пуск.", "Nothing in the system is changed: a file in Program Files and a 'WinRust Shortcuts' Start menu shortcut.", "システムは何も変更されません: Program Files 内のファイルと、スタート メニューの「WinRust Shortcuts」ショートカットのみです。", "Nada no sistema é alterado: um arquivo em Program Files e um atalho 'WinRust Shortcuts' no menu Iniciar.", "不更改系统里的任何东西：只在 Program Files 里放一个文件，并建一个「WinRust Shortcuts」开始菜单快捷方式。"),
+        desc: Tr("Настройка горячих клавиш для всех установленных программ NovaWin: глобальные и внутри окон, с проверкой конфликтов.", "Shortcut settings for every installed NovaWin tool: global and in-window keys, with conflict checks.", "インストール済みのすべての NovaWin ツールのショートカット設定: グローバルとウィンドウ内、競合チェック付き。", "Configuração de atalhos para todos os programas da NovaWin instalados: globais e por janela, com detecção de conflitos.", "为所有已安装的 NovaWin 工具调整快捷键：涵盖全局热键与窗口内快捷键，并支持冲突检测。"),
+        warn: Tr("Ничего системного не меняется: файл в Program Files и ярлык «NovaWin Shortcuts» в меню Пуск.", "Nothing in the system is changed: a file in Program Files and a 'NovaWin Shortcuts' Start menu shortcut.", "システムは何も変更されません: Program Files 内のファイルと、スタート メニューの「NovaWin Shortcuts」ショートカットのみです。", "Nada no sistema é alterado: um arquivo em Program Files e um atalho 'NovaWin Shortcuts' no menu Iniciar.", "不更改系统里的任何东西：只在 Program Files 里放一个文件，并建一个「NovaWin Shortcuts」开始菜单快捷方式。"),
         installed: || ks_dir().join("rust-shortcuts.exe").is_file(),
         actions: Some((ks_install, ks_uninstall)),
         settings: false,
@@ -188,7 +188,7 @@ const PLUGINS: &[Plugin] = &[
         name: "rust-explorer-app",
         title: Tr("Файловый менеджер", "File manager", "ファイル マネージャー", "Gerenciador de arquivos", "文件管理器"),
         group: APPS,
-        desc: Tr("Только файловый менеджер rust-explorer: ярлык «WinRust Explorer» в меню Пуск рядом с обычной панелью задач Windows. Проводник не заменяется, topbar не нужен.", "Just the rust-explorer file manager: a 'WinRust Explorer' Start menu shortcut next to the regular Windows taskbar. Explorer is not replaced, topbar is not needed.", "ファイル マネージャー rust-explorer のみ: 通常の Windows タスク バーと一緒に使える「WinRust Explorer」のスタート メニュー ショートカットです。エクスプローラーは置き換えず、topbar も不要です。", "Só o gerenciador de arquivos rust-explorer: um atalho 'WinRust Explorer' no menu Iniciar, ao lado da barra de tarefas normal do Windows. O Explorer não é substituído e o topbar não é necessário.", "仅安装 rust-explorer 文件管理器：在开始菜单中添加「WinRust Explorer」快捷方式，与常规 Windows 任务栏一起使用。不替换资源管理器，也不需要 topbar。"),
+        desc: Tr("Только файловый менеджер rust-explorer: ярлык «NovaWin Explorer» в меню Пуск рядом с обычной панелью задач Windows. Проводник не заменяется, topbar не нужен.", "Just the rust-explorer file manager: a 'NovaWin Explorer' Start menu shortcut next to the regular Windows taskbar. Explorer is not replaced, topbar is not needed.", "ファイル マネージャー rust-explorer のみ: 通常の Windows タスク バーと一緒に使える「NovaWin Explorer」のスタート メニュー ショートカットです。エクスプローラーは置き換えず、topbar も不要です。", "Só o gerenciador de arquivos rust-explorer: um atalho 'NovaWin Explorer' no menu Iniciar, ao lado da barra de tarefas normal do Windows. O Explorer não é substituído e o topbar não é necessário.", "仅安装 rust-explorer 文件管理器：在开始菜单中添加「NovaWin Explorer」快捷方式，与常规 Windows 任务栏一起使用。不替换资源管理器，也不需要 topbar。"),
         warn: Tr("Ничего системного не меняется: файл в Program Files и ярлык в меню Пуск.", "Nothing in the system changes: a file in Program Files and a Start menu shortcut.", "システムは何も変更しません: Program Files のファイルとスタート メニューのショートカットだけです。", "Nada no sistema muda: um arquivo em Arquivos de Programas e um atalho no menu Iniciar.", "不更改任何系统设置：仅在 Program Files 中放置文件并添加开始菜单快捷方式。"),
         installed: || files_dir().join(FILES_EXE).is_file(),
         actions: Some((files_install, files_uninstall)),
@@ -200,8 +200,8 @@ const PLUGINS: &[Plugin] = &[
         name: "wintools",
         title: Tr("Блокнот, Калькулятор и др.", "Notepad, Calculator & co.", "メモ帳、電卓など", "Bloco de Notas, Calculadora e mais", "记事本、计算器等"),
         group: REPLACE,
-        desc: Tr("Свои Блокнот, Калькулятор, редактор реестра, Просмотр событий, Диспетчер устройств, Управление дисками, плеер и уведомления: ярлыки «WinRust …» в меню Пуск.", "Own Notepad, Calculator, Registry Editor, Event Viewer, Device Manager, Disk Management, media player and notifications: 'WinRust ...' Start menu shortcuts.", "独自のメモ帳、電卓、レジストリ エディター、イベント ビューアー、デバイス マネージャー、ディスクの管理、メディア プレーヤー、通知: スタート メニューの「WinRust …」ショートカットです。", "Bloco de Notas, Calculadora, Editor do Registro, Visualizador de Eventos, Gerenciador de Dispositivos, Gerenciamento de Disco, player e notificações próprios: atalhos 'WinRust ...' no menu Iniciar.", "自带的记事本、计算器、注册表编辑器、事件查看器、设备管理器、磁盘管理、媒体播放器和通知：开始菜单中的「WinRust …」快捷方式。"),
-        warn: Tr("Блокнот, Калькулятор, regedit, Просмотр событий, Диспетчер устройств, Управление дисками и Windows Media Player будут ЗАМЕНЕНЫ на программы WinRust (через реестр, системные файлы не меняются). Удаление wintools всё возвращает.", "Notepad, Calculator, regedit, Event Viewer, Device Manager, Disk Management and Windows Media Player will be REPLACED by the WinRust ones (through the registry, system files stay). Uninstalling wintools brings them back.", "メモ帳、電卓、regedit、イベント ビューアー、デバイス マネージャー、ディスクの管理、Windows Media Player は WinRust のものに置き換えられます (レジストリ経由、システム ファイルは変更しません)。wintools を削除すると元に戻ります。", "Bloco de Notas, Calculadora, regedit, Visualizador de Eventos, Gerenciador de Dispositivos, Gerenciamento de Disco e Windows Media Player serão SUBSTITUÍDOS pelos do WinRust (pelo registro, os arquivos do sistema não mudam). Desinstalar o wintools restaura tudo.", "记事本、计算器、regedit、事件查看器、设备管理器、磁盘管理和 Windows Media Player 将被 WinRust 版本替换（通过注册表，系统文件不变）。卸载 wintools 即可恢复。"),
+        desc: Tr("Свои Блокнот, Калькулятор, редактор реестра, Просмотр событий, Диспетчер устройств, Управление дисками, плеер и уведомления: ярлыки «NovaWin …» в меню Пуск.", "Own Notepad, Calculator, Registry Editor, Event Viewer, Device Manager, Disk Management, media player and notifications: 'NovaWin ...' Start menu shortcuts.", "独自のメモ帳、電卓、レジストリ エディター、イベント ビューアー、デバイス マネージャー、ディスクの管理、メディア プレーヤー、通知: スタート メニューの「NovaWin …」ショートカットです。", "Bloco de Notas, Calculadora, Editor do Registro, Visualizador de Eventos, Gerenciador de Dispositivos, Gerenciamento de Disco, player e notificações próprios: atalhos 'NovaWin ...' no menu Iniciar.", "自带的记事本、计算器、注册表编辑器、事件查看器、设备管理器、磁盘管理、媒体播放器和通知：开始菜单中的「NovaWin …」快捷方式。"),
+        warn: Tr("Блокнот, Калькулятор, regedit, Просмотр событий, Диспетчер устройств, Управление дисками и Windows Media Player будут ЗАМЕНЕНЫ на программы NovaWin (через реестр, системные файлы не меняются). Удаление wintools всё возвращает.", "Notepad, Calculator, regedit, Event Viewer, Device Manager, Disk Management and Windows Media Player will be REPLACED by the NovaWin ones (through the registry, system files stay). Uninstalling wintools brings them back.", "メモ帳、電卓、regedit、イベント ビューアー、デバイス マネージャー、ディスクの管理、Windows Media Player は NovaWin のものに置き換えられます (レジストリ経由、システム ファイルは変更しません)。wintools を削除すると元に戻ります。", "Bloco de Notas, Calculadora, regedit, Visualizador de Eventos, Gerenciador de Dispositivos, Gerenciamento de Disco e Windows Media Player serão SUBSTITUÍDOS pelos do NovaWin (pelo registro, os arquivos do sistema não mudam). Desinstalar o wintools restaura tudo.", "记事本、计算器、regedit、事件查看器、设备管理器、磁盘管理和 Windows Media Player 将被 NovaWin 版本替换（通过注册表，系统文件不变）。卸载 wintools 即可恢复。"),
         installed: || wt_dir().join("wintools.exe").is_file(),
         actions: Some((wt_install, wt_uninstall)),
         settings: false,
@@ -254,7 +254,7 @@ thread_local! { static SETTINGS: Cell<Option<usize>> = const { Cell::new(None) }
 thread_local! { static HOVER: Cell<Option<usize>> = const { Cell::new(None) }; }
 
 fn main() {
-    let args: Vec<String> = winrust_common::launch::args().skip(1).collect();
+    let args: Vec<String> = novawin_common::launch::args().skip(1).collect();
     if args.first().map(String::as_str) == Some("--apply-uri") {
         let raw = args.get(1).map(String::as_str).unwrap_or("");
         if let Some(ver) = notify_ui::parse_apply_uri(raw) {
@@ -284,16 +284,16 @@ fn main() {
         input.GdiplusVersion = 1;
         GdiplusStartup(&mut token, &input, null_mut());
         let hi = GetModuleHandleW(null());
-        let cls = wide("WinRust");
+        let cls = wide("NovaWin");
         let wc = WNDCLASSW { lpfnWndProc: Some(proc), hInstance: hi, hCursor: LoadCursorW(null_mut(), IDC_ARROW), lpszClassName: cls.as_ptr(), ..zeroed() };
         RegisterClassW(&wc);
         let s = ui::scale();
         let style = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;
         let mut r = RECT { left: 0, top: 0, right: (WIN_W * s) as i32, bottom: (WIN_H * s) as i32 };
         AdjustWindowRect(&mut r, style, 0);
-        let title = wide("WinRust");
+        let title = wide("NovaWin");
         let hwnd = CreateWindowExW(0, cls.as_ptr(), title.as_ptr(), style | WS_VISIBLE, CW_USEDEFAULT, CW_USEDEFAULT, r.right - r.left, r.bottom - r.top, null_mut(), null_mut(), hi, null());
-        winrust_common::icons::apply(hwnd, 1);
+        novawin_common::icons::apply(hwnd, 1);
         let h = hwnd as isize;
         thread::spawn(move || {
             if update::look_for_update().is_some() {
@@ -303,7 +303,7 @@ fn main() {
         DwmSetWindowAttribute(hwnd, 20, &1i32 as *const i32 as *const _, 4); // dark title bar
         DwmSetWindowAttribute(hwnd, 35, &ui::HEAD as *const u32 as *const _, 4); // caption colour = the header's (Win11; ignored on Win10)
         let mut m: MSG = zeroed();
-        while winrust_common::msg::next(&mut m) {
+        while novawin_common::msg::next(&mut m) {
             TranslateMessage(&m);
             DispatchMessageW(&m);
         }

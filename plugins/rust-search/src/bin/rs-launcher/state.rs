@@ -1,7 +1,7 @@
 use crate::*;
 
 pub(crate) type Rgb = (u8, u8, u8);
-// Colours of the WinRust style the topbar gear picks (normal, terminal, dock, tiling): the same palette as the bar.
+// Colours of the NovaWin style the topbar gear picks (normal, terminal, dock, tiling): the same palette as the bar.
 pub(crate) fn cr(c: u32) -> Rgb {
     (c as u8, (c >> 8) as u8, (c >> 16) as u8)
 }
@@ -95,7 +95,7 @@ pub(crate) struct St {
     pub(crate) programs: Vec<String>,  // what Run can start by name (PATH, App Paths): read when Run mode opens
     pub(crate) folder: run::Folder,    // the entries of the folder typed last into Run
     pub(crate) folder_asked: String,   // the folder being read, or read last
-    pub(crate) mods: Vec<winrust_common::mods::Mod>, // the user's mods, re-read on every open
+    pub(crate) mods: Vec<novawin_common::mods::Mod>, // the user's mods, re-read on every open
     pub(crate) pins: Vec<String>,      // results pinned to the top of search (right-click menu), re-read on every open
     pub(crate) mod_keys: Vec<String>,  // command of each registered mod hotkey (hotkey id = MOD_KEY0 + index)
     pub(crate) scripts: Vec<(std::path::PathBuf, std::time::SystemTime, Option<std::sync::Arc<script::Script>>)>, // loaded script mods (None: failed)
@@ -139,7 +139,7 @@ pub(crate) fn argb(c: Rgb) -> u32 {
 
 /// Asks every drive's service, in drive order; a drive whose service is down or busy is skipped.
 pub(crate) fn ask(q: &str) -> Vec<String> {
-    winrust_common::search::ask_all(q)
+    novawin_common::search::ask_all(q)
 }
 
 pub(crate) fn is_app(path: &str) -> bool {
@@ -149,7 +149,7 @@ pub(crate) fn is_app(path: &str) -> bool {
 
 /// (title, subtitle) for a result row.
 pub(crate) fn labels(path: &str) -> (String, String) {
-    use winrust_common::{apps, t};
+    use novawin_common::{apps, t};
     if let Some((a, b, ..)) = quick::split(path) {
         return (a.into(), b.into());
     }
@@ -161,7 +161,7 @@ pub(crate) fn labels(path: &str) -> (String, String) {
     let (dir, file) = path.rsplit_once('\\').unwrap_or(("", path));
     if is_app(path) {
         let stem = file.trim_end_matches(".lnk").trim_end_matches(".LNK");
-        (winrust_common::tables::start_name(stem).to_owned(), application())
+        (novawin_common::tables::start_name(stem).to_owned(), application())
     } else {
         (file.to_string(), dir.to_string())
     }
@@ -169,9 +169,9 @@ pub(crate) fn labels(path: &str) -> (String, String) {
 
 /// (title, subtitle) for a Run mode row.
 pub(crate) fn run_labels(line: &str, src: Option<run::Src>) -> (String, String) {
-    use winrust_common::t;
+    use novawin_common::t;
     let desc = |i: usize| {
-        winrust_common::tables::extra(run::KNOWN[i].2, t!(run::KNOWN[i].1, run::KNOWN[i].2, ja: run::KNOWN[i].3, pt: run::KNOWN[i].4, zh: run::KNOWN[i].5, es: run::KNOWN[i].6))
+        novawin_common::tables::extra(run::KNOWN[i].2, t!(run::KNOWN[i].1, run::KNOWN[i].2, ja: run::KNOWN[i].3, pt: run::KNOWN[i].4, zh: run::KNOWN[i].5, es: run::KNOWN[i].6))
     };
     let known = run::describe(line).map(desc); // a typed or recent command we know gets its description too
     match src {
@@ -200,7 +200,7 @@ pub(crate) fn target_height(s: &St) -> f32 {
 }
 
 pub(crate) unsafe fn start_anim(h: HWND) {
-    if winrust_common::motion::enabled() {
+    if novawin_common::motion::enabled() {
         SetTimer(h, T_ANIM, 15, None);
     } else {
         step(h); // no easing: the new target applies right now, in this call

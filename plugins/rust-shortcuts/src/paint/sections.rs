@@ -4,8 +4,8 @@ use windows_sys::Win32::{
     Foundation::RECT,
     Graphics::Gdi::*,
 };
-use winrust_common::shortcuts as sc;
-use winrust_common::style::mix;
+use novawin_common::shortcuts as sc;
+use novawin_common::style::mix;
 
 fn scale_p(dpi: i32, v: i32) -> i32 {
     (v as f64 * dpi as f64 / 96.0).round() as i32
@@ -205,7 +205,7 @@ pub(super) unsafe fn draw_list(mem: HDC, a: &App, t: &Theme, on_accent: u32, ite
 
                         let mods = a.rec_mods | if a.rec_win { sc::MOD_WIN } else { 0 };
                         let preview = if mods == 0 {
-                            t!("Нажмите клавишу…", "Press shortcut…", ja: "キーを押す…", pt: "Pressione a tecla…", zh: "按下快捷键…", es: "Pulsa el atajo…", tw: "請按下按鍵…", uk: "Натисніть клавішу…").to_string()
+                            t!("Нажмите клавишу…", "Press shortcut…", ja: "キーを押す…", pt: "Pressione a tecla…", zh: "按下快捷键…", es: "Presiona el atajo…", tw: "請按下按鍵…", uk: "Натисніть клавішу…").to_string()
                         } else {
                             let mut parts = vec![];
                             for (m, n) in [(sc::MOD_WIN, "Win"), (sc::MOD_CONTROL, "Ctrl"), (sc::MOD_ALT, "Alt"), (sc::MOD_SHIFT, "Shift")] {

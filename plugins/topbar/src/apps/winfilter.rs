@@ -1,7 +1,7 @@
 //! Which top-level windows may stand for an app on the bar, and when a pin with no visible window shows a hidden
 //! main window or launches the app. Pure rules: the Win32 callbacks in `exe.rs` read the facts and ask here.
 
-use winrust_common::window_list::{app_style, listed, owner_allows, WS_EX_APPWINDOW};
+use novawin_common::window_list::{app_style, listed, owner_allows, WS_EX_APPWINDOW};
 
 const WS_EX_TOOLWINDOW: u32 = 0x0000_0080;
 const WS_EX_TRANSPARENT: u32 = 0x0000_0020;

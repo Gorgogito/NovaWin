@@ -43,7 +43,7 @@ pub(super) struct Menu(Vec<Command>);
 impl Menu {
     pub(super) unsafe fn append(&mut self, parent: HMENU) {
         let Some(dir) = env::var_os("LOCALAPPDATA") else { return };
-        unsafe { self.append_from(parent, &PathBuf::from(dir).join(r"WinRust\desktop-menu.d")); }
+        unsafe { self.append_from(parent, &PathBuf::from(dir).join(r"NovaWin\desktop-menu.d")); }
     }
 
     unsafe fn append_from(&mut self, parent: HMENU, dir: &Path) {
@@ -99,7 +99,7 @@ impl Menu {
         let Some(Command { exe, owner, args }) = id.checked_sub(FIRST).and_then(|i| self.0.get(i as usize)) else { return false };
         if owner.is_none_or(Owner::alive) {
             let args: Vec<_> = args.iter().map(String::as_str).collect();
-            if !winrust_common::launch::executable_args(exe, &args) {
+            if !novawin_common::launch::executable_args(exe, &args) {
                 warn(h, &exe.to_string_lossy());
             }
         }
@@ -113,7 +113,7 @@ mod tests {
 
     #[test]
     fn live_registrations_are_not_crowded_out_by_stale_files() {
-        let dir = env::temp_dir().join(format!("winrust-menu-scan-test-{}", std::process::id()));
+        let dir = env::temp_dir().join(format!("novawin-menu-scan-test-{}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         for i in 0..64 {
             fs::create_dir(dir.join(format!("old-{i}.appearance"))).unwrap();
@@ -138,7 +138,7 @@ mod tests {
     #[test]
     fn only_configured_submenus_override_width() {
         use windows_sys::Win32::UI::Controls::{MEASUREITEMSTRUCT, ODT_MENU};
-        let dir = env::temp_dir().join(format!("winrust-menu-width-test-{}", std::process::id()));
+        let dir = env::temp_dir().join(format!("novawin-menu-width-test-{}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         assert_eq!(appearance_width(&dir), None);
         fs::write(dir.join("width.txt"), "9000").unwrap();
@@ -172,7 +172,7 @@ mod tests {
 
     #[test]
     fn direct_placement_uses_action_label_and_id_only_for_a_single_action() {
-        let dir = env::temp_dir().join(format!("winrust-menu-direct-test-{}", std::process::id()));
+        let dir = env::temp_dir().join(format!("novawin-menu-direct-test-{}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         let placement = dir.join("placement.txt");
         let one = "App\nC:\\app.exe\nOpen notes\t--open\twith spaces";

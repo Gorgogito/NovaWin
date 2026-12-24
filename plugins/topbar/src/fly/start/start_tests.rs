@@ -121,7 +121,7 @@ mod navigation_tests {
 #[cfg(test)]
 mod pinyin_tests {
     use super::*;
-    use winrust_common::apps::score_pre;
+    use novawin_common::apps::score_pre;
 
     fn has(name: &str, full: &str, ini: &str) -> bool {
         pinyin_keys(name).iter().any(|(f, i)| f == full && i == ini)

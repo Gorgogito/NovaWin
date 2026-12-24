@@ -74,7 +74,7 @@ def main():
     files = []
     for root, _, fs in os.walk("."):
         for f in fs:
-            if f == "winrust.toml":
+            if f == "novawin.toml":
                 files.append(os.path.join(root, f))
     # also explicit args
     files += sys.argv[1:]

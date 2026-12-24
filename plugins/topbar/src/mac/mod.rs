@@ -45,7 +45,7 @@ unsafe fn appear(key: isize) -> f32 {
         }
         *m.entry(key).or_insert(now)
     });
-    if !winrust_common::motion::enabled() {
+    if !novawin_common::motion::enabled() {
         return 1.0;
     }
     let t = now.saturating_sub(t0) as f32 / 260.0;

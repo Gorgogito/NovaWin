@@ -44,7 +44,7 @@ fn names_of(names: &HashMap<String, String>, id: &str) -> Vec<String> {
 fn powershell(script: &str) -> Result<String, String> {
     const BELOW_NORMAL: u32 = 0x4000;
     let script = format!("$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; [Console]::OutputEncoding=[Text.UTF8Encoding]::new(); try {{ {script} }} catch {{ $_.Exception.Message; exit 1 }}");
-    let out = Command::new(winrust_common::launch::system_program("powershell.exe")).args(["-NoProfile", "-NonInteractive", "-Command", &script])
+    let out = Command::new(novawin_common::launch::system_program("powershell.exe")).args(["-NoProfile", "-NonInteractive", "-Command", &script])
         .creation_flags(NO_WINDOW | BELOW_NORMAL).output().map_err(|e| e.to_string())?;
     let text = String::from_utf8_lossy(&out.stdout).trim().to_string();
     if out.status.success() { Ok(text) } else if text.is_empty() { Err(out.status.to_string()) } else { Err(text) }
@@ -127,7 +127,7 @@ fn forget(family: String) {
 
 fn failed(name: &str, why: &str) {
     let text = tf!("Не удалось удалить «{}».\n\n{}", "Could not uninstall \"{}\".\n\n{}", ja: "「{}」をアンインストールできませんでした。\n\n{}", pt: "Não foi possível desinstalar \"{}\".\n\n{}", zh: "无法卸载“{}”。\n\n{}", cs: "„{}“ se nepodařilo odinstalovat.\n\n{}", es: "No se pudo desinstalar «{}».\n\n{}", de: "„{}“ konnte nicht deinstalliert werden.\n\n{}", fr: "Impossible de désinstaller « {} ».\n\n{}", tr: "\"{}\" kaldırılamadı.\n\n{}", tw: "無法解除安裝「{}」。\n\n{}", ko: "\"{}\"을(를) 제거하지 못했습니다.\n\n{}", uk: "Не вдалося видалити «{}».\n\n{}", name, why);
-    unsafe { MessageBoxW(null_mut(), wide(&text).as_ptr(), wide("WinRust").as_ptr(), MB_OK | MB_ICONWARNING | MB_TOPMOST | MB_SETFOREGROUND) };
+    unsafe { MessageBoxW(null_mut(), wide(&text).as_ptr(), wide("NovaWin").as_ptr(), MB_OK | MB_ICONWARNING | MB_TOPMOST | MB_SETFOREGROUND) };
 }
 
 #[cfg(test)]

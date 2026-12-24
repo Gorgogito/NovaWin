@@ -3,7 +3,7 @@
 //! and opens Windows Settings on the app's own page, where one click makes it the default.
 
 use super::*;
-use winrust_common::assoc::{PV_APP, PV_EXTS, PV_PROG, WT_REPLACES, WT_TYPES};
+use novawin_common::assoc::{PV_APP, PV_EXTS, PV_PROG, WT_REPLACES, WT_TYPES};
 
 /// True when `rel` is a file under Program Files, where the installer puts our tools.
 fn installed(rel: &str) -> bool {
@@ -59,9 +59,9 @@ fn status_text(installed: bool, ours: usize, total: usize) -> String {
 /// The display name of a handler; its registered name stays the same in every language.
 fn app_label(app: &str) -> String {
     match app {
-        "WinRust Notepad" => t!("Блокнот WinRust", "WinRust Notepad", ja: "WinRust メモ帳", pt: "WinRust Bloco de Notas", zh: "WinRust 记事本", es: "WinRust Bloc de notas", de: "WinRust Editor", fr: "WinRust Bloc-notes", tr: "WinRust Not Defteri", tw: "WinRust 記事本", ko: "WinRust 메모장", uk: "Блокнот WinRust").into(),
-        "WinRust Player" => t!("Плеер WinRust", "WinRust Player", ja: "WinRust プレーヤー", pt: "WinRust Reprodutor de Mídia", zh: "WinRust 媒体播放器", es: "WinRust Reproductor multimedia", de: "WinRust Medienwiedergabe", fr: "WinRust Lecteur multimédia", tr: "WinRust Medya Oynatıcı", tw: "WinRust 媒體播放器", ko: "WinRust 미디어 플레이어", uk: "Плеєр WinRust").into(),
-        "WinRust Photo Viewer" => t!("Просмотр фотографий WinRust", "WinRust Photo Viewer", ja: "WinRust フォト ビューアー", pt: "WinRust Visualizador de Fotos", zh: "WinRust 照片查看器", es: "WinRust Visor de fotos", de: "WinRust Fotoanzeige", fr: "WinRust Visionneuse de photos", tr: "WinRust Fotoğraf Görüntüleyici", tw: "WinRust 相片檢視器", ko: "WinRust 사진 뷰어", uk: "Перегляд фотографій WinRust").into(),
+        "NovaWin Notepad" => t!("Блокнот NovaWin", "NovaWin Notepad", ja: "NovaWin メモ帳", pt: "NovaWin Bloco de Notas", zh: "NovaWin 记事本", es: "NovaWin Bloc de notas", de: "NovaWin Editor", fr: "NovaWin Bloc-notes", tr: "NovaWin Not Defteri", tw: "NovaWin 記事本", ko: "NovaWin 메모장", uk: "Блокнот NovaWin").into(),
+        "NovaWin Player" => t!("Плеер NovaWin", "NovaWin Player", ja: "NovaWin プレーヤー", pt: "NovaWin Reprodutor de Mídia", zh: "NovaWin 媒体播放器", es: "NovaWin Reproductor multimedia", de: "NovaWin Medienwiedergabe", fr: "NovaWin Lecteur multimédia", tr: "NovaWin Medya Oynatıcı", tw: "NovaWin 媒體播放器", ko: "NovaWin 미디어 플레이어", uk: "Плеєр NovaWin").into(),
+        "NovaWin Photo Viewer" => t!("Просмотр фотографий NovaWin", "NovaWin Photo Viewer", ja: "NovaWin フォト ビューアー", pt: "NovaWin Visualizador de Fotos", zh: "NovaWin 照片查看器", es: "NovaWin Visor de fotos", de: "NovaWin Fotoanzeige", fr: "NovaWin Visionneuse de photos", tr: "NovaWin Fotoğraf Görüntüleyici", tw: "NovaWin 相片檢視器", ko: "NovaWin 사진 뷰어", uk: "Перегляд фотографій NovaWin").into(),
         other => other.to_string(),
     }
 }
@@ -70,13 +70,13 @@ fn app_label(app: &str) -> String {
 /// for Explorer, and security::open_uri only lets Defender links through.
 pub(super) unsafe fn open(hwnd: HWND, app: &str) {
     use windows_sys::Win32::UI::Shell::ShellExecuteW;
-    let (op, uri) = (wide("open"), wide(&winrust_common::settings::default_apps_uri(app)));
+    let (op, uri) = (wide("open"), wide(&novawin_common::settings::default_apps_uri(app)));
     unsafe { ShellExecuteW(hwnd, op.as_ptr(), uri.as_ptr(), null(), null(), SW_SHOWNORMAL) };
 }
 
 /// Every handler goes to the group it needs: needing setup first, then not installed, then already done.
 pub(super) fn rows() -> Vec<Row> {
-    let wt = installed(r"wintools\wintools.exe"); // WinRust Notepad, WinRust Player and the redirects
+    let wt = installed(r"wintools\wintools.exe"); // NovaWin Notepad, NovaWin Player and the redirects
     let pv = installed(r"photoview\photoview.exe");
     let (mut todo, mut missing, mut good): (Vec<Row>, Vec<Row>, Vec<Row>) = (vec![], vec![], vec![]);
     let item = |label: String, status: String, app: Option<&'static str>, done: bool| match app {
@@ -103,7 +103,7 @@ pub(super) fn rows() -> Vec<Row> {
         add(exe.to_string(), status, wt, done, None);
     }
     let mut rows = vec![
-        Row::Header(t!("Нажмите на строку приложения WinRust, чтобы открыть её в параметрах Windows.", "Click a WinRust app row to open it in Windows Settings.", ja: "WinRust アプリの行をクリックすると Windows の設定で開きます。", pt: "Clique em uma linha de aplicativo WinRust para abri-la nas Configurações do Windows.", zh: "点击 WinRust 应用行可在 Windows 设置中打开。", es: "Haz clic en una fila de aplicación WinRust para abrirla en Configuración de Windows.", de: "Klicke auf eine Zeile einer WinRust-App, um sie in den Windows-Einstellungen zu öffnen.", fr: "Cliquez sur une application WinRust pour l’ouvrir dans les paramètres Windows.", tr: "Bir WinRust uygulama satırına tıklayarak Windows Ayarları'nda aç.", tw: "按一下 WinRust 應用程式列即可在 Windows 設定中開啟。", ko: "WinRust 앱 행을 클릭하면 Windows 설정에서 열립니다.", uk: "Натисніть на рядок програми WinRust, щоб відкрити її в параметрах Windows.").into()),
+        Row::Header(t!("Нажмите на строку приложения NovaWin, чтобы открыть её в параметрах Windows.", "Click a NovaWin app row to open it in Windows Settings.", ja: "NovaWin アプリの行をクリックすると Windows の設定で開きます。", pt: "Clique em uma linha de aplicativo NovaWin para abri-la nas Configurações do Windows.", zh: "点击 NovaWin 应用行可在 Windows 设置中打开。", es: "Haz clic en una fila de aplicación NovaWin para abrirla en Configuración de Windows.", de: "Klicke auf eine Zeile einer NovaWin-App, um sie in den Windows-Einstellungen zu öffnen.", fr: "Cliquez sur une application NovaWin pour l’ouvrir dans les paramètres Windows.", tr: "Bir NovaWin uygulama satırına tıklayarak Windows Ayarları'nda aç.", tw: "按一下 NovaWin 應用程式列即可在 Windows 設定中開啟。", ko: "NovaWin 앱 행을 클릭하면 Windows 설정에서 열립니다.", uk: "Натисніть на рядок програми NovaWin, щоб відкрити її в параметрах Windows.").into()),
         Row::Header(t!("В списке приложений выбирайте wintools.exe для Блокнота и Плеера, а photoview.exe для просмотра фотографий.", "In the app list, choose wintools.exe for Notepad and Player, and photoview.exe for Photo Viewer.", ja: "アプリの一覧では、メモ帳とプレーヤーには wintools.exe、フォト ビューアーには photoview.exe を選んでください。", pt: "Na lista de aplicativos, escolha wintools.exe para Bloco de Notas e Reprodutor de Mídia, e photoview.exe para Visualizador de Fotos.", zh: "在应用列表中，记事本和播放器请选择 wintools.exe，照片查看器请选择 photoview.exe。", es: "En la lista de aplicaciones, elige wintools.exe para Bloc de notas y Reproductor multimedia, y photoview.exe para Visor de fotos.", de: "Wähle in der App-Liste für Editor und Medienwiedergabe wintools.exe und für Fotoanzeige photoview.exe.", fr: "Dans la liste des applications, choisissez wintools.exe pour Bloc-notes et Lecteur multimédia, et photoview.exe pour Visionneuse de photos.", tr: "Uygulama listesinde Not Defteri ve Medya Oynatıcı için wintools.exe, Fotoğraf Görüntüleyici için photoview.exe seç.", tw: "在應用程式清單中，記事本和媒體播放器請選擇 wintools.exe，相片檢視器請選擇 photoview.exe。", ko: "앱 목록에서 메모장과 미디어 플레이어에는 wintools.exe를, 사진 뷰어에는 photoview.exe를 선택하세요.", uk: "У списку програм вибирайте wintools.exe для Блокнота й Плеєра, а photoview.exe для перегляду фотографій.").into()),
     ];
     if !todo.is_empty() {
@@ -127,10 +127,10 @@ mod tests {
 
     #[test]
     fn choice_matches_our_progid_in_any_case() {
-        assert!(is_ours("WinRustText", Some("WinRustText")));
-        assert!(is_ours("WinRustText", Some("winrusttext")));
-        assert!(!is_ours("WinRustText", Some("AppX4ztfk9wxr86nxmzzq47px0nh0e58b8fw")));
-        assert!(!is_ours("WinRustText", None));
+        assert!(is_ours("NovaWinText", Some("NovaWinText")));
+        assert!(is_ours("NovaWinText", Some("novawintext")));
+        assert!(!is_ours("NovaWinText", Some("AppX4ztfk9wxr86nxmzzq47px0nh0e58b8fw")));
+        assert!(!is_ours("NovaWinText", None));
     }
 
     #[test]

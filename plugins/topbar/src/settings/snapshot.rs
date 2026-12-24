@@ -75,7 +75,7 @@ fn apply(old: Snapshot, new: Snapshot, mut set: impl FnMut(usize, u8) -> io::Res
 
 fn folder() -> io::Result<PathBuf> {
     let root = std::env::var_os("APPDATA").ok_or(io::ErrorKind::NotFound)?;
-    Ok(PathBuf::from(root).join("WinRust").join("Bar backups"))
+    Ok(PathBuf::from(root).join("NovaWin").join("Bar backups"))
 }
 
 fn restore(path: &Path, scope: usize) -> io::Result<PathBuf> {
@@ -106,12 +106,12 @@ fn label() -> &'static str {
 }
 
 unsafe fn transfer(export: bool) {
-    let Some(file) = pick_file(WIN.get(), export, "WinRust (*.wrbar)\0*.wrbar\0", "wrbar", "WinRust.wrbar") else { return };
+    let Some(file) = pick_file(WIN.get(), export, "NovaWin (*.wrbar)\0*.wrbar\0", "wrbar", "NovaWin.wrbar") else { return };
     let path = Path::new(&file);
     let result = if export {
         write(path, Snapshot::current()).map(|_| path.to_owned())
     } else {
-        if MessageBoxW(WIN.get(), wide(t!("Сохранить текущие параметры и восстановить выбранные?", "Back up current settings and restore the selection?", tw: "先備份目前設定，再還原所選項目？", zh: "先备份当前设置，再还原所选项目？", ja: "現在の設定を保存して選択項目を復元しますか？", ko: "현재 설정을 백업하고 선택 항목을 복원할까요?", de: "Aktuelle Einstellungen sichern und Auswahl wiederherstellen?", fr: "Sauvegarder les réglages et restaurer la sélection ?", es: "¿Guardar los ajustes y restaurar la selección?", pt: "Salvar as configurações e restaurar a seleção?", cs: "Zálohovat nastavení a obnovit výběr?", tr: "Ayarlar yedeklenip seçim geri yüklensin mi?", uk: "Зберегти налаштування й відновити вибране?")).as_ptr(), wide(label()).as_ptr(), MB_YESNO | MB_DEFBUTTON2) != IDYES { return; }
+        if MessageBoxW(WIN.get(), wide(t!("Сохранить текущие параметры и восстановить выбранные?", "Back up current settings and restore the selection?", tw: "先備份目前設定，再還原所選項目？", zh: "先备份当前设置，再还原所选项目？", ja: "現在の設定を保存して選択項目を復元しますか？", ko: "현재 설정을 백업하고 선택 항목을 복원할까요?", de: "Aktuelle Einstellungen sichern und Auswahl wiederherstellen?", fr: "Sauvegarder les réglages et restaurer la sélection ?", es: "¿Guardar la configuración y restaurar la selección?", pt: "Salvar as configurações e restaurar a seleção?", cs: "Zálohovat nastavení a obnovit výběr?", tr: "Ayarlar yedeklenip seçim geri yüklensin mi?", uk: "Зберегти налаштування й відновити вибране?")).as_ptr(), wide(label()).as_ptr(), MB_YESNO | MB_DEFBUTTON2) != IDYES { return; }
         let result = restore(path, SCOPE.get());
         relook(true);
         second::invalidate();

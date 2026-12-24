@@ -132,7 +132,7 @@ pub fn check_cli(path: &str) -> i32 {
         Box::new(std::io::stdout())
     } else {
         unsafe { AttachConsole(u32::MAX) };
-        winrust_common::utf8_console();
+        novawin_common::utf8_console();
         fs::OpenOptions::new().write(true).open("CONOUT$").map_or_else(|_| Box::new(std::io::sink()) as Box<dyn Write>, |f| Box::new(f))
     };
     let src = match fs::read_to_string(path) {

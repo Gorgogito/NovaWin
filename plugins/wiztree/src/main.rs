@@ -1,5 +1,5 @@
 #![windows_subsystem = "windows"]
-// wiztree [X:]  Disk usage treemap: NTFS MFT, or a directory walk on ReFS and other file systems (the same reader as rs-du, from winrust-common).
+// wiztree [X:]  Disk usage treemap: NTFS MFT, or a directory walk on ReFS and other file systems (the same reader as rs-du, from novawin-common).
 // Click a folder: go in. Right click / Backspace: up. Click a file: show it in Explorer. Tab: next drive. F5: rescan. Esc: quit.
 // Needs admin for the NTFS MFT (raw volume); starts itself elevated (UAC) when it is not.
 // shortcuts: one level of the tree at a time, expand Other to see smaller entries; a folder's own index size is not counted (see common/src/mft.rs).
@@ -11,7 +11,7 @@ mod ui;
 
 use std::ptr::{null, null_mut};
 use ui::{proc, rescan, title_bar};
-use winrust_common::t;
+use novawin_common::t;
 use windows_sys::Win32::{
     Foundation::*,
     System::LibraryLoader::GetModuleHandleW,
@@ -24,7 +24,7 @@ pub(crate) fn wide(s: &str) -> Vec<u16> {
 
 /// The token's elevation type: 3 is the split token Explorer gives, which a UAC request raises. Anything else without admin
 /// rights cannot be raised from here: a standard user (1), or the "basic user" token `runas /trustlevel` derives from an
-/// elevated one (WinRust starts the bar, the search and what they open with it), which still says 2 (full). From that one
+/// elevated one (NovaWin starts the bar, the search and what they open with it), which still says 2 (full). From that one
 /// a UAC request quietly starts another copy without rights.
 fn elevation() -> i32 {
     use windows_sys::Win32::{Security::{GetTokenInformation, TOKEN_QUERY, TokenElevationType}, System::Threading::{GetCurrentProcess, OpenProcessToken}};
@@ -39,7 +39,7 @@ fn elevation() -> i32 {
     }
 }
 
-/// Explorer is the shell (not WinRust's file manager): it can start a program with its own token.
+/// Explorer is the shell (not NovaWin's file manager): it can start a program with its own token.
 fn explorer_is_shell() -> bool {
     use windows_sys::Win32::System::Threading::{OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION, QueryFullProcessImageNameW};
     unsafe {
@@ -58,7 +58,7 @@ fn explorer_is_shell() -> bool {
 
 /// Explorer starts programs without arguments: the copy it starts finds them here (written a moment before).
 fn note_path() -> Option<std::path::PathBuf> {
-    std::env::var_os("LOCALAPPDATA").map(|l| std::path::PathBuf::from(l).join(r"WinRust\disk-start.txt"))
+    std::env::var_os("LOCALAPPDATA").map(|l| std::path::PathBuf::from(l).join(r"NovaWin\disk-start.txt"))
 }
 
 fn take_note() -> Option<Vec<String>> {
@@ -71,7 +71,7 @@ fn take_note() -> Option<Vec<String>> {
 
 fn main() {
     unsafe {
-        let mut args: Vec<String> = winrust_common::launch::args().skip(1).collect();
+        let mut args: Vec<String> = novawin_common::launch::args().skip(1).collect();
         if args.is_empty() {
             args = take_note().unwrap_or_default();
         }
@@ -83,8 +83,8 @@ fn main() {
             let exe = std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_default();
             let mode = format!("{drive}:");
             if has("--elevated") {
-                let msg = t!("WinRust Disk нужны права администратора, чтобы читать диски, а Windows их не дала. Откройте его из меню «Пуск».", "WinRust Disk needs administrator rights to read the drives, and Windows did not give them. Open it from the Start menu.", ja: "WinRust Disk はドライブを読み取るために管理者権限が必要ですが、Windows から付与されませんでした。スタート メニューから開いてください。", pt: "O WinRust Disk precisa de direitos de administrador para ler as unidades, e o Windows não os concedeu. Abra-o pelo menu Iniciar.", zh: "WinRust Disk 需要管理员权限才能读取磁盘，但 Windows 没有授予。请从开始菜单打开它。", es: "WinRust Disk necesita permisos de administrador para leer las unidades y Windows no los concedió. Ábrelo desde el menú Inicio.", de: "WinRust Disk benötigt Administratorrechte, um die Laufwerke zu lesen, und Windows hat sie nicht erteilt. Öffnen Sie es über das Startmenü.", fr: "WinRust Disk a besoin des droits d’administrateur pour lire les lecteurs, mais Windows ne les lui a pas accordés. Ouvrez-le depuis le menu Démarrer.", tr: "WinRust Disk sürücüleri okumak için yönetici izni istiyor, Windows vermedi. Başlat menüsünden aç.", tw: "WinRust Disk 需要系統管理員權限才能讀取磁碟機，但 Windows 未授予該權限。請從「開始」功能表開啟它。", uk: "WinRust Disk потрібні права адміністратора для читання дисків, але Windows їх не надала. Відкрийте програму з меню «Пуск».");
-                MessageBoxW(null_mut(), wide(msg).as_ptr(), wide("WinRust Disk").as_ptr(), MB_ICONWARNING);
+                let msg = t!("NovaWin Disk нужны права администратора, чтобы читать диски, а Windows их не дала. Откройте его из меню «Пуск».", "NovaWin Disk needs administrator rights to read the drives, and Windows did not give them. Open it from the Start menu.", ja: "NovaWin Disk はドライブを読み取るために管理者権限が必要ですが、Windows から付与されませんでした。スタート メニューから開いてください。", pt: "O NovaWin Disk precisa de direitos de administrador para ler as unidades, e o Windows não os concedeu. Abra-o pelo menu Iniciar.", zh: "NovaWin Disk 需要管理员权限才能读取磁盘，但 Windows 没有授予。请从开始菜单打开它。", es: "NovaWin Disco necesita permisos de administrador para leer las unidades y Windows no los concedió. Ábrelo desde el menú Inicio.", de: "NovaWin Disk benötigt Administratorrechte, um die Laufwerke zu lesen, und Windows hat sie nicht erteilt. Öffnen Sie es über das Startmenü.", fr: "NovaWin Disk a besoin des droits d’administrateur pour lire les lecteurs, mais Windows ne les lui a pas accordés. Ouvrez-le depuis le menu Démarrer.", tr: "NovaWin Disk sürücüleri okumak için yönetici izni istiyor, Windows vermedi. Başlat menüsünden aç.", tw: "NovaWin Disk 需要系統管理員權限才能讀取磁碟機，但 Windows 未授予該權限。請從「開始」功能表開啟它。", uk: "NovaWin Disk потрібні права адміністратора для читання дисків, але Windows їх не надала. Відкрийте програму з меню «Пуск».");
+                MessageBoxW(null_mut(), wide(msg).as_ptr(), wide("NovaWin Disk").as_ptr(), MB_ICONWARNING);
                 return;
             }
             if elevation() != 3 && !has("--via-shell") && explorer_is_shell() {
@@ -100,17 +100,17 @@ fn main() {
             return;
         }
         SetProcessDPIAware();
-        let (inst, class) = (GetModuleHandleW(null()), wide("WinRustDisk"));
+        let (inst, class) = (GetModuleHandleW(null()), wide("NovaWinDisk"));
         let wc = WNDCLASSW { style: 0, lpfnWndProc: Some(proc), cbClsExtra: 0, cbWndExtra: 0, hInstance: inst, hIcon: LoadIconW(inst, 1 as _), hCursor: LoadCursorW(null_mut(), IDC_ARROW), hbrBackground: null_mut(), lpszMenuName: null(), lpszClassName: class.as_ptr() };
         RegisterClassW(&wc);
-        let p = winrust_common::place::centered(1280, 800);
-        let hwnd = CreateWindowExW(0, class.as_ptr(), wide("WinRust Disk").as_ptr(), WS_OVERLAPPEDWINDOW | WS_VISIBLE, p.x, p.y, p.w, p.h, null_mut(), null_mut(), inst, null());
-        winrust_common::shortcuts::allow_broadcast(hwnd); // runs elevated, the settings program does not
-        winrust_common::icons::apply(hwnd, 1);
+        let p = novawin_common::place::centered(1280, 800);
+        let hwnd = CreateWindowExW(0, class.as_ptr(), wide("NovaWin Disk").as_ptr(), WS_OVERLAPPEDWINDOW | WS_VISIBLE, p.x, p.y, p.w, p.h, null_mut(), null_mut(), inst, null());
+        novawin_common::shortcuts::allow_broadcast(hwnd); // runs elevated, the settings program does not
+        novawin_common::icons::apply(hwnd, 1);
         title_bar(hwnd);
         rescan(hwnd, drive);
         let mut m: MSG = std::mem::zeroed();
-        while winrust_common::msg::next(&mut m) {
+        while novawin_common::msg::next(&mut m) {
             TranslateMessage(&m);
             DispatchMessageW(&m);
         }
@@ -121,7 +121,7 @@ fn main() {
 mod tests {
     use crate::{layout::*, ui, ui::footer_hint};
     use windows_sys::Win32::Foundation::RECT;
-    use winrust_common::mft::*;
+    use novawin_common::mft::*;
 
     #[test]
     fn back_restores_overflow_page_and_invalidates_old_targets() {
@@ -201,10 +201,10 @@ mod tests {
 
     #[test]
     fn footer_hint_follows_configured_shortcuts() {
-        use winrust_common::shortcuts::{Action, NONE, Shortcut};
+        use novawin_common::shortcuts::{Action, NONE, Shortcut};
         let def = footer_hint(Action::DiskUp.default(), Action::DiskNextDrive.default(), Action::DiskRefresh.default());
         assert!(def.contains("Backspace") && def.contains("Tab") && def.contains("F5"), "{def}");
-        let custom = footer_hint(Shortcut::new(0, b'U' as u32), NONE, Shortcut::new(winrust_common::shortcuts::MOD_CONTROL, b'R' as u32));
+        let custom = footer_hint(Shortcut::new(0, b'U' as u32), NONE, Shortcut::new(novawin_common::shortcuts::MOD_CONTROL, b'R' as u32));
         assert!(custom.contains("U") && !custom.contains("Tab") && !custom.contains("none") && custom.contains("Ctrl+R"), "{custom}");
         let all_off = footer_hint(NONE, NONE, NONE);
         assert!(!all_off.contains("Backspace") && !all_off.contains("Tab") && !all_off.contains("F5") && !all_off.contains("none"), "{all_off}");

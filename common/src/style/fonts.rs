@@ -26,7 +26,7 @@ pub fn system_font_substitute() -> Option<&'static str> {
 
 static CUSTOM_FONT: Cached<Option<String>> = Cached::new("ui-font.txt", None);
 
-/// Custom UI font explicitly chosen in WinRust Settings (%ProgramData%\WinRust\ui-font.txt), re-read once a second.
+/// Custom UI font explicitly chosen in NovaWin Settings (%ProgramData%\NovaWin\ui-font.txt), re-read once a second.
 pub fn custom_ui_font() -> Option<String> {
     CUSTOM_FONT.get(|t| t.and_then(|s| parse_font_substitute(s).map(str::to_string)))
 }
@@ -113,7 +113,7 @@ fn windows_face() -> &'static str {
     face.get_or_insert_with(|| system_font_substitute().or_else(windows_message_face).unwrap_or("Segoe UI"))
 }
 
-/// Keep explicit WinRust and FontSubstitutes overrides. Use the Windows message font otherwise,
+/// Keep explicit NovaWin and FontSubstitutes overrides. Use the Windows message font otherwise,
 /// retaining the variable face on Windows 11 for the stock Segoe UI setting.
 pub fn sans_face() -> &'static str {
     if let Some(custom) = custom_ui_font() {
@@ -124,7 +124,7 @@ pub fn sans_face() -> &'static str {
     if face.eq_ignore_ascii_case("Segoe UI") && *VARIABLE.get_or_init(|| font_file("SegUIVar.ttf")) { "Segoe UI Variable Text" } else { face }
 }
 
-/// The macOS style's font: explicit WinRust Settings font when `font == 3` ("Other"), else Inter (the open-source
+/// The macOS style's font: explicit NovaWin Settings font when `font == 3` ("Other"), else Inter (the open-source
 /// face closest to Apple's San Francisco) when it is installed, else the Windows sans.
 pub fn mac_face() -> &'static str {
     if let Some(custom) = custom_ui_font() {

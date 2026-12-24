@@ -44,7 +44,7 @@ pub(crate) fn arrangeable(ours: bool, visible: bool, iconic: bool, cloaked: bool
     }
     // the desktop, Explorer's or rust-explorer's, is a Progman window as big as the screen: never arrange it. Ours the
     // pid filter already keeps out; the Argus strip is a child window, which EnumWindows never lists.
-    !matches!(class, "Progman" | "WorkerW" | "Shell_TrayWnd" | "Shell_SecondaryTrayWnd" | "WinRustClip" | "WinRustBarSettings")
+    !matches!(class, "Progman" | "WorkerW" | "Shell_TrayWnd" | "Shell_SecondaryTrayWnd" | "NovaWinClip" | "NovaWinBarSettings")
 }
 
 /// The windows an arrangement moves: EnumWindows walks them in z-order, so a cascade reads the way switching to

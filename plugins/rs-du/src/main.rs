@@ -3,9 +3,9 @@
 // rs-du [X:] --clean [--apply [--all|--safe]]   list (or delete: default = green+yellow, --all = everything, --safe = green only)
 // rs-du [X:] --restore | --purge   bring quarantined files back | empty the quarantine now (it also empties itself after 30 days)
 #[macro_use]
-extern crate winrust_common;
+extern crate novawin_common;
 mod clean;
-use winrust_common::mft::*;
+use novawin_common::mft::*;
 // Reads the NTFS MFT (see mft.rs), or walks folders on ReFS and other file systems, sums sizes up the parent chain, prints the biggest folders and files. Needs admin for the MFT (raw volume handle).
 // shortcuts: on NTFS attribute lists are not followed; extension records found in the MFT are merged, but data outside the read MFT
 // range can be missed (very fragmented files may be undercounted); folder index sizes are not counted.
@@ -100,8 +100,8 @@ fn scan_args<'a>(args: impl IntoIterator<Item = &'a str>) -> Option<(char, usize
 }
 
 fn main() {
-    winrust_common::utf8_console();
-    let a: Vec<String> = winrust_common::launch::args().skip(1).collect();
+    novawin_common::utf8_console();
+    let a: Vec<String> = novawin_common::launch::args().skip(1).collect();
     let flag = |f: &str| a.iter().any(|x| x == f);
     let Some((drive, top, depth)) = scan_args(a.iter().map(String::as_str)) else {
         eprintln!("rs-du [X:] [--top N] [--depth N] [--logical] [--json] [--clean [--apply | --ask] [--all | --safe] | --restore | --purge]");

@@ -5,7 +5,7 @@ pub unsafe fn open(main: HWND) {
     let old = ss(|s| s.hwnd) as HWND;
     if !old.is_null() && IsWindow(old) != 0 {
         ShowWindow(old, SW_RESTORE);
-        winrust_common::fg::force(old);
+        novawin_common::fg::force(old);
         return load(old);
     }
     static CLASS: std::sync::Once = std::sync::Once::new();
@@ -32,7 +32,7 @@ pub unsafe fn open(main: HWND) {
     GetMonitorInfoW(MonitorFromPoint(pt, MONITOR_DEFAULTTOPRIMARY), &mut mi);
     let wa = mi.rcWork;
     let (w, h) = (((SW as f32 * scale) as i32).min(wa.right - wa.left), ((SH as f32 * scale) as i32).min(wa.bottom - wa.top));
-    let title = wide(t!("Магазин модов WinRust", "WinRust mod store", ja: "WinRust MOD ストア", pt: "Loja de mods da WinRust", zh: "WinRust 模组商店", es: "Tienda de mods de WinRust", de: "WinRust Mod-Store", fr: "Boutique de mods WinRust", tr: "WinRust mod mağazası", tw: "WinRust 模組商店", uk: "Магазин модів WinRust"));
+    let title = wide(t!("Магазин модов NovaWin", "NovaWin mod store", ja: "NovaWin MOD ストア", pt: "Loja de mods da NovaWin", zh: "NovaWin 模组商店", es: "Tienda de mods de NovaWin", de: "NovaWin Mod-Store", fr: "Boutique de mods NovaWin", tr: "NovaWin mod mağazası", tw: "NovaWin 模組商店", uk: "Магазин модів NovaWin"));
     let hw = CreateWindowExW(WS_EX_APPWINDOW, cls.as_ptr(), title.as_ptr(), WS_POPUP | WS_MINIMIZEBOX | WS_SYSMENU, wa.left + (wa.right - wa.left - w) / 2, wa.top + (wa.bottom - wa.top - h) / 2, w, h, null_mut(), null_mut(), GetModuleHandleW(null()), null());
     if hw.is_null() {
         return;
@@ -40,7 +40,7 @@ pub unsafe fn open(main: HWND) {
     ss(|s| *s = Store { hwnd: hw as isize, main: main as isize, scale, ..Default::default() });
     restyle(hw);
     ShowWindow(hw, SW_SHOW);
-    winrust_common::fg::force(hw);
+    novawin_common::fg::force(hw);
     load(hw);
 }
 
@@ -67,7 +67,7 @@ unsafe fn load(h: HWND) {
 unsafe fn restyle(h: HWND) {
     let scale = ss(|s| s.scale);
     let font = |px: i32, weight: i32, face: &str| CreateFontW(-((px as f32 * scale).round() as i32), 0, 0, 0, weight, 0, 0, 0, DEFAULT_CHARSET as _, 0, 0, CLEARTYPE_QUALITY as _, 0, wide(face).as_ptr()) as isize;
-    let (face, icons) = (ui_face(), winrust_common::style::icon_face());
+    let (face, icons) = (ui_face(), novawin_common::style::icon_face());
     let fonts = vec![font(30, 700, face), font(17, 600, face), font(13, 400, face), font(12, 400, face), font(24, 400, icons), font(13, 400, icons), font(13, 600, face)];
     for f in ss(|s| std::mem::replace(&mut s.fonts, fonts)) {
         DeleteObject(f as _);
@@ -76,12 +76,12 @@ unsafe fn restyle(h: HWND) {
     DwmSetWindowAttribute(h, 33, &round as *const _ as _, 4);
     DwmSetWindowAttribute(h, 20, &dark as *const _ as _, 4);
     DwmSetWindowAttribute(h, 34, &border as *const _ as _, 4);
-    winrust_common::icons::apply(h, 1);
+    novawin_common::icons::apply(h, 1);
 }
 
 unsafe extern "system" fn proc_(h: HWND, m: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
-    if m == winrust_common::style::msg() {
-        winrust_common::style::reload(); // style or language switched: whichever window gets it first must not paint stale
+    if m == novawin_common::style::msg() {
+        novawin_common::style::reload(); // style or language switched: whichever window gets it first must not paint stale
         restyle(h);
         InvalidateRect(h, null(), 0);
         return 0;
@@ -117,13 +117,13 @@ unsafe extern "system" fn proc_(h: HWND, m: u32, wp: WPARAM, lp: LPARAM) -> LRES
             InvalidateRect(h, null(), 0);
             0
         }
-        winrust_common::touch::WM_GESTURENOTIFY => {
-            winrust_common::touch::allow_vertical_pan(h);
+        novawin_common::touch::WM_GESTURENOTIFY => {
+            novawin_common::touch::allow_vertical_pan(h);
             DefWindowProcW(h, m, wp, lp)
         }
-        winrust_common::touch::WM_GESTURE => {
+        novawin_common::touch::WM_GESTURE => {
             let dpi = (ss(|s| s.scale) * 96.0).round() as u32;
-            if let Some(dy) = winrust_common::touch::vertical_pan_logical(h, lp, dpi) {
+            if let Some(dy) = novawin_common::touch::vertical_pan_logical(h, lp, dpi) {
                 if dy != 0 {
                     let n = shown().len();
                     ss(|s| s.scroll = s.scroll.saturating_add(dy).clamp(0, max_scroll(n)));
@@ -211,11 +211,11 @@ unsafe fn click(h: HWND, hit: Option<Hit>) {
         Some(Hit::Folder) => quick_act(main, "mods"),
         Some(Hit::Howto) => _ = ShellExecuteW(null_mut(), wide("open").as_ptr(), wide(mods::HOWTO).as_ptr(), null(), null(), SW_SHOWNORMAL),
         Some(Hit::Issue) => {
-            let version = winrust_common::install::installed_version().unwrap_or_else(|| "unknown".to_string());
-            let body = winrust_common::store::issue_tool_body("Bug", "", &version, winrust_common::windows_build(), None);
-            let title = t!("Проблема из магазина модов WinRust", "Issue from WinRust store", ja: "WinRust MOD ストアからの報告", pt: "Problema da loja de mods da WinRust", zh: "来自 WinRust 模组商店的问题", cs: "Problém z obchodu s mody WinRust", es: "Problema de la tienda de mods de WinRust", de: "Problem aus dem WinRust Mod-Store", fr: "Problème depuis la boutique de mods WinRust", tr: "WinRust mod mağazasından sorun", tw: "來自 WinRust 模組商店的問題", ko: "WinRust 모드 스토어에서 보낸 문제", uk: "Проблема з магазину модів WinRust");
-            let url = winrust_common::store::issue_url("HuhDept/WinRust", title, &body);
-            let _ = winrust_common::store::open_in_browser(&url);
+            let version = novawin_common::install::installed_version().unwrap_or_else(|| "unknown".to_string());
+            let body = novawin_common::store::issue_tool_body("Bug", "", &version, novawin_common::windows_build(), None);
+            let title = t!("Проблема из магазина модов NovaWin", "Issue from NovaWin store", ja: "NovaWin MOD ストアからの報告", pt: "Problema da loja de mods da NovaWin", zh: "来自 NovaWin 模组商店的问题", cs: "Problém z obchodu s mody NovaWin", es: "Problema de la tienda de mods de NovaWin", de: "Problem aus dem NovaWin Mod-Store", fr: "Problème depuis la boutique de mods NovaWin", tr: "NovaWin mod mağazasından sorun", tw: "來自 NovaWin 模組商店的問題", ko: "NovaWin 모드 스토어에서 보낸 문제", uk: "Проблема з магазину модів NovaWin");
+            let url = novawin_common::store::issue_url("Gorgogito/NovaWin", title, &body);
+            let _ = novawin_common::store::open_in_browser(&url);
         }
         _ => return,
     }

@@ -7,7 +7,7 @@ static CORNER: std::sync::atomic::AtomicIsize = std::sync::atomic::AtomicIsize::
 unsafe extern "system" fn corner_proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
     match msg {
         WM_LBUTTONUP => {
-            let (down, up) = winrust_common::desktop::toggle_report();
+            let (down, up) = novawin_common::desktop::toggle_report();
             liquid::note(&format!("corner click: minimized {down}, restored {up}"));
             0
         }

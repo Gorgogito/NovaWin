@@ -29,7 +29,7 @@ fn spawn_view(bmp: HBITMAP, source: (i32, i32), view: Rect) {
     let bmp_raw = bmp as isize;
     crate::shared::spawn(move || unsafe {
         windows_sys::Win32::UI::HiDpi::SetThreadDpiAwarenessContext(-4isize as _);
-        let (cls, hi) = (crate::wide("WinRustSnipPin"), GetModuleHandleW(null()));
+        let (cls, hi) = (crate::wide("NovaWinSnipPin"), GetModuleHandleW(null()));
         let mut wc: WNDCLASSW = zeroed();
         wc.lpfnWndProc = Some(pin_proc);
         wc.style = CS_DBLCLKS | CS_HREDRAW | CS_VREDRAW;
@@ -67,7 +67,7 @@ fn spawn_view(bmp: HBITMAP, source: (i32, i32), view: Rect) {
         ShowWindow(hw, SW_SHOW);
         InvalidateRect(hw, null(), 0);
         let mut m: MSG = zeroed();
-        while winrust_common::msg::next(&mut m) {
+        while novawin_common::msg::next(&mut m) {
             TranslateMessage(&m);
             DispatchMessageW(&m);
         }

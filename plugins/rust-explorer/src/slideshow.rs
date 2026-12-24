@@ -3,7 +3,7 @@
 
 use super::*;
 use std::{hash::{BuildHasher, RandomState}, time::{Duration, SystemTime, UNIX_EPOCH}};
-use winrust_common::{files::name_key, reg, wallpaper};
+use novawin_common::{files::name_key, reg, wallpaper};
 
 const OPTIONS: &str = r"HKCU\Control Panel\Personalization\Desktop Slideshow";
 /// Windows remembers when the picture changed (`LastTick`) only for intervals from five minutes up.
@@ -36,7 +36,7 @@ fn turn(changed: &mut u64, round: &mut Vec<PathBuf>) -> u64 {
     }
     let left = left(interval, *changed, now);
     if left > 0 { return left; }
-    if winrust_common::settings::explorer_shell() { return LOOK; } // it moves the slideshow on itself
+    if novawin_common::settings::explorer_shell() { return LOOK; } // it moves the slideshow on itself
     let Some((folder, files)) = source() else { return LOOK };
     let current = wallpaper::stamp().0;
     if !ours(current.as_deref(), &folder) { return LOOK; }

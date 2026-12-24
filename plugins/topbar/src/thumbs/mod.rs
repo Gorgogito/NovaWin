@@ -58,7 +58,7 @@ pub(crate) fn close_rect(r: &RECT) -> RECT {
 /// button in the bar: the UI font does not carry the glyph on every system and then shows a hollow box (#1314).
 /// The caller's font is restored before returning.
 unsafe fn close_glyph(mem: HDC, x: RECT, color: u32) {
-    let f = CreateFontW(-sc(12), 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0, wide(winrust_common::style::icon_face()).as_ptr());
+    let f = CreateFontW(-sc(12), 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0, wide(novawin_common::style::icon_face()).as_ptr());
     let old = SelectObject(mem, f);
     text(mem, CLOSE_GLYPH, x, color, DT_CENTER);
     SelectObject(mem, old);

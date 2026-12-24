@@ -87,9 +87,9 @@ pub(crate) unsafe extern "system" fn collect(h: HWND, lp: LPARAM) -> i32 {
     1
 }
 
-/// Shared with `winrust_common::desktop` (Win+D) so taskbar, Alt+Tab, and Show Desktop apply one rule.
+/// Shared with `novawin_common::desktop` (Win+D) so taskbar, Alt+Tab, and Show Desktop apply one rule.
 #[cfg(test)]
-pub(crate) use winrust_common::window_list::app_style;
+pub(crate) use novawin_common::window_list::app_style;
 
 /// Whether `exe` or the process `pid` has a tray icon registered with the bar. Such an app restores its own window
 /// from the tray when its shortcut is launched; we must not force-show its hidden helper or Chromium/CEF window.

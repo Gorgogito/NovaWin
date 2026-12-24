@@ -3,7 +3,7 @@ use super::{component_label, installed_components};
 use crate::tf;
 use std::{fs, path::{Path, PathBuf}};
 
-/// Runtime status of an installed WinRust component relative to the latest check and running processes.
+/// Runtime status of an installed NovaWin component relative to the latest check and running processes.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CompState {
     UpToDate,
@@ -17,13 +17,13 @@ pub fn component_exe_paths(id: &str) -> Vec<PathBuf> {
     match id {
         "topbar" => vec![pf.join(r"topbar\topbar.exe"), pf.join(r"topbar\reshell.exe"), pf.join(r"topbar\oxid-settings.exe")],
         "rust-explorer" => vec![pf.join(r"rust-explorer\rs-shell.exe"), pf.join(r"rust-explorer\rust-explorer.exe")],
-        "rust-explorer-app" => vec![pf.join(r"winrust-files\rs-files.exe")],
+        "rust-explorer-app" => vec![pf.join(r"novawin-files\rs-files.exe")],
         "rust-search" => vec![pf.join(r"rs-search\rs-launcher.exe"), pf.join(r"rs-search\rs.exe")],
         "rtaskmgr-win32" => vec![pf.join(r"rtaskmgr\rtaskmgr-win32.exe")],
         "rust-settings" => vec![pf.join(r"rust-settings\rust-settings.exe")],
         "rust-shortcuts" => vec![pf.join(r"rust-shortcuts\rust-shortcuts.exe")],
         "photoview" => vec![pf.join(r"photoview\photoview.exe")],
-        "wiztree" => vec![pf.join(r"winrust-disk\wiztree.exe")],
+        "wiztree" => vec![pf.join(r"novawin-disk\wiztree.exe")],
         "wintools" => vec![pf.join(r"wintools\wintools.exe")],
         "debloat" => vec![pf.join(r"debloat\debloat.exe")],
         "purge" => vec![pf.join(r"purge\purge.exe")],
@@ -190,7 +190,7 @@ pub fn restart_stale_component(
         let pf = PathBuf::from(std::env::var("ProgramFiles").unwrap_or_else(|_| r"C:\Program Files".into()));
         let sh = pf.join(r"rust-explorer\rs-shell.exe");
         // Prefer starting rs-shell directly with the desktop user's normal token: `explorer.exe <shortcut>`
-        // shows error -2147219195 when Explorer is replaced by WinRust.
+        // shows error -2147219195 when Explorer is replaced by NovaWin.
         if !(sh.is_file() && crate::launch::executable_args(&sh, &["--overlay"])) {
             let pd = std::env::var("ProgramData").unwrap_or_else(|_| r"C:\ProgramData".into());
             let lnk = PathBuf::from(pd).join(r"plugin-launcher\rs-overlay.lnk");

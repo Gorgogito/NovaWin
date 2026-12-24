@@ -6,7 +6,7 @@ use super::{
 };
 
 /// A saved look (a "template"): the style, the user's colours and the bar's opacity. One per line of
-/// %ProgramData%\WinRust\themes.txt: `name<TAB>style<TAB>opacity<TAB>bg=RRGGBB;text=RRGGBB;`.
+/// %ProgramData%\NovaWin\themes.txt: `name<TAB>style<TAB>opacity<TAB>bg=RRGGBB;text=RRGGBB;`.
 #[derive(Clone, PartialEq, Debug)]
 pub struct Theme {
     pub name: String,
@@ -31,7 +31,7 @@ impl Theme {
         let colors = windows_looks::active().map_or_else(read_colors, |look| look.colors);
         Theme { name: name.into(), style: style(), colors, opacity: bar_opacity() }
     }
-    /// Switches every WinRust window to this look.
+    /// Switches every NovaWin window to this look.
     pub fn apply(&self) {
         set_bar_opacity(self.opacity);
         let _ = save_colors(self.colors);
@@ -51,7 +51,7 @@ impl Theme {
     }
 }
 
-const LOOK_CODE_PREFIX: &str = "WINRUST-LOOK-1:";
+const LOOK_CODE_PREFIX: &str = "NOVAWIN-LOOK-1:";
 const B64URL: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 
 pub(super) fn b64url_encode(data: &[u8]) -> String {

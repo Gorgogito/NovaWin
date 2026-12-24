@@ -431,6 +431,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "novawin-common"
+version = "0.1.0"
+dependencies = [
+ "miniz_oxide",
+ "sha2 0.10.9",
+ "windows",
+ "windows-core",
+ "windows-sys",
+ "zip",
+]
+
+[[package]]
 name = "num-traits"
 version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -520,10 +532,10 @@ version = "0.1.0"
 dependencies = [
  "ed25519-dalek",
  "embed-resource",
+ "novawin-common",
  "rhai",
  "sha2 0.10.9",
  "windows-sys",
- "winrust-common",
 ]
 
 [[package]]
@@ -973,18 +985,6 @@ checksum = "7d6f32a0ff4a9f6f01231eb2059cc85479330739333e0e58cadf03b6af2cca10"
 dependencies = [
  "cfg-if",
  "windows-sys",
-]
-
-[[package]]
-name = "winrust-common"
-version = "0.1.0"
-dependencies = [
- "miniz_oxide",
- "sha2 0.10.9",
- "windows",
- "windows-core",
- "windows-sys",
- "zip",
 ]
 
 [[package]]

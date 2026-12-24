@@ -5,12 +5,12 @@ workarounds that users can apply today. Each entry links the upstream issue for 
 
 ## Microsoft Pinyin candidate window does not show on Windows 10 after replacing Explorer
 
-Related issue: [#1120](https://github.com/HuhDept/WinRust/issues/1120) (open).
+Related issue: [#1120](https://github.com/Gorgogito/NovaWin/issues/1120) (open).
 
 ### Affected setup
 
 - Windows 10 Pro 21H2, build 19044, x64
-- WinRust v0.8.8 (latest GitHub Release)
+- NovaWin v0.8.8 (latest GitHub Release)
 - `rust-explorer` installed with **Replace Explorer** enabled, alongside `topbar`,
   `rust-search`, `rtaskmgr-win32`, `rust-settings`, `rust-shortcuts`, `photoview`
 
@@ -46,7 +46,7 @@ the `ConfigureImeVersion` policy key above is the one that took effect.
 ### Workaround 2 — native desktop compatibility mode
 
 Alternatively, enable the opt-in [native desktop mode](native-desktop.md): the
-WinRust taskbar and tools stay running, while Explorer keeps the desktop icons and
+NovaWin taskbar and tools stay running, while Explorer keeps the desktop icons and
 menus. Note that this mode's own validation notes still flag the IME candidate
 window as pending a clean sign-in regression test.
 

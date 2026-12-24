@@ -80,14 +80,14 @@ pub(crate) unsafe fn text_changed(h: HWND) {
     InvalidateRect(h, null(), 0);
 }
 
-/// Fonts and frame of the current WinRust style: at start, and again when the topbar broadcasts a style change.
+/// Fonts and frame of the current NovaWin style: at start, and again when the topbar broadcasts a style change.
 pub(crate) unsafe fn apply_style(main: HWND) {
     let scale = st(|s| s.scale);
     let font = |px: i32, weight: i32, face: &str| {
         CreateFontW(-((px as f32 * scale).round() as i32), 0, 0, 0, weight, 0, 0, 0, DEFAULT_CHARSET as _, 0, 0, CLEARTYPE_QUALITY as _, 0, wide(face).as_ptr()) as isize
     };
     let face = ui_face();
-    let fonts = [font(22, 400, face), font(16, 600, face), font(13, 400, face), font(20, 400, winrust_common::style::icon_face()), font(12, 400, face)];
+    let fonts = [font(22, 400, face), font(16, 600, face), font(13, 400, face), font(20, 400, novawin_common::style::icon_face()), font(12, 400, face)];
     for f in st(|s| std::mem::replace(&mut s.fonts, fonts)) {
         if f != 0 {
             DeleteObject(f as _);
@@ -161,12 +161,12 @@ pub(crate) unsafe fn handle_pointer(h: HWND, m: u32, wp: WPARAM, lp: LPARAM) -> 
             start_anim(h);
             0
         }
-        winrust_common::touch::WM_GESTURENOTIFY => {
-            winrust_common::touch::allow_vertical_pan(h);
+        novawin_common::touch::WM_GESTURENOTIFY => {
+            novawin_common::touch::allow_vertical_pan(h);
             DefWindowProcW(h, m, wp, lp)
         }
-        winrust_common::touch::WM_GESTURE => {
-            if let Some(steps) = winrust_common::touch::vertical_pan_steps(h, lp, 28) {
+        novawin_common::touch::WM_GESTURE => {
+            if let Some(steps) = novawin_common::touch::vertical_pan_steps(h, lp, 28) {
                 if steps != 0 && !st(|s| s.menu.is_some() || s.purge.is_some()) {
                     move_sel(steps as isize);
                     start_anim(h);

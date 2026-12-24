@@ -10,7 +10,7 @@ use std::fs::{Metadata, Permissions, ReadDir};
 fn odd(name: &OsStr) -> bool {
     let b = name.as_encoded_bytes();
     let stem = b.split(|&c| c == b'.').next().unwrap_or(b).trim_ascii_end();
-    b.ends_with(b".") || b.ends_with(b" ") || std::str::from_utf8(stem).is_ok_and(winrust_common::files::is_device_name)
+    b.ends_with(b".") || b.ends_with(b" ") || std::str::from_utf8(stem).is_ok_and(novawin_common::files::is_device_name)
 }
 
 /// `p`, in the `\\?\` form when Windows would read it as another path.

@@ -157,7 +157,7 @@ pub(in crate::fly::draw) unsafe fn paint_cal(dc: HDC, w: i32, f_txt: HFONT, f_sm
                     let area = RECT { left: title.left, top: rect.top + sc(26), right: title.right, bottom: rect.bottom - sc(6) };
                     if READING.get() == Some(n.id) {
                         let flags = DT_WORDBREAK | DT_NOPREFIX;
-                        let (_, h) = winrust_common::dwrite::measure_text(dc, &n.text, area.right - area.left, flags);
+                        let (_, h) = novawin_common::dwrite::measure_text(dc, &n.text, area.right - area.left, flags);
                         let offset = NOTE_SCROLL.get().min((h - (area.bottom - area.top)).max(0));
                         NOTE_SCROLL.set(offset);
                         let height = area.bottom - area.top;
@@ -167,7 +167,7 @@ pub(in crate::fly::draw) unsafe fn paint_cal(dc: HDC, w: i32, f_txt: HFONT, f_sm
                             fill(dc, RECT { left: sc(w - 10), top: y, right: sc(w - 7), bottom: y + thumb }, pal().dim, sc(2));
                         }
                         let body = RECT { top: area.top - offset, bottom: area.top + h - offset, ..area };
-                        winrust_common::dwrite::draw_text_clipped(dc, &n.text, body, area, pal().dim, flags);
+                        novawin_common::dwrite::draw_text_clipped(dc, &n.text, body, area, pal().dim, flags);
                     } else {
                         text(dc, &n.text, area, pal().dim, DT_LEFT);
                     }

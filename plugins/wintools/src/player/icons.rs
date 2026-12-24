@@ -3,7 +3,7 @@ use super::state::*;
 use crate::gui::*;
 use super::paint::label;
 use windows_sys::Win32::Graphics::Gdi::*;
-use winrust_common::style::{self, pal};
+use novawin_common::style::{self, pal};
 
 pub(super) fn prev_next_icon(dc: HDC, cx: f32, cy: f32, dir: f32, colour: u32) {
     let u = px(13) as f32 / 10.0;

@@ -3,7 +3,7 @@
 use super::{RUN, RUN_NAME, Video, engine, engine::engine_stop_if, is_video, own_dir};
 use crate::{Cmd, Row, sys};
 use std::path::{Path, PathBuf};
-use winrust_common::live_wallpaper::Live;
+use novawin_common::live_wallpaper::Live;
 
 const SHARING_VIOLATION: i32 = 32;
 const REMOVE_RETRY_DELAY: std::time::Duration = std::time::Duration::from_millis(200);
@@ -26,7 +26,7 @@ fn checked_own_video(path: &Path, dir: &Path) -> Result<PathBuf, String> {
     let base = std::fs::canonicalize(dir).map_err(|e| e.to_string())?;
     let target = std::fs::canonicalize(path).map_err(|e| e.to_string())?;
     if !target.starts_with(&base) || target == base || target.parent() != Some(base.as_path()) || !target.is_file() || !is_video(&target) {
-        return Err(t!("Можно удалять только свои видео из папки WinRust Wallpapers", "Only your own videos in WinRust Wallpapers can be removed", ja: "WinRust Wallpapers フォルダー内の自分の動画のみ削除できます", pt: "Apenas seus próprios vídeos em WinRust Wallpapers podem ser removidos", zh: "只能删除 WinRust Wallpapers 文件夹中的自有视频", es: "Solo se pueden quitar tus propios vídeos de WinRust Wallpapers", de: "Es können nur eigene Videos aus WinRust Wallpapers entfernt werden", fr: "Seules vos propres vidéos dans WinRust Wallpapers peuvent être supprimées", tr: "Yalnızca WinRust Wallpapers klasöründeki kendi videolarınız kaldırılabilir", tw: "只能移除 WinRust Wallpapers 資料夾中的自有影片", ko: "WinRust Wallpapers 폴더의 내 동영상만 제거할 수 있습니다", uk: "Можна видаляти лише власні відео з теки WinRust Wallpapers").into());
+        return Err(t!("Можно удалять только свои видео из папки NovaWin Wallpapers", "Only your own videos in NovaWin Wallpapers can be removed", ja: "NovaWin Wallpapers フォルダー内の自分の動画のみ削除できます", pt: "Apenas seus próprios vídeos em NovaWin Wallpapers podem ser removidos", zh: "只能删除 NovaWin Wallpapers 文件夹中的自有视频", es: "Solo se pueden quitar tus propios videos de NovaWin Wallpapers", de: "Es können nur eigene Videos aus NovaWin Wallpapers entfernt werden", fr: "Seules vos propres vidéos dans NovaWin Wallpapers peuvent être supprimées", tr: "Yalnızca NovaWin Wallpapers klasöründeki kendi videolarınız kaldırılabilir", tw: "只能移除 NovaWin Wallpapers 資料夾中的自有影片", ko: "NovaWin Wallpapers 폴더의 내 동영상만 제거할 수 있습니다", uk: "Можна видаляти лише власні відео з теки NovaWin Wallpapers").into());
     }
     Ok(target)
 }
@@ -117,7 +117,7 @@ pub fn remove(path: &Path) -> Result<(), String> {
 
 pub(crate) fn remove_rows(videos: &[Video]) -> Vec<Row> {
     if videos.is_empty() { return vec![]; }
-    let mut rows = vec![Row::Header(t!("Удалить видео", "Remove video", ja: "動画を削除", pt: "Remover vídeo", zh: "删除视频", es: "Quitar vídeo", de: "Video entfernen", fr: "Supprimer une vidéo", tr: "Videoyu kaldır", tw: "移除影片", ko: "동영상 제거", uk: "Видалити відео").into())];
+    let mut rows = vec![Row::Header(t!("Удалить видео", "Remove video", ja: "動画を削除", pt: "Remover vídeo", zh: "删除视频", es: "Quitar video", de: "Video entfernen", fr: "Supprimer une vidéo", tr: "Videoyu kaldır", tw: "移除影片", ko: "동영상 제거", uk: "Видалити відео").into())];
     let action = t!("Удалить", "Remove", ja: "削除", pt: "Remover", zh: "移除", es: "Quitar", de: "Entfernen", fr: "Supprimer", tr: "Kaldır", tw: "移除", ko: "제거", uk: "Видалити");
     for v in videos {
         let name = Path::new(&v.path).file_name().unwrap_or_default().to_string_lossy();

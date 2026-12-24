@@ -3,9 +3,9 @@
 
 use super::*;
 
-pub(crate) const GOOD: u32 = winrust_common::style::GOOD;
-pub(crate) const BAD: u32 = winrust_common::style::BAD;
-pub(crate) const WARN: u32 = winrust_common::style::WARN;
+pub(crate) const GOOD: u32 = novawin_common::style::GOOD;
+pub(crate) const BAD: u32 = novawin_common::style::BAD;
+pub(crate) const WARN: u32 = novawin_common::style::WARN;
 pub(crate) const CALLBACK: u32 = WM_APP + 1;
 pub(crate) const WM_MOUSELEAVE: u32 = 0x02A3; // not exported under the enabled features
 pub(crate) const NO_WINDOW: u32 = 0x0800_0000;
@@ -24,7 +24,7 @@ pub(crate) const TAPP: i32 = -1000;
 pub(crate) const SHOWDESK: i32 = -13; // the thin strip right of the clock: show desktop (#87)
 pub(crate) const GEAR: i32 = -12; // the gear at the left end: the bar's settings window
 pub(crate) const TOOLS: i32 = -41; // Win7: the dropdown that holds Search, Task View, Recycle Bin and the gear
-pub(crate) fn winrust_settings() -> Option<PathBuf> {
+pub(crate) fn novawin_settings() -> Option<PathBuf> {
     std::env::var_os("ProgramFiles").map(|p| PathBuf::from(p).join(r"rust-settings\rust-settings.exe")).filter(|p| p.is_file())
 }
 pub(crate) const GEAR_X: (i32, i32) = (6, 36); // its left edge and width, before scaling (sc() is applied where used)
@@ -34,7 +34,7 @@ pub(crate) const POW_H: i32 = -19; // Hibernate button, next to them where the P
 pub(crate) const CPU_METER: i32 = -18;
 pub(crate) const KEYB: i32 = -17; // touch keyboard button, in the same pill (#195)
 pub(crate) const DEV_I: i32 = -31; // the connected devices' batteries, at the end of the system pill
-pub(crate) const BELL: i32 = -30; // the macOS style's notification bell, left of the clock (clear of WinRust's own ids, which grow downwards)
+pub(crate) const BELL: i32 = -30; // the macOS style's notification bell, left of the clock (clear of NovaWin's own ids, which grow downwards)
 // The right group: the language label, then one pill with the wifi, the volume and (on a laptop) the battery with its
 // percentage. layout() adds these up and paint() draws them at the same offsets, so the group is as wide as it draws.
 pub(crate) const SYS_LANG: i32 = 42; // the language label's slot

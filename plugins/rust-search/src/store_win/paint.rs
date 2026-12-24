@@ -88,7 +88,7 @@ unsafe fn draw(dc: HDC, w: i32, hgt: i32) {
                 text(dc, fonts[F_SMALL], dim, rect(badge), t!("Локальный мод", "Local mod", ja: "ローカル MOD", pt: "Mod local", zh: "本地模组", es: "Mod local", de: "Lokaler Mod", fr: "Mod local", tr: "Yerel mod", tw: "本機模組", uk: "Локальний мод"), DT_SINGLELINE | DT_VCENTER | DT_CENTER);
                 text(dc, fonts[F_NAME], txt, rect((r.0 + 86, r.1 + 18, badge.0 - 10, r.1 + 44)), &l.name, DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS);
                 text(dc, fonts[F_SMALL], dim, rect((r.0 + 86, r.1 + 46, r.2 - 18, r.1 + 68)), &l.file, DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS);
-                text(dc, fonts[F_BODY], mix(dim, txt, 0.25), rect((r.0 + 18, r.1 + 82, r.2 - 18, r.3 - 18)), t!("Добавлен вручную в папку модов", "Added by hand to the mods folder", ja: "MOD フォルダーに手動で追加", pt: "Adicionado à mão na pasta de mods", zh: "手动放入模组文件夹", es: "Añadido a mano a la carpeta de mods", de: "Von Hand in den Mods-Ordner gelegt", fr: "Ajouté à la main dans le dossier des mods", tr: "Mod klasörüne elle eklendi", tw: "手動放入模組資料夾", uk: "Додано вручну до теки модів"), DT_WORDBREAK | DT_EDITCONTROL | DT_END_ELLIPSIS);
+                text(dc, fonts[F_BODY], mix(dim, txt, 0.25), rect((r.0 + 18, r.1 + 82, r.2 - 18, r.3 - 18)), t!("Добавлен вручную в папку модов", "Added by hand to the mods folder", ja: "MOD フォルダーに手動で追加", pt: "Adicionado à mão na pasta de mods", zh: "手动放入模组文件夹", es: "Agregado a mano a la carpeta de mods", de: "Von Hand in den Mods-Ordner gelegt", fr: "Ajouté à la main dans le dossier des mods", tr: "Mod klasörüne elle eklendi", tw: "手動放入模組資料夾", uk: "Додано вручну до теки модів"), DT_WORDBREAK | DT_EDITCONTROL | DT_END_ELLIPSIS);
                 continue;
             }
         };
@@ -161,7 +161,7 @@ unsafe fn draw(dc: HDC, w: i32, hgt: i32) {
     GdipSetSmoothingMode(g, SmoothingModeAntiAlias);
     // title bar
     text(dc, fonts[F_GLYPH], acc, rect((SIDE - 14, 0, SIDE + 10, TITLE_H)), "\u{E719}", DT_SINGLELINE | DT_VCENTER | DT_CENTER);
-    text(dc, fonts[F_SMALL], dim, rect((SIDE + 16, 0, SW / 2, TITLE_H)), "WinRust", DT_SINGLELINE | DT_VCENTER);
+    text(dc, fonts[F_SMALL], dim, rect((SIDE + 16, 0, SW / 2, TITLE_H)), "NovaWin", DT_SINGLELINE | DT_VCENTER);
     if hover == Some(Hit::Close) {
         fill(dc, p(SW - 46), 0, p(SW), p(TITLE_H), (0xE8, 0x11, 0x23));
     } else if hover == Some(Hit::Min) {
@@ -172,7 +172,7 @@ unsafe fn draw(dc: HDC, w: i32, hgt: i32) {
 
     // header
     text(dc, fonts[F_TITLE], txt, rect((SIDE, 50, SW - 340, 92)), t!("Магазин модов", "Mod store", ja: "MOD ストア", pt: "Loja de mods", zh: "模组商店", es: "Tienda de mods", de: "Mod-Store", fr: "Boutique de mods", tr: "Mod mağazası", tw: "模組商店", uk: "Магазин модів"), DT_SINGLELINE | DT_VCENTER);
-    text(dc, fonts[F_BODY], dim, rect((SIDE, 92, SW - 340, 116)), t!("Фишки от сообщества WinRust. ✓ — проверено и подписано модератором", "Features made by the WinRust community. ✓ means checked and signed by a moderator", ja: "WinRust コミュニティ製の機能。✓ はモデレーターが確認・署名済み", pt: "Recursos feitos pela comunidade da WinRust. ✓ = verificado e assinado por um moderador", zh: "WinRust 社区制作的功能。✓ 表示已由审核员审核并签名", es: "Funciones creadas por la comunidad de WinRust. ✓ significa revisado y firmado por un moderador", de: "Funktionen aus der WinRust-Community. ✓ bedeutet: von einem Moderator geprüft und signiert", fr: "Fonctionnalités créées par la communauté WinRust. ✓ indique qu’elles ont été vérifiées et signées par un modérateur", tr: "WinRust topluluğunun yaptığı özellikler. ✓ işareti moderatörün kontrol edip imzaladığını gösterir", tw: "WinRust 社群製作的功能。✓ 代表已經過審核員審查並簽章", uk: "Фішки від спільноти WinRust. ✓ — перевірено й підписано модератором"), DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS);
+    text(dc, fonts[F_BODY], dim, rect((SIDE, 92, SW - 340, 116)), t!("Фишки от сообщества NovaWin. ✓ — проверено и подписано модератором", "Features made by the NovaWin community. ✓ means checked and signed by a moderator", ja: "NovaWin コミュニティ製の機能。✓ はモデレーターが確認・署名済み", pt: "Recursos feitos pela comunidade da NovaWin. ✓ = verificado e assinado por um moderador", zh: "NovaWin 社区制作的功能。✓ 表示已由审核员审核并签名", es: "Funciones creadas por la comunidad de NovaWin. ✓ significa revisado y firmado por un moderador", de: "Funktionen aus der NovaWin-Community. ✓ bedeutet: von einem Moderator geprüft und signiert", fr: "Fonctionnalités créées par la communauté NovaWin. ✓ indique qu’elles ont été vérifiées et signées par un modérateur", tr: "NovaWin topluluğunun yaptığı özellikler. ✓ işareti moderatörün kontrol edip imzaladığını gösterir", tw: "NovaWin 社群製作的功能。✓ 代表已經過審核員審查並簽章", uk: "Фішки від спільноти NovaWin. ✓ — перевірено й підписано модератором"), DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS);
 
     // search box: typing anywhere filters
     let sb = (SW - SIDE - 280, 62, SW - SIDE, 102);

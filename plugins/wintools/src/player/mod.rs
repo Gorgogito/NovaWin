@@ -1,6 +1,6 @@
 //! Audio and video through Media Foundation (MFPlay), so whatever codecs Windows has. The playlist is the file's folder,
 //! or what was dropped / loaded from .m3u. Subtitles come from .srt files and show in a strip under the picture.
-//! The window is hand-painted in the WinRust palette (draw.rs, theme.rs): it takes the style picked in the bar live.
+//! The window is hand-painted in the NovaWin palette (draw.rs, theme.rs): it takes the style picked in the bar live.
 mod gdip;
 mod icons;
 mod layout;
@@ -17,7 +17,7 @@ use wndproc::proc;
 use crate::gui::*;
 use std::path::PathBuf;
 use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx};
-use winrust_common::t;
+use novawin_common::t;
 
 pub fn run(path: Option<PathBuf>) {
     if mfplay_create().is_none() {

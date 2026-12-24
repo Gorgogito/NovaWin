@@ -16,7 +16,7 @@ pub(crate) unsafe fn bg_menu(h: HWND, at: Option<POINT>) {
     let mut apps = super::app_menu::Menu::default();
     // One row per family: two kinds of "new", five ways to open a terminal here, six switches of how the desktop looks.
     // A column of nineteen equal rows is read from the top every time; each family is a submenu now.
-    let disk = env::var_os("ProgramFiles").map(|p| PathBuf::from(p).join(r"winrust-disk\wiztree.exe")).filter(|p| p.is_file());
+    let disk = env::var_os("ProgramFiles").map(|p| PathBuf::from(p).join(r"novawin-disk\wiztree.exe")).filter(|p| p.is_file());
     let paste_lbl = t!("Вставить", "Paste", ja: "貼り付け", pt: "Colar", zh: "粘贴", es: "Pegar", de: "Einfügen", fr: "Coller", tr: "Yapıştır", tw: "貼上", uk: "Вставити");
     let new = CreatePopupMenu();
     let choices = newfile::populate(new);
@@ -57,7 +57,7 @@ pub(crate) unsafe fn bg_menu(h: HWND, at: Option<POINT>) {
             menu::submenu(m, "\u{E890}", viewmode::title(), views);
         }
         menu::submenu(m, "\u{E8CB}", t!("Сортировка", "Sort by", ja: "並べ替え", pt: "Classificar por", zh: "排序方式", es: "Ordenar por", de: "Sortieren nach", fr: "Trier par", tr: "Sırala", tw: "排序方式", uk: "Сортування"), sort);
-        menu::item(m, 15, "\u{E91B}", t!("Предпросмотр при наведении", "Preview on hover", ja: "ポイントしてプレビュー", pt: "Pré-visualizar ao passar o mouse", zh: "悬停预览", es: "Vista previa al pasar el ratón", de: "Vorschau beim Zeigen", fr: "Aperçu au survol", tr: "Üzerine gelince önizle", tw: "滑鼠游標停留時預覽", uk: "Попередній перегляд при наведенні"), !preview::off_marker().exists());
+        menu::item(m, 15, "\u{E91B}", t!("Предпросмотр при наведении", "Preview on hover", ja: "ポイントしてプレビュー", pt: "Pré-visualizar ao passar o mouse", zh: "悬停预览", es: "Vista previa al pasar el mouse", de: "Vorschau beim Zeigen", fr: "Aperçu au survol", tr: "Üzerine gelince önizle", tw: "滑鼠游標停留時預覽", uk: "Попередній перегляд при наведенні"), !preview::off_marker().exists());
         // the same switch as Ctrl+H, here because nobody finds the shortcut (#264)
         menu::item(m, 16, "\u{E7B3}", t!("Скрытые элементы", "Hidden items", ja: "隠しファイル", pt: "Itens ocultos", zh: "隐藏的项目", es: "Elementos ocultos", de: "Ausgeblendete Elemente", fr: "Éléments masqués", tr: "Gizli öğeler", tw: "隱藏的項目", uk: "Приховані елементи"), SHOW_HIDDEN.load(Relaxed));
         menu::item(m, 13, "\u{E81C}", t!("Группировать по дате", "Group by date", ja: "日付でグループ化", pt: "Agrupar por data", zh: "按日期分组", es: "Agrupar por fecha", de: "Nach Datum gruppieren", fr: "Grouper par date", tr: "Tarihe göre grupla", tw: "依日期分組", uk: "Групувати за датою"), group_by(&cur_dir()) == Some(Group::Date));
@@ -72,7 +72,7 @@ pub(crate) unsafe fn bg_menu(h: HWND, at: Option<POINT>) {
             menu::item(m, 46, "\u{E9D9}", calc_all_sizes_label(), false);
         }
         menu::item(m, 4, "\u{E72C}", t!("Обновить", "Refresh", ja: "最新の情報に更新", pt: "Atualizar", zh: "刷新", es: "Actualizar", de: "Aktualisieren", fr: "Actualiser", tr: "Yenile", tw: "重新整理", uk: "Оновити"), false);
-        if disk.is_some() { menu::item(m, 6, "\u{EDA2}", t!("Занятое место (WinRust Disk)", "Disk usage (WinRust Disk)", ja: "ディスク使用量 (WinRust Disk)", pt: "Uso do disco (WinRust Disk)", zh: "磁盘占用（WinRust Disk）", es: "Uso del disco (WinRust Disk)", de: "Speicherbelegung (WinRust Disk)", fr: "Utilisation du disque (WinRust Disk)", tr: "Disk kullanımı (WinRust Disk)", tw: "磁碟使用量（WinRust Disk）", uk: "Зайняте місце (WinRust Disk)"), false); }
+        if disk.is_some() { menu::item(m, 6, "\u{EDA2}", t!("Занятое место (NovaWin Disk)", "Disk usage (NovaWin Disk)", ja: "ディスク使用量 (NovaWin Disk)", pt: "Uso do disco (NovaWin Disk)", zh: "磁盘占用（NovaWin Disk）", es: "Uso del disco (NovaWin Disco)", de: "Speicherbelegung (NovaWin Disk)", fr: "Utilisation du disque (NovaWin Disk)", tr: "Disk kullanımı (NovaWin Disk)", tw: "磁碟使用量（NovaWin Disk）", uk: "Зайняте місце (NovaWin Disk)"), false); }
         menu::item(m, 5, "\u{E946}", t!("Свойства", "Properties", ja: "プロパティ", pt: "Propriedades", zh: "属性", es: "Propiedades", de: "Eigenschaften", fr: "Propriétés", tr: "Özellikler", tw: "內容", uk: "Властивості"), false);
     } else {
         let sort = CreatePopupMenu();
@@ -102,12 +102,12 @@ pub(crate) unsafe fn bg_menu(h: HWND, at: Option<POINT>) {
         menu::item(view, 7, "\u{E7B3}", lbl, false);
         menu::item(view, 45, "\u{E74D}", t!("Показать корзину", "Show Recycle Bin", ja: "ごみ箱を表示", pt: "Mostrar Lixeira", zh: "显示回收站", es: "Mostrar Papelera de reciclaje", de: "Papierkorb anzeigen", fr: "Afficher la Corbeille", tr: "Geri Dönüşüm Kutusu'nu göster", tw: "顯示資源回收筒", ko: "휴지통 표시", uk: "Показати Кошик"), !bin_hidden());
         menu::item(view, 63, "\u{E74D}", ask_delete::label(), ask_delete::on());
-        menu::item(view, 44, "\u{E790}", t!("Стиль WinRust для меню значков", "Use WinRust theme for icon menus",
-            ja: "アイコンのメニューに WinRust テーマを使う", pt: "Usar o tema WinRust nos menus dos ícones",
-            zh: "图标右键菜单使用 WinRust 主题", es: "Usar el tema de WinRust para los menús de iconos",
-            de: "WinRust-Design für Symbolmenüs verwenden", fr: "Utiliser le thème WinRust pour les menus d’icônes",
-            tr: "Simge menüleri için WinRust temasını kullan", tw: "圖示選單使用 WinRust 佈景主題",
-            ko: "아이콘 메뉴에 WinRust 테마 사용", uk: "Стиль WinRust для меню значків"), desktop_menu_theme().exists());
+        menu::item(view, 44, "\u{E790}", t!("Стиль NovaWin для меню значков", "Use NovaWin theme for icon menus",
+            ja: "アイコンのメニューに NovaWin テーマを使う", pt: "Usar o tema NovaWin nos menus dos ícones",
+            zh: "图标右键菜单使用 NovaWin 主题", es: "Usar el tema de NovaWin para los menús de iconos",
+            de: "NovaWin-Design für Symbolmenüs verwenden", fr: "Utiliser le thème NovaWin pour les menus d’icônes",
+            tr: "Simge menüleri için NovaWin temasını kullan", tw: "圖示選單使用 NovaWin 佈景主題",
+            ko: "아이콘 메뉴에 NovaWin 테마 사용", uk: "Стиль NovaWin для меню значків"), desktop_menu_theme().exists());
         let program = folder_program();
         menu::item(view, 64, "\u{E8B7}", &folder_program_label(program.as_deref()), program.is_some());
         menu::item(view, 57, "\u{E712}", full_menu_label(), full_menu_marker().exists());
@@ -116,7 +116,7 @@ pub(crate) unsafe fn bg_menu(h: HWND, at: Option<POINT>) {
         apps.append(m);
         menu::sep(m);
         menu::item(m, 4, "\u{E72C}", t!("Обновить", "Refresh", ja: "最新の情報に更新", pt: "Atualizar", zh: "刷新", es: "Actualizar", de: "Aktualisieren", fr: "Actualiser", tr: "Yenile", tw: "重新整理", uk: "Оновити"), false);
-        if disk.is_some() { menu::item(m, 6, "\u{EDA2}", t!("Занятое место (WinRust Disk)", "Disk usage (WinRust Disk)", ja: "ディスク使用量 (WinRust Disk)", pt: "Uso do disco (WinRust Disk)", zh: "磁盘占用（WinRust Disk）", es: "Uso del disco (WinRust Disk)", de: "Speicherbelegung (WinRust Disk)", fr: "Utilisation du disque (WinRust Disk)", tr: "Disk kullanımı (WinRust Disk)", tw: "磁碟使用量（WinRust Disk）", uk: "Зайняте місце (WinRust Disk)"), false); }
+        if disk.is_some() { menu::item(m, 6, "\u{EDA2}", t!("Занятое место (NovaWin Disk)", "Disk usage (NovaWin Disk)", ja: "ディスク使用量 (NovaWin Disk)", pt: "Uso do disco (NovaWin Disk)", zh: "磁盘占用（NovaWin Disk）", es: "Uso del disco (NovaWin Disco)", de: "Speicherbelegung (NovaWin Disk)", fr: "Utilisation du disque (NovaWin Disk)", tr: "Disk kullanımı (NovaWin Disk)", tw: "磁碟使用量（NovaWin Disk）", uk: "Зайняте місце (NovaWin Disk)"), false); }
         menu::item(m, 5, "\u{E946}", t!("Свойства", "Properties", ja: "プロパティ", pt: "Propriedades", zh: "属性", es: "Propiedades", de: "Eigenschaften", fr: "Propriétés", tr: "Özellikler", tw: "內容", uk: "Властивості"), false);
         menu::sep(m);
         menu::item(m, 35, "\u{E7F4}", t!("Параметры экрана", "Display settings", ja: "ディスプレイ設定", pt: "Configurações de exibição", zh: "显示设置", es: "Configuración de pantalla", de: "Anzeigeeinstellungen", fr: "Paramètres d’affichage", tr: "Ekran ayarları", tw: "顯示設定", uk: "Параметри екрана"), false);
@@ -149,8 +149,8 @@ pub(crate) unsafe fn bg_menu(h: HWND, at: Option<POINT>) {
         16 => toggle_show_hidden(), // the reload below lists them
         17 => open_cmd(&dir),
         33 | 34 => return open_admin(h, &dir, id == 34),
-        35 => return winrust_common::settings::open("ms-settings:display"),
-        36 => return winrust_common::settings::open("ms-settings:personalization"),
+        35 => return novawin_common::settings::open("ms-settings:display"),
+        36 => return novawin_common::settings::open("ms-settings:personalization"),
         20..=23 => { SORT_COL.store(id as usize - 20, Relaxed); folders::remember_sort(h, &dir); } // the reload below sorts again
         30 | 31 => { SORT_ASC.store(id == 30, Relaxed); folders::remember_sort(h, &dir); }
         13 => flip_group(&dir, Group::Date),

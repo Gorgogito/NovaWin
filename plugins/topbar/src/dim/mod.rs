@@ -41,7 +41,7 @@ fn config() -> Config {
         enabled: enabled(),
         dim_pct: strength(),
         delay_ms: delay_ms_of(delay_opt()),
-        animate: winrust_common::motion::enabled(),
+        animate: novawin_common::motion::enabled(),
     }
 }
 
@@ -62,7 +62,7 @@ unsafe fn own_ui_foreground() -> bool {
     // Bar Settings: the dimming stays visible while it is adjusted. A pinned snip can keep the focus for hours.
     let mut cls = [0u16; 64];
     let n = GetClassNameW(fg, cls.as_mut_ptr(), cls.len() as i32).max(0) as usize;
-    !matches!(String::from_utf16_lossy(&cls[..n]).as_str(), "WinRustBarSettings" | "WinRustSnipPin")
+    !matches!(String::from_utf16_lossy(&cls[..n]).as_str(), "NovaWinBarSettings" | "NovaWinSnipPin")
 }
 
 unsafe fn global_reveal() -> bool {

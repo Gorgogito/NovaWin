@@ -27,7 +27,7 @@ pub(crate) fn lang_box() -> Box4 {
     [b[0] - 10.0 - 134.0, BTN_Y + 4.0, b[0] - 10.0, BTN_Y + BTN_H - 4.0]
 }
 
-/// "Remove WinRust": plain red text at the bottom left.
+/// "Remove NovaWin": plain red text at the bottom left.
 pub(crate) fn rollback_box() -> Box4 {
     [PAD, LINK_T, PAD + 180.0, LINK_T + LINK_H]
 }
@@ -36,7 +36,7 @@ pub(crate) fn shortcuts_box() -> Box4 {
     [PAD + 190.0, LINK_T, PAD + 340.0, LINK_T + LINK_H]
 }
 
-/// The only link of its page: "Try for 15 minutes" while nothing is installed, "WinRust Notepad as default…" when done.
+/// The only link of its page: "Try for 15 minutes" while nothing is installed, "NovaWin Notepad as default…" when done.
 pub(crate) fn wide_link_box() -> Box4 {
     [PAD, LINK_T, lang_box()[0] - 10.0, LINK_T + LINK_H]
 }
@@ -49,7 +49,7 @@ pub(crate) fn update_box() -> Box4 {
 thread_local! { pub(crate) static SHOW_DEFAULT: Cell<Option<bool>> = const { Cell::new(None) }; } // computed once per job
 
 /// After installing wintools, when the signed-in user's .txt still opens with another program: Windows lets only the user
-/// pick the default, so the done page links to Settings > Default apps > WinRust Notepad, where one click sets it.
+/// pick the default, so the done page links to Settings > Default apps > NovaWin Notepad, where one click sets it.
 pub(crate) fn show_default_link() -> bool {
     SHOW_DEFAULT.with(|c| {
         c.get().unwrap_or_else(|| {
@@ -61,11 +61,11 @@ pub(crate) fn show_default_link() -> bool {
     })
 }
 
-/// The user's handler for .txt is WinRust Notepad (UserChoiceLatest on newer Windows 11, else UserChoice).
+/// The user's handler for .txt is NovaWin Notepad (UserChoiceLatest on newer Windows 11, else UserChoice).
 pub(crate) fn text_default_is_ours() -> bool {
     let base = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.txt";
     let choice = reg_str(&format!(r"{base}\UserChoiceLatest\ProgId"), "ProgId").or_else(|| reg_str(&format!(r"{base}\UserChoice"), "ProgId"));
-    choice.is_some_and(|p| p.eq_ignore_ascii_case("WinRustText"))
+    choice.is_some_and(|p| p.eq_ignore_ascii_case("NovaWinText"))
 }
 
 /// On/off switch inside the settings panel's first row.
@@ -76,7 +76,7 @@ pub(crate) fn switch_box(w: f32) -> Box4 {
 }
 
 pub(crate) const LANG_ITEM_H: f32 = 26.0; // one item of the open list
-pub(crate) const LANG_LIST: &str = "WinRustLangList";
+pub(crate) const LANG_LIST: &str = "NovaWinLangList";
 
 /// Dialog panel and its (cancel, ok) buttons. Grows with the text: warnings must not end in "...".
 pub(crate) fn dialog_boxes(w: f32) -> (Box4, Box4, Box4) {

@@ -7,7 +7,7 @@ const NO_CONFIRM: i32 = 0x4; // SHELLSTATE.fNoConfirmRecycle, the 3rd flag
 
 /// The policy "Display confirmation dialog when deleting files" (user or machine) asks whatever the user picked.
 fn forced() -> bool {
-    ["HKCU", "HKLM"].iter().any(|root| winrust_common::reg::get_dword(&format!(r"{root}\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer"), "ConfirmFileDelete") == Some(1))
+    ["HKCU", "HKLM"].iter().any(|root| novawin_common::reg::get_dword(&format!(r"{root}\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer"), "ConfirmFileDelete") == Some(1))
 }
 
 pub(super) fn on() -> bool {

@@ -152,7 +152,7 @@ pub(crate) unsafe fn power_with_update(restart: bool) -> bool {
         }
         CloseHandle(tok);
     }
-    let how = if restart { SHUTDOWN_RESTART } else { SHUTDOWN_POWEROFF | if winrust_common::power::fast_startup() { SHUTDOWN_HYBRID } else { 0 } };
+    let how = if restart { SHUTDOWN_RESTART } else { SHUTDOWN_POWEROFF | if novawin_common::power::fast_startup() { SHUTDOWN_HYBRID } else { 0 } };
     // nobody is logged off by force: with someone else signed in Windows refuses, and the plain restart is used
     InitiateShutdownW(null_mut(), null_mut(), 0, how | SHUTDOWN_INSTALL_UPDATES, SHTDN_REASON_MAJOR_OPERATINGSYSTEM | SHTDN_REASON_MINOR_UPGRADE | SHTDN_REASON_FLAG_PLANNED) == 0
 }

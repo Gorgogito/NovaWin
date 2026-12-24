@@ -1,32 +1,32 @@
 use super::*;
-use winrust_common::assoc::{PV_APP, PV_EXTS, PV_PROG};
+use novawin_common::assoc::{PV_APP, PV_EXTS, PV_PROG};
 
 pub(crate) fn st_install() -> Result<(), String> {
-    let r = tool_install("rust-settings.exe", &st_dir(), Some("WinRust Settings")).and_then(|_| tool_install("rs-wallpaper.exe", &st_dir(), None));
+    let r = tool_install("rust-settings.exe", &st_dir(), Some("NovaWin Settings")).and_then(|_| tool_install("rs-wallpaper.exe", &st_dir(), None));
     // the update ended a playing video wallpaper: start it again (it exits at once when none is chosen)
     let player = st_dir().join("rs-wallpaper.exe");
     if player.is_file() {
-        let _ = winrust_common::launch::executable_args(&player, &[]);
+        let _ = novawin_common::launch::executable_args(&player, &[]);
     }
     // replacing the exe ended the night-light helper (same exe), and the filter then went away for good at the next game or
     // sleep. Only while it is on: a helper started with the filter off puts neutral colours over a calibrated screen.
     let exe = st_dir().join("rust-settings.exe");
-    if exe.is_file() && reg_dword(r"HKCU\Software\WinRust\NightLight", "Kelvin").is_some_and(|k| k > 0) {
-        let _ = winrust_common::launch::executable_args(&exe, &["--nightlight"]);
+    if exe.is_file() && reg_dword(r"HKCU\Software\NovaWin\NightLight", "Kelvin").is_some_and(|k| k > 0) {
+        let _ = novawin_common::launch::executable_args(&exe, &["--nightlight"]);
     }
     r
 }
 
 pub(crate) fn st_uninstall() -> Result<(), String> {
     i18n::proc::kill_exe(&st_dir().join("rs-wallpaper.exe"));
-    let _ = run("reg", &["delete", r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "/v", "WinRustWallpaper", "/f"]);
-    tool_remove("rust-settings.exe", &st_dir(), Some("WinRust Settings")); // also ends the night-light helper (same exe)
+    let _ = run("reg", &["delete", r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "/v", "NovaWinWallpaper", "/f"]);
+    tool_remove("rust-settings.exe", &st_dir(), Some("NovaWin Settings")); // also ends the night-light helper (same exe)
     // what the night-light switch left for the user: its autostart value and its setting
-    let _ = run("reg", &["delete", r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "/v", "WinRustNightLight", "/f"]);
-    let _ = run("reg", &["delete", r"HKCU\Software\WinRust\NightLight", "/f"]);
-    // right-click menu entries turned off in Settings (data "WinRust") come back; the user's own blocks stay
+    let _ = run("reg", &["delete", r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "/v", "NovaWinNightLight", "/f"]);
+    let _ = run("reg", &["delete", r"HKCU\Software\NovaWin\NightLight", "/f"]);
+    // right-click menu entries turned off in Settings (data "NovaWin") come back; the user's own blocks stay
     let blocked = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked";
-    if let Ok(list) = out("reg", &["query", blocked, "/f", "WinRust", "/d", "/e"]) {
+    if let Ok(list) = out("reg", &["query", blocked, "/f", "NovaWin", "/d", "/e"]) {
         for id in list.lines().filter_map(|l| l.split_whitespace().next()).filter(|id| id.starts_with('{')) {
             let _ = run("reg", &["delete", blocked, "/v", id, "/f"]);
         }
@@ -35,18 +35,18 @@ pub(crate) fn st_uninstall() -> Result<(), String> {
 }
 
 pub(crate) fn ks_install() -> Result<(), String> {
-    tool_install("rust-shortcuts.exe", &ks_dir(), Some("WinRust Shortcuts"))
+    tool_install("rust-shortcuts.exe", &ks_dir(), Some("NovaWin Shortcuts"))
 }
 
 pub(crate) fn ks_uninstall() -> Result<(), String> {
-    tool_remove("rust-shortcuts.exe", &ks_dir(), Some("WinRust Shortcuts"));
+    tool_remove("rust-shortcuts.exe", &ks_dir(), Some("NovaWin Shortcuts"));
     Ok(())
 }
 
 /// rust-explorer as a plain file manager next to the Windows taskbar (#196): nothing replaced, no topbar needed.
 /// The copy has its own name: installing or removing it must not end the rust-explorer that is the shell.
 pub(crate) fn files_dir() -> PathBuf {
-    program_files().join("winrust-files")
+    program_files().join("novawin-files")
 }
 
 pub(crate) const FILES_EXE: &str = "rs-files.exe";
@@ -57,25 +57,25 @@ pub(crate) fn files_install() -> Result<(), String> {
         i18n::proc::kill_exe(&dst);
         fs::create_dir_all(files_dir()).map_err(|e| e.to_string())?;
         put(&d.join("rust-explorer.exe"), &dst)?;
-        soft("WinRust Explorer", shortcut(&start_lnk("WinRust Explorer"), &dst, ""));
+        soft("NovaWin Explorer", shortcut(&start_lnk("NovaWin Explorer"), &dst, ""));
         Ok(())
     })
 }
 
 pub(crate) fn files_uninstall() -> Result<(), String> {
-    tool_remove(FILES_EXE, &files_dir(), Some("WinRust Explorer"));
+    tool_remove(FILES_EXE, &files_dir(), Some("NovaWin Explorer"));
     Ok(())
 }
 
 /// Also moves an old install out of the real WizTree's folder: the shortcut then points at the new place.
 pub(crate) fn wz_install() -> Result<(), String> {
-    tool_install("wiztree.exe", &wz_dir(), Some("WinRust Disk"))?;
+    tool_install("wiztree.exe", &wz_dir(), Some("NovaWin Disk"))?;
     wz_drop_old();
     Ok(())
 }
 
 pub(crate) fn wz_uninstall() -> Result<(), String> {
-    tool_remove("wiztree.exe", &wz_dir(), Some("WinRust Disk"));
+    tool_remove("wiztree.exe", &wz_dir(), Some("NovaWin Disk"));
     wz_drop_old();
     Ok(())
 }
@@ -86,12 +86,12 @@ pub(crate) fn pv_install() -> Result<(), String> {
     let exe = pv_dir().join("photoview.exe").display().to_string().replace('\\', r"\\");
     let mut reg = format!(
         "Windows Registry Editor Version 5.00\r\n\r\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\{PV_PROG}]\r\n@=\"Picture\"\r\n\r\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\{PV_PROG}\\shell\\open\\command]\r\n@=\"\\\"{exe}\\\" \\\"%1\\\"\"\r\n\r\n\
-         [HKEY_LOCAL_MACHINE\\SOFTWARE\\WinRust\\PhotoView\\Capabilities]\r\n\"ApplicationName\"=\"{PV_APP}\"\r\n\"ApplicationDescription\"=\"Fast picture viewer\"\r\n\r\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\WinRust\\PhotoView\\Capabilities\\FileAssociations]\r\n"
+         [HKEY_LOCAL_MACHINE\\SOFTWARE\\NovaWin\\PhotoView\\Capabilities]\r\n\"ApplicationName\"=\"{PV_APP}\"\r\n\"ApplicationDescription\"=\"Fast picture viewer\"\r\n\r\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\NovaWin\\PhotoView\\Capabilities\\FileAssociations]\r\n"
     );
     for e in PV_EXTS {
         reg += &format!("\".{e}\"=\"{PV_PROG}\"\r\n");
     }
-    reg += &format!("\r\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\RegisteredApplications]\r\n\"{PV_APP}\"=\"SOFTWARE\\\\WinRust\\\\PhotoView\\\\Capabilities\"\r\n");
+    reg += &format!("\r\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\RegisteredApplications]\r\n\"{PV_APP}\"=\"SOFTWARE\\\\NovaWin\\\\PhotoView\\\\Capabilities\"\r\n");
     for e in PV_EXTS {
         reg += &format!("\r\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\.{e}\\OpenWithProgids]\r\n\"{PV_PROG}\"=hex(0):\r\n");
     }
@@ -109,7 +109,7 @@ pub(crate) fn pv_uninstall() -> Result<(), String> {
     }
     let _ = run("reg", &["delete", r"HKLM\SOFTWARE\RegisteredApplications", "/v", PV_APP, "/f"]);
     let _ = run("reg", &["delete", &format!(r"HKLM\SOFTWARE\Classes\{PV_PROG}"), "/f"]);
-    let _ = run("reg", &["delete", r"HKLM\SOFTWARE\WinRust\PhotoView", "/f"]);
+    let _ = run("reg", &["delete", r"HKLM\SOFTWARE\NovaWin\PhotoView", "/f"]);
     tool_remove("photoview.exe", &pv_dir(), Some("Photo viewer"));
     Ok(())
 }

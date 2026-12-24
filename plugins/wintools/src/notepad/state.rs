@@ -4,7 +4,7 @@ use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 use std::rc::Rc;
 use windows_sys::Win32::Graphics::Gdi::*;
-use winrust_common::{style::pal, t, tf};
+use novawin_common::{style::pal, t, tf};
 
 #[derive(Clone)]
 pub(super) struct Doc {

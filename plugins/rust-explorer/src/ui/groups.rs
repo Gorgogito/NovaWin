@@ -119,7 +119,7 @@ pub(crate) unsafe fn draw_group_heading(dc: HDC, area: RECT, title: &str, folded
     if hot { fill(dc, area, mix(bg, pal().text, 0.055), 0); }
     SetBkMode(dc, TRANSPARENT as i32);
     let x0 = area.left + sc(14);
-    let glyph = font(11, 400, winrust_common::style::icon_face()) as HFONT;
+    let glyph = font(11, 400, novawin_common::style::icon_face()) as HFONT;
     let ofg = SelectObject(dc, glyph);
     text(dc, if folded { "\u{E76C}" } else { "\u{E70D}" }, rc(x0, area.top + sc(7).min((area.bottom - area.top - sc(23)).max(0)), x0 + sc(18), area.bottom), pal().dim, DT_LEFT);
     SelectObject(dc, ofg);

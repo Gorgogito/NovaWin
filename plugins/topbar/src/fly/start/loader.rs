@@ -5,7 +5,7 @@ use super::catalog::{Shown, replaced_by_wintools, shown_like_windows, windows_to
 use super::layout::has_exe_suffix;
 use super::catalog::catalog;
 use super::layout::BORN;
-use winrust_common::apps::{is_gone, program_path};
+use novawin_common::apps::{is_gone, program_path};
 
 pub(super) struct Apartment(bool);
 impl Apartment {
@@ -45,7 +45,7 @@ pub fn load_apps() {
             } else if p.extension().is_some_and(|x| x.eq_ignore_ascii_case("lnk") || x.eq_ignore_ascii_case("appref-ms")) {
                 // .appref-ms: a ClickOnce app's Start entry (it has no .lnk, and the Apps folder ids below skip it)
                 let name = p.file_stem().unwrap_or_default().to_string_lossy().to_string();
-                let entry = AppEntry::new(winrust_common::tables::start_name(&name).to_owned(), wide(&p.to_string_lossy()), false);
+                let entry = AppEntry::new(novawin_common::tables::start_name(&name).to_owned(), wide(&p.to_string_lossy()), false);
                 if !entry.lower.contains("uninstall") {
                     // On Windows the directory enumeration already returned these timestamps.
                     if p.extension().is_some_and(|x| x.eq_ignore_ascii_case("lnk"))

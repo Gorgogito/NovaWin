@@ -1,7 +1,7 @@
 use super::{eval::{FUNCS, categories, clean, convert, show, calc}, num::Num};
 use crate::gui::*;
 use std::cell::{Cell, RefCell};
-use winrust_common::t;
+use novawin_common::t;
 
 #[derive(Clone, Copy, PartialEq)]
 pub(super) enum Mode {

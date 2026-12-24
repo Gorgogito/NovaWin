@@ -1,4 +1,4 @@
-//! Cached readers/writers backed by %ProgramData%\WinRust files; a change is seen within a second (`stale`).
+//! Cached readers/writers backed by %ProgramData%\NovaWin files; a change is seen within a second (`stale`).
 use super::{data_dir, data_file, storage::{read_file_in, write_file_in}};
 use std::{
     io,
@@ -42,7 +42,7 @@ impl Folder {
     }
 }
 
-/// Whether a value of %ProgramData%\WinRust read at `at` may have changed on the disk.
+/// Whether a value of %ProgramData%\NovaWin read at `at` may have changed on the disk.
 pub(super) fn stale(at: u64) -> bool {
     static DATA: Folder = Folder::new();
     DATA.stale(at, now_ms(), || {
@@ -110,7 +110,7 @@ impl Flag {
     }
 }
 
-/// A small integer setting in %ProgramData%\WinRust\<file>, read again when it changed (`stale`).
+/// A small integer setting in %ProgramData%\NovaWin\<file>, read again when it changed (`stale`).
 pub(super) struct CachedU8 {
     file: &'static str,
     val: AtomicU8,
@@ -145,7 +145,7 @@ impl CachedU8 {
     }
 }
 
-/// A structured setting in %ProgramData%\WinRust\<file>, read again when it changed (`stale`).
+/// A structured setting in %ProgramData%\NovaWin\<file>, read again when it changed (`stale`).
 pub(super) struct Cached<T> {
     file: &'static str,
     val: std::sync::Mutex<T>,

@@ -90,7 +90,7 @@ mod tests {
 
     #[test]
     fn icon_loads_on_demand_and_only_once() {
-        let dir = std::env::temp_dir().join(format!("winrust-popup-assets-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("novawin-popup-assets-{}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         let path = dir.join("icon.png");
         let icon = Icon::new(path.clone());

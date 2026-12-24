@@ -6,10 +6,10 @@ use windows_sys::Win32::{
     System::Time::{FileTimeToSystemTime, SystemTimeToFileTime},
     UI::Shell::ShellExecuteW,
 };
-use winrust_common::t;
+use novawin_common::t;
 
 pub(super) fn history() -> Option<PathBuf> {
-    Some(PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join(r"WinRust\notifications.tsv"))
+    Some(PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join(r"NovaWin\notifications.tsv"))
 }
 
 /// (body, what the Open button opens).

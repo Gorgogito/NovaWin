@@ -154,7 +154,7 @@ pub fn onedrive() -> Option<PathBuf> { env::var_os("OneDrive").map(PathBuf::from
 
 /// "Hide from Quick access" on the OneDrive row is a marker file, shared by every window and kept across restarts.
 pub(crate) fn onedrive_marker() -> PathBuf {
-    PathBuf::from(env::var_os("APPDATA").unwrap_or_default()).join(r"WinRust\quick-access-onedrive-hidden.txt")
+    PathBuf::from(env::var_os("APPDATA").unwrap_or_default()).join(r"NovaWin\quick-access-onedrive-hidden.txt")
 }
 pub fn onedrive_hidden() -> bool { onedrive_marker().exists() }
 

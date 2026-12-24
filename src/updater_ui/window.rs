@@ -115,7 +115,7 @@ pub(crate) fn run(#[cfg_attr(not(debug_assertions), allow(unused_variables))] de
     let stale = stale_components(&components);
     let restart_checked = stale.clone();
     #[cfg(debug_assertions)]
-    let demo_pair = demo.then(|| (Some("v0.8.8".into()), t!("Демо-режим — доступно обновление v0.8.8", "Demo mode — update available: v0.8.8 (click Update now to preview progress & restart)", tw: "示範模式 — 有可用更新：v0.8.8", uk: "Деморежим — доступне оновлення v0.8.8 (натисніть «Оновити» для перегляду)", es: "Modo demostración - actualización disponible: v0.8.8 (haga clic en Actualizar ahora para previsualizar el progreso y reiniciar)").into()));
+    let demo_pair = demo.then(|| (Some("v0.8.8".into()), t!("Демо-режим — доступно обновление v0.8.8", "Demo mode — update available: v0.8.8 (click Update now to preview progress & restart)", tw: "示範模式 — 有可用更新：v0.8.8", uk: "Деморежим — доступне оновлення v0.8.8 (натисніть «Оновити» для перегляду)", es: "Modo demostración - actualización disponible: v0.8.8 (haz clic en Actualizar ahora para previsualizar el progreso y reiniciar)").into()));
     #[cfg(not(debug_assertions))]
     let demo_pair: Option<(Option<String>, String)> = None;
     let (init_latest, init_status) = if let Some(pair) = demo_pair {
@@ -155,15 +155,15 @@ pub(crate) fn run(#[cfg_attr(not(debug_assertions), allow(unused_variables))] de
         input.GdiplusVersion = 1;
         GdiplusStartup(&mut token, &input, null_mut());
         let hi = GetModuleHandleW(null());
-        let cls = wide("WinRustUpdater");
+        let cls = wide("NovaWinUpdater");
         RegisterClassW(&WNDCLASSW { lpfnWndProc: Some(wndproc), hInstance: hi, hCursor: LoadCursorW(null_mut(), IDC_ARROW), lpszClassName: cls.as_ptr(), ..zeroed() });
         let s = ui::scale();
         SCALE.set(s);
         let style = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;
         let mut r = RECT { left: 0, top: 0, right: (UW_W * s) as i32, bottom: (UW_H * s) as i32 };
         AdjustWindowRect(&mut r, style, 0);
-        let hwnd = CreateWindowExW(0, cls.as_ptr(), wide("WinRust Updater").as_ptr(), style | WS_VISIBLE, CW_USEDEFAULT, CW_USEDEFAULT, r.right - r.left, r.bottom - r.top, null_mut(), null_mut(), hi, null());
-        winrust_common::icons::apply(hwnd, 1);
+        let hwnd = CreateWindowExW(0, cls.as_ptr(), wide("NovaWin Updater").as_ptr(), style | WS_VISIBLE, CW_USEDEFAULT, CW_USEDEFAULT, r.right - r.left, r.bottom - r.top, null_mut(), null_mut(), hi, null());
+        novawin_common::icons::apply(hwnd, 1);
         DwmSetWindowAttribute(hwnd, 20, &1i32 as *const i32 as *const _, 4);
         DwmSetWindowAttribute(hwnd, 35, &rgb(24, 24, 24) as *const u32 as *const _, 4);
         #[cfg(debug_assertions)]
@@ -181,7 +181,7 @@ pub(crate) fn run(#[cfg_attr(not(debug_assertions), allow(unused_variables))] de
             spawn_check(hwnd, st);
         }
         let mut m: MSG = zeroed();
-        while winrust_common::msg::next(&mut m) {
+        while novawin_common::msg::next(&mut m) {
             TranslateMessage(&m);
             DispatchMessageW(&m);
         }

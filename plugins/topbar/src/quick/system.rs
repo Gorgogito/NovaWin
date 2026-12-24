@@ -1,5 +1,5 @@
 use super::*;
-use winrust_common::power_mode::{self, Mode};
+use novawin_common::power_mode::{self, Mode};
 
 /// On while the power mode is "best power efficiency" or Windows' battery saver is on.
 pub fn energy_saver() -> bool {

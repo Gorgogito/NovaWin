@@ -66,7 +66,7 @@ unsafe fn paint_vol_osd_content(dc: HDC, w: i32, h: i32) {
     let vol = vol.max(0);
     let f_glyph = CreateFontW(
         -sc(18), 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0,
-        wide(winrust_common::style::icon_face()).as_ptr(),
+        wide(novawin_common::style::icon_face()).as_ptr(),
     );
     let of = SelectObject(dc, f_glyph);
     SetBkMode(dc, TRANSPARENT as i32);

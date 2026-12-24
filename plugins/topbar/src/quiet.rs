@@ -9,7 +9,7 @@ static ON: AtomicU8 = AtomicU8::new(u8::MAX); // the switch as last read; MAX = 
 pub(crate) fn on() -> bool {
     match ON.load(Relaxed) {
         u8::MAX => {
-            let on = winrust_common::quiet::on();
+            let on = novawin_common::quiet::on();
             ON.store(on as u8, Relaxed);
             on
         }
@@ -19,13 +19,13 @@ pub(crate) fn on() -> bool {
 
 /// The quick settings tile.
 pub(crate) unsafe fn toggle() {
-    winrust_common::quiet::set(!on());
+    novawin_common::quiet::set(!on());
     reload();
 }
 
 /// Reads the switch again: the tile or the notification centre turned it.
 pub(crate) unsafe fn reload() {
-    let on = winrust_common::quiet::on() as u8;
+    let on = novawin_common::quiet::on() as u8;
     if ON.swap(on, Relaxed) != on {
         sync_attention(BAR.load(Relaxed) as HWND); // the marks go, or come back for what still asks
         fly::invalidate();

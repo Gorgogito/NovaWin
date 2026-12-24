@@ -5,7 +5,7 @@ fn same_name(a: &str, b: &str) -> bool {
 }
 
 /// Only a whole, unambiguous display name may stand in for a missing command.
-pub fn app_row(line: &str, apps: &[winrust_common::apps::App]) -> Option<String> {
+pub fn app_row(line: &str, apps: &[novawin_common::apps::App]) -> Option<String> {
     let line = line.trim();
     if line.is_empty() || line.contains(['\\', '/', ':', '"']) { return None; }
     let mut matches = apps.iter().filter(|a| same_name(&a.name, line));
@@ -39,7 +39,7 @@ pub(super) fn alias_target(data: &[u16]) -> Option<String> {
     let id = fields.next()?;
     let app = id.strip_prefix(family)?.strip_prefix(&[u16::from(b'!')])?;
     if family.is_empty() || app.is_empty() || fields.next().is_none() { return None; }
-    Some(format!("{}{}", winrust_common::apps::ROW_PREFIX, String::from_utf16(id).ok()?))
+    Some(format!("{}{}", novawin_common::apps::ROW_PREFIX, String::from_utf16(id).ok()?))
 }
 
 /// Program names from PATH, App Paths and the installed apps shown in Start.
@@ -59,7 +59,7 @@ pub fn programs() -> Vec<String> {
             n.truncate(n.len() - 4);
             Some(n)
         })
-        .chain(winrust_common::apps::catalog().iter().map(|a| a.name.clone()))
+        .chain(novawin_common::apps::catalog().iter().map(|a| a.name.clone()))
         .collect();
     v.sort_by_cached_key(|s| s.to_lowercase());
     v.dedup_by(|a, b| same_name(a, b));
@@ -139,7 +139,7 @@ pub fn suggest(text: &str, history: &[String], programs: &[String], folder: Opti
     }
     if low.chars().count() >= 3 {
         // by what it does: "реестр" → regedit (short text would match half the list)
-        for (i, k) in KNOWN.iter().enumerate().filter(|(_, k)| k.0.contains(&low) || k.1.to_lowercase().contains(&low) || k.2.to_lowercase().contains(&low) || k.3.to_lowercase().contains(&low) || k.4.to_lowercase().contains(&low) || k.5.to_lowercase().contains(&low) || k.6.to_lowercase().contains(&low) || winrust_common::tables::extra(k.2, k.2).to_lowercase().contains(&low)) {
+        for (i, k) in KNOWN.iter().enumerate().filter(|(_, k)| k.0.contains(&low) || k.1.to_lowercase().contains(&low) || k.2.to_lowercase().contains(&low) || k.3.to_lowercase().contains(&low) || k.4.to_lowercase().contains(&low) || k.5.to_lowercase().contains(&low) || k.6.to_lowercase().contains(&low) || novawin_common::tables::extra(k.2, k.2).to_lowercase().contains(&low)) {
             add(k.0, Src::Known(i), &mut out);
         }
     }

@@ -84,7 +84,7 @@ pub(crate) fn wu_rows() -> Vec<Row> {
 pub(crate) fn menu_rows() -> Vec<Row> {
     let list = menu::entries();
     let mut rows = vec![
-        Row::Header(t!("Пункты программ в меню правой кнопки", "What programs add to the right-click menu", ja: "プログラムが右クリック メニューに追加する項目", pt: "O que os programas adicionam ao menu do botão direito", zh: "程序添加到右键菜单的项目", es: "Lo que los programas añaden al menú contextual", de: "Was Programme zum Rechtsklick-Menü hinzufügen", fr: "Quels programmes ajoutent des éléments au menu contextuel", tr: "Programların sağ tık menüsüne ekledikleri", tw: "程式新增至右鍵選單的項目", uk: "Пункти програм у меню правої кнопки").into()),
+        Row::Header(t!("Пункты программ в меню правой кнопки", "What programs add to the right-click menu", ja: "プログラムが右クリック メニューに追加する項目", pt: "O que os programas adicionam ao menu do botão direito", zh: "程序添加到右键菜单的项目", es: "Lo que los programas agregan al menú contextual", de: "Was Programme zum Rechtsklick-Menü hinzufügen", fr: "Quels programmes ajoutent des éléments au menu contextuel", tr: "Programların sağ tık menüsüne ekledikleri", tw: "程式新增至右鍵選單的項目", uk: "Пункти програм у меню правої кнопки").into()),
         Row::Info(t!("Когда подействует", "Takes effect", ja: "反映されるタイミング", pt: "Quando vale", zh: "生效时间", es: "Se aplica", de: "Wirksam", fr: "Prise en compte", tr: "Şu zaman uygulanır", tw: "生效時機", uk: "Коли подіє").into(), t!("после перезапуска проводника или входа", "after the file manager restarts or you sign in again", ja: "ファイル マネージャーの再起動か再サインイン後", pt: "após reiniciar o gerenciador de arquivos ou entrar de novo", zh: "重启文件管理器或重新登录后", es: "cuando se reinicia el administrador de archivos o vuelves a iniciar sesión", de: "nach einem Neustart des Dateimanagers oder erneuter Anmeldung", fr: "après le redémarrage du gestionnaire de fichiers ou une nouvelle ouverture de session", tr: "dosya yöneticisi yeniden başlayınca veya tekrar oturum açınca", tw: "重新啟動檔案管理器或重新登入後", uk: "після перезапуску Провідника або повторного входу").into()),
     ];
     rows.extend(list.into_iter().map(Row::Menu));
@@ -92,7 +92,7 @@ pub(crate) fn menu_rows() -> Vec<Row> {
 }
 
 pub(crate) fn shortcuts_rows() -> Vec<Row> {
-    use winrust_common::shortcuts::{self as sc, TOOLS};
+    use novawin_common::shortcuts::{self as sc, TOOLS};
     let installed = sc::tool_exe().is_some();
     let custom = sc::ALL.iter().filter(|&&a| sc::get(a) != a.default()).count();
     let status = if custom == 0 {
@@ -101,7 +101,7 @@ pub(crate) fn shortcuts_rows() -> Vec<Row> {
         tf!("Изменено: {}", "Modified: {}", ja: "変更: {}", pt: "Alterados: {}", zh: "已修改：{}", es: "Modificados: {}", tw: "已修改：{}", uk: "Змінено: {}", custom)
     };
     let action_label = if installed {
-        t!("Открыть настройку клавиш…", "Open WinRust Shortcuts…", ja: "ショートカット設定を開く…", pt: "Abrir Atalhos da WinRust…", zh: "打开快捷键设置工具…", es: "Abrir Atajos de WinRust…", tw: "開啟 WinRust 快速鍵…", uk: "Відкрити налаштування клавіш…")
+        t!("Открыть настройку клавиш…", "Open NovaWin Shortcuts…", ja: "ショートカット設定を開く…", pt: "Abrir Atalhos da NovaWin…", zh: "打开快捷键设置工具…", es: "Abrir Atajos de NovaWin…", tw: "開啟 NovaWin 快速鍵…", uk: "Відкрити налаштування клавіш…")
     } else {
         t!("Открыть shortcuts.txt в Блокноте…", "Edit shortcuts.txt in Notepad…", ja: "メモ帳で shortcuts.txt を編集…", pt: "Editar shortcuts.txt no Bloco de Notas…", zh: "用记事本编辑 shortcuts.txt…", es: "Editar shortcuts.txt en el Bloc de notas…", tw: "以記事本編輯 shortcuts.txt…", uk: "Відкрити shortcuts.txt у Блокноті…")
     };
@@ -148,7 +148,7 @@ pub(crate) fn dynamic(page: usize, apps: &mut Option<Vec<ext::App>>) -> Option<V
         MENU_PAGE => Some(menu_rows()),
         SECURITY_PAGE => Some(security::rows()),
         SHORTCUTS_PAGE => Some(shortcuts_rows()),
-        WINRUST_UPDATE_PAGE => Some(winrust_update_rows()),
+        NOVAWIN_UPDATE_PAGE => Some(novawin_update_rows()),
         _ => None,
     }
 }

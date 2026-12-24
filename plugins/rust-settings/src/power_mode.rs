@@ -1,6 +1,6 @@
 //! The "Power mode" row of the Power page: Windows' power mode, or why there is none to choose now.
 use crate::power;
-use winrust_common::power_mode::{self as mode, Mode};
+use novawin_common::power_mode::{self as mode, Mode};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum State {
@@ -28,7 +28,7 @@ fn decide(in_force: Option<Option<Mode>>, supported: bool, saver: bool, personal
 
 fn state() -> State {
     // Windows 10 has the calls on a PC without a battery too, but no settings behind the modes there
-    let supported = winrust_common::win11() || power::has_battery();
+    let supported = novawin_common::win11() || power::has_battery();
     decide(mode::in_force(), supported, mode::battery_saver(), power::plan_personality())
 }
 

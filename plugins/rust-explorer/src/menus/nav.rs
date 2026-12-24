@@ -22,7 +22,7 @@ fn pins_saved(h: HWND, saved: std::io::Result<()>) {
     if message != 0 { unsafe { PostMessageW(HWND_BROADCAST, message, h as usize, 0); } }
 }
 
-/// The short menu for a row of the left pane: WinRust's own, so it shows at once; the Shell's long menu is one click away.
+/// The short menu for a row of the left pane: NovaWin's own, so it shows at once; the Shell's long menu is one click away.
 /// Returns the picked id (0: none).
 fn quick_nav_menu(h: HWND, path: &Path, pinned: bool, onedrive: Option<(u32, &str)>, at: POINT) -> u32 {
     let real = path.is_absolute(); // no This PC / Recycle Bin: those have no folder of their own

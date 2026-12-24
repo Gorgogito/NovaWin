@@ -3,7 +3,7 @@
 // Pages: Display (resolution, refresh rate, scale, orientation, HDR, night light, arrangement of several displays by dragging), Sound (output/input
 // device, volume, mute, volume per app), Power & storage (battery, power plan and mode, drives with the disk model and SSD/HDD, disk cleanup), Network (adapters, Wi-Fi on every adapter:
 // radio, connect with a password or 802.1X user name/password, hidden networks, disconnect/forget on right click; mobile hotspot; VPN; proxy), Bluetooth (radio,
-// airplane mode, paired and nearby devices), Apps (installed programs, uninstall), Default apps (WinRust Notepad, WinRust
+// airplane mode, paired and nearby devices), Apps (installed programs, uninstall), Default apps (NovaWin Notepad, NovaWin
 // Player, Photo Viewer and the wintools redirects: which file types and programs already open with them, links to Windows'
 // Default apps page), Windows Update (check, install), Personalization, Right-click menu, Security, Shortcuts, About.
 // Without `page` (or with a bare ms-settings:, Win+I) it opens the overview (overview.rs). `page` is a name or an ms-settings: address;
@@ -18,7 +18,7 @@
 // Several displays: pick the display the rows act on, extend/duplicate/one screen only (confirmed like a resolution), make main.
 // shortcut: night light is a colour filter of our own (a gamma ramp kept by a helper process), not Windows' schedule-driven one (an undocumented per-build blob).
 #[macro_use]
-extern crate winrust_common;
+extern crate novawin_common;
 mod handlers;
 use handlers::*;
 mod audio;
@@ -66,7 +66,7 @@ mod types;
 mod wndproc;
 use state::*;
 use types::*;
-use winrust_common::style::rgb;
+use novawin_common::style::rgb;
 use wndproc::proc;
 use std::{
     cell::RefCell,
@@ -92,20 +92,20 @@ fn start_page(arg: Option<&str>) -> Option<usize> {
 }
 
 fn main() {
-    winrust_common::crash::log_panics("rust-settings");
-    let args: Vec<String> = winrust_common::launch::args().collect();
+    novawin_common::crash::log_panics("rust-settings");
+    let args: Vec<String> = novawin_common::launch::args().collect();
     if args.get(1).map(String::as_str) == Some("--sec") {
         std::process::exit(security::run_cli(&args[2..])); // elevated helper for system security writes
     }
     if args.get(1).map(String::as_str) == Some("--restart-component") {
         let target = args.get(2).map(String::as_str).unwrap_or("all");
-        if target != "all" && winrust_common::install::component_exe_paths(target).is_empty() {
+        if target != "all" && novawin_common::install::component_exe_paths(target).is_empty() {
             std::process::exit(2);
         }
         let r = if target == "all" {
-            winrust_common::install::restart_all_stale_components(|_| false, |_| 0).map(|_| ())
+            novawin_common::install::restart_all_stale_components(|_| false, |_| 0).map(|_| ())
         } else {
-            winrust_common::install::restart_stale_component(target, |_| false, |_| 0)
+            novawin_common::install::restart_stale_component(target, |_| false, |_| 0)
         };
         std::process::exit(if r.is_ok() { 0 } else { 1 });
     }
@@ -120,11 +120,11 @@ fn main() {
     }
     let arg1 = args.get(1).map(String::as_str);
     let start = start_page(arg1);
-    let class = wide("WinRustSettings");
+    let class = wide("NovaWinSettings");
     // Only a plain launch (the taskbar gear or Win+I) reuses a window. A page or update URI still runs its own action.
     let _home_instance = if start.is_none() {
         use std::os::windows::io::{FromRawHandle, OwnedHandle};
-        let name = wide(r"Local\WinRust.Settings.Home");
+        let name = wide(r"Local\NovaWin.Settings.Home");
         unsafe {
             let h = windows_sys::Win32::System::Threading::CreateMutexW(null(), 0, name.as_ptr());
             let starting = !h.is_null() && GetLastError() == ERROR_ALREADY_EXISTS;
@@ -146,7 +146,7 @@ fn main() {
         windows_sys::Win32::Graphics::GdiPlus::GdiplusStartup(&mut token, &input, null_mut()); // for the smooth rounded shapes
         SetProcessDPIAware();
         let dpi = GetDpiForSystem() as i32;
-        let apply_ver = arg1.and_then(winrust_common::install::parse_apply_uri);
+        let apply_ver = arg1.and_then(novawin_common::install::parse_apply_uri);
         let (pg, lay) = (pages(), display::layout()); // read before the borrow: COM calls inside can run the window procedure
         APP.with_borrow_mut(|a| (a.pages, a.page, a.dpi, a.layout) = (pg, start.unwrap_or(0), dpi, lay));
         APP.with_borrow_mut(|a| a.home = start.is_none());
@@ -155,22 +155,22 @@ fn main() {
         let inst = GetModuleHandleW(null());
         let wc = WNDCLASSW { style: 0, lpfnWndProc: Some(proc), cbClsExtra: 0, cbWndExtra: 0, hInstance: inst, hIcon: LoadIconW(inst, 1 as _), hCursor: LoadCursorW(null_mut(), IDC_ARROW), hbrBackground: null_mut(), lpszMenuName: null(), lpszClassName: class.as_ptr() };
         RegisterClassW(&wc);
-        let p = winrust_common::place::centered(1010 * dpi / 96, 740 * dpi / 96);
+        let p = novawin_common::place::centered(1010 * dpi / 96, 740 * dpi / 96);
         let hwnd = CreateWindowExW(0, class.as_ptr(), wide(t!("Параметры", "Settings", ja: "設定", pt: "Configurações", zh: "设置", es: "Configuración", de: "Einstellungen", fr: "Paramètres", tr: "Ayarlar", tw: "設定", uk: "Параметри")).as_ptr(), WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN, p.x, p.y, p.w, p.h, null_mut(), null_mut(), inst, null());
         frame(hwnd);
-        winrust_common::icons::apply(hwnd, 1);
+        novawin_common::icons::apply(hwnd, 1);
         MAIN.store(hwnd as isize, std::sync::atomic::Ordering::Relaxed);
         bright::refresh(ping);
         // SWP_FRAMECHANGED: Windows asks for the client area again, only then it takes the caption's place
         SetWindowPos(hwnd, null_mut(), 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED | SWP_SHOWWINDOW);
         wifi::watch(hwnd);
         if let Some(ver) = apply_ver {
-            let already = winrust_common::install::installed_version()
-                .and_then(|cur| winrust_common::install::parse_ver(&cur))
-                .zip(winrust_common::install::parse_ver(&ver))
+            let already = novawin_common::install::installed_version()
+                .and_then(|cur| novawin_common::install::parse_ver(&cur))
+                .zip(novawin_common::install::parse_ver(&ver))
                 .is_some_and(|(cur, tgt)| cur >= tgt);
             if !already {
-                run_winrust_apply(ver);
+                run_novawin_apply(ver);
             }
         }
         overview::refresh();
@@ -180,7 +180,7 @@ fn main() {
         }
         SetTimer(hwnd, 2, 4000, None);
         let mut m: MSG = std::mem::zeroed();
-        while winrust_common::msg::next(&mut m) {
+        while novawin_common::msg::next(&mut m) {
             TranslateMessage(&m);
             DispatchMessageW(&m);
         }
@@ -286,8 +286,8 @@ mod tests {
         assert_eq!(os_name("Windows 10 Pro", 19045), "Windows 10 Pro");
         assert_eq!(gb(16 << 30), "16.0 GB");
         assert_eq!((page_for("ms-settings:about"), page_for("more"), page_for("ms-settings:display"), page_for("")), (13, 0, 0, 0));
-        assert_eq!(page_for("ms-settings:winrust"), WINRUST_UPDATE_PAGE);
-        assert_eq!(page_for("winrust-update://apply/v0.8.8"), WINRUST_UPDATE_PAGE);
+        assert_eq!(page_for("ms-settings:novawin"), NOVAWIN_UPDATE_PAGE);
+        assert_eq!(page_for("novawin-update://apply/v0.8.8"), NOVAWIN_UPDATE_PAGE);
         assert_eq!(page_for("ms-settings:windowsupdate"), WU_PAGE);
         assert_eq!(page_for("ms-settings:windowsdefender"), SECURITY_PAGE);
         assert_eq!(page_for("ms-settings:shortcuts"), SHORTCUTS_PAGE);

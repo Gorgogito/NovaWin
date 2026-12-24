@@ -77,7 +77,7 @@ pub fn parse(input: &str, day: (i32, i32, i32), now: (i32, i32, i32, i32, i32)) 
     let (first, rest) = s.split_once(' ').unwrap_or((s, ""));
     let timed = clock(first);
     let ((h, m), text) = match timed {
-        Some(hm) => (hm, if rest.trim().is_empty() { "Reminder" } else { rest.trim() }),
+        Some(hm) => (hm, if rest.trim().is_empty() { if lang!() == novawin_common::Lang::Es { "Recordatorio" } else { "Reminder" } } else { rest.trim() }),
         None => {
             let later = (now.3 * 60 + now.4 + 60).min(23 * 60 + 59);
             (if day == (now.0, now.1, now.2) { (later / 60, later % 60) } else { (9, 0) }, s)

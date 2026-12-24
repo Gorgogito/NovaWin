@@ -155,7 +155,7 @@ pub(super) fn mw() -> i32 {
 pub(super) fn mrow() -> i32 { menu_row_h() }
 pub(super) fn mhead_h() -> i32 { if crate::mac() { 50 } else { MHEAD_H } }
 
-pub use winrust_common::power::sleep_now;
+pub use novawin_common::power::sleep_now;
 
 /// Start's restart and shut down buttons finish a waiting Windows update on the way (the macOS style).
 pub(super) fn update_at_power() -> bool {
@@ -197,7 +197,7 @@ pub(super) unsafe fn query_changed(hw: HWND) {
     find_loose_exes(hw);
 }
 
-/// A row of the night light tile's menu, named as on WinRust Settings' Display page.
+/// A row of the night light tile's menu, named as on NovaWin Settings' Display page.
 pub(super) fn night_step_label(k: u32) -> String {
     match k {
         5500 => tf!("Слабый · {} K", "Low · {} K", ja: "弱 · {} K", pt: "Fraco · {} K", zh: "弱 · {} K", es: "Baja · {} K", de: "Schwach · {} K", fr: "Faible · {} K", tr: "Düşük · {} K", tw: "低 · {} K", uk: "Слабкий · {} K", k),

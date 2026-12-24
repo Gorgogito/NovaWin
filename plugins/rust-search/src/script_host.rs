@@ -20,7 +20,7 @@ fn win_of(h: HWND) -> Option<Win> {
         let n = GetWindowTextW(h, buf.as_mut_ptr(), buf.len() as i32).max(0) as usize;
         let mut pid = 0u32;
         GetWindowThreadProcessId(h, &mut pid);
-        let exe = winrust_common::proc::exe_name(pid).unwrap_or_default();
+        let exe = novawin_common::proc::exe_name(pid).unwrap_or_default();
         let app = exe.strip_suffix(".exe").or_else(|| exe.strip_suffix(".EXE")).unwrap_or(&exe).to_string();
         Some(Win { hwnd: h as i64, title: String::from_utf16_lossy(&buf[..n]), app, pid: pid as i64 })
     }
@@ -61,7 +61,7 @@ fn combo_keys(s: &str) -> Option<Vec<u16>> {
             "ctrl" | "control" => VK_CONTROL,
             "alt" => VK_MENU,
             "shift" => VK_SHIFT,
-            k => winrust_common::mods::combo(&format!("ctrl+{k}"))?.1 as u16, // the key names mods already know
+            k => novawin_common::mods::combo(&format!("ctrl+{k}"))?.1 as u16, // the key names mods already know
         });
     }
     (!v.is_empty()).then_some(v)
@@ -164,7 +164,7 @@ impl Host for WinHost {
                     if IsIconic(h) != 0 {
                         ShowWindow(h, SW_RESTORE);
                     }
-                    winrust_common::fg::force(h);
+                    novawin_common::fg::force(h);
                     true
                 }
                 "close" => PostMessageW(h, WM_CLOSE, 0, 0) != 0,
@@ -229,7 +229,7 @@ impl Host for WinHost {
         type_unicode(text);
     }
     fn fetch(&self, url: &str) -> Option<String> {
-        winrust_common::mods::fetch(url)
+        novawin_common::mods::fetch(url)
     }
 }
 

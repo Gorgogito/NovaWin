@@ -4,7 +4,7 @@ use crate::gui::*;
 use std::os::windows::process::CommandExt;
 use std::ptr::{null, null_mut};
 use windows_sys::Win32::System::Registry::*;
-use winrust_common::{t, tf};
+use novawin_common::{t, tf};
 
 pub(super) fn reg_exe(args: &[&std::ffi::OsStr]) -> bool {
     std::process::Command::new("reg.exe").args(args).creation_flags(0x0800_0000).output().is_ok_and(|o| o.status.success())
@@ -26,7 +26,7 @@ pub(super) fn export(h: HWND) {
 
 pub(super) fn import(h: HWND) {
     let Some(file) = open_file(h, "*.reg|*.reg|") else { return };
-    let ask = tf!("Добавить в реестр содержимое файла? Он может изменить что угодно.\n{}", "Add this file to the registry? It can change anything.\n{}", tw: "要將此檔案的內容新增至登錄檔嗎？它可能會變更系統中的任何設定。\n{}", uk: "Додати до реєстру вміст файлу? Він може змінити будь-що.\n{}", es: "¿Añadir este archivo al Registro? Puede cambiarlo todo.\n{}", file.display());
+    let ask = tf!("Добавить в реестр содержимое файла? Он может изменить что угодно.\n{}", "Add this file to the registry? It can change anything.\n{}", tw: "要將此檔案的內容新增至登錄檔嗎？它可能會變更系統中的任何設定。\n{}", uk: "Додати до реєстру вміст файлу? Він може змінити будь-що.\n{}", es: "¿Agregar este archivo al Registro? Podría cambiarlo todo.\n{}", file.display());
     if !confirm(h, &ask) {
         return;
     }
@@ -135,7 +135,7 @@ pub(super) fn new_value(h: HWND, ty: u32) {
 
 /// `reg export` of the key before anything in it is deleted. false = no backup, so do not delete.
 pub(super) fn backup(h: HWND, path: &str) -> bool {
-    let Some(dir) = std::env::var_os("LOCALAPPDATA").map(|d| std::path::PathBuf::from(d).join(r"WinRust\regedit-backups")) else { return false };
+    let Some(dir) = std::env::var_os("LOCALAPPDATA").map(|d| std::path::PathBuf::from(d).join(r"NovaWin\regedit-backups")) else { return false };
     let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
     let file = dir.join(format!("{stamp}.reg"));
     let ok = std::fs::create_dir_all(&dir).is_ok()

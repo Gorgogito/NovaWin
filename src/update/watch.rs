@@ -3,7 +3,7 @@ use super::*;
 /// A newer signed release than this one, found by the installer window (None until found, or when up to date).
 pub(crate) static NEWER: Mutex<Option<String>> = Mutex::new(None);
 
-/// This build's version. Not the installed one: an old WinRust.exe then called itself new and hid the update (#311).
+/// This build's version. Not the installed one: an old NovaWin.exe then called itself new and hid the update (#311).
 pub(crate) fn current() -> &'static str {
     concat!("v", env!("CARGO_PKG_VERSION"))
 }
@@ -40,7 +40,7 @@ pub(super) fn save_state(latest: Option<&str>, note: &str) {
 }
 
 
-/// One background check (`WinRust.exe autoupdate watch`, started every hour by the WinRust-update task): no window, no tray icon.
+/// One background check (`NovaWin.exe autoupdate watch`, started every hour by the NovaWin-update task): no window, no tray icon.
 /// Up to 0.8.8 this was a loop that never ended; the name stays because installed tasks call it.
 pub(crate) fn autoupdate_watch() -> Result<String, String> {
     if !autoupdate_enabled() {
@@ -80,7 +80,7 @@ fn remind(version: &str, again: Option<std::time::Duration>) {
     }
 }
 
-/// Launches the fullscreen-safe update popup (`WinRust Updater.exe --notify <ver>`).
+/// Launches the fullscreen-safe update popup (`NovaWin Updater.exe --notify <ver>`).
 /// From an interactive session it checks `is_fullscreen_or_busy()` first; from Session 0 (SYSTEM)
 /// it launches into the active console user's session so the popup itself checks fullscreen state there.
 /// False when nobody saw it.

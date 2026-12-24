@@ -2,7 +2,7 @@
 //! search hits are. The shortcuts of the user's Recent folder say which; reading them and their targets is a worker's job.
 
 use super::*;
-use winrust_common::reg;
+use novawin_common::reg;
 
 const MOST: usize = 100;
 

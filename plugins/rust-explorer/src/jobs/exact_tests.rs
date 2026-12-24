@@ -7,7 +7,7 @@ impl Drop for Dir {
     fn drop(&mut self) { let _ = fs::remove_dir_all(format!(r"\\?\{}", self.0.display())); }
 }
 fn dir(n: &str) -> Dir {
-    let d = std::env::temp_dir().join(format!("winrust-exact-{n}-{}", std::process::id()));
+    let d = std::env::temp_dir().join(format!("novawin-exact-{n}-{}", std::process::id()));
     fs::create_dir_all(&d).unwrap();
     Dir(d)
 }

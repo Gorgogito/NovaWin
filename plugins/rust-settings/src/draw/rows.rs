@@ -29,7 +29,7 @@ pub(super) unsafe fn paint_rows(mem: HDC, a: &App, t: Theme, view: RECT, scroll:
                 }
             }
         });
-        let mut playing: Option<winrust_common::live_wallpaper::Live> = None;
+        let mut playing: Option<novawin_common::live_wallpaper::Live> = None;
         let found = a.found.as_ref().and_then(|(section, name)| find::place(&pg.rows, section, name));
         let first_row = ((scroll + view.top - p(ROWS_TOP)) / p(ROW_H).max(1)).max(0) as usize;
         for (i, row) in pg.rows.iter().enumerate().skip(first_row) {
@@ -146,8 +146,8 @@ pub(super) unsafe fn paint_rows(mem: HDC, a: &App, t: Theme, view: RECT, scroll:
                     let (dx, cy) = (sr.right - sw - p(8) - dot, (r.top + r.bottom) / 2);
                     let dc = match (ad.up, ad.internet) {
                         (false, _) => t.off,
-                        (_, Some(true)) => winrust_common::style::GOOD,
-                        (_, Some(false)) => winrust_common::style::WARN,
+                        (_, Some(true)) => novawin_common::style::GOOD,
+                        (_, Some(false)) => novawin_common::style::WARN,
                         _ => t.accent,
                     };
                     shape(mem, RECT { left: dx, top: cy - dot / 2, right: dx + dot, bottom: cy - dot / 2 + dot }, dc, rd(dot));
@@ -188,7 +188,7 @@ pub(super) unsafe fn paint_rows(mem: HDC, a: &App, t: Theme, view: RECT, scroll:
                         let (w, h) = (p(64), p(36));
                         let top = (inner.top + inner.bottom - h) / 2;
                         picture(mem, RECT { left: inner.left, top, right: inner.left + w, bottom: top + h }, rd(8), (v.preview.clone(), None));
-                        let playing = playing.get_or_insert_with(winrust_common::live_wallpaper::Live::load);
+                        let playing = playing.get_or_insert_with(novawin_common::live_wallpaper::Live::load);
                         let chosen = live::chosen(playing, &v.path);
                         ink.body(14.5, label, RECT { left: inner.left + w + p(14), right: inner.right - p(30), ..inner }, if chosen { t.accent } else { t.fg }, DT_LEFT);
                         if chosen {
@@ -197,13 +197,13 @@ pub(super) unsafe fn paint_rows(mem: HDC, a: &App, t: Theme, view: RECT, scroll:
                     } else {
                     let armed = a.armed.as_deref() == Some(label.as_str());
                     let lw = text_width(mem, body, label).min((inner.right - inner.left) * 3 / 5);
-                    ink.body(14.5, label, RECT { right: inner.left + lw, ..inner }, if armed { winrust_common::style::BAD } else { t.fg }, DT_LEFT);
+                    ink.body(14.5, label, RECT { right: inner.left + lw, ..inner }, if armed { novawin_common::style::BAD } else { t.fg }, DT_LEFT);
                     let value = if armed { t!("Нажмите ещё раз", "Click again", ja: "もう一度クリック", pt: "Clique de novo", zh: "再次点击", es: "Haz clic de nuevo", de: "Erneut klicken", fr: "Cliquez à nouveau", tr: "Tekrar tıkla", tw: "再按一下", uk: "Натисніть ще раз").to_string() } else { value.clone() };
                     let default = match cmd {
                         Cmd::DefaultApps(_, done) => Some(*done),
                         _ => None,
                     };
-                    let color = if armed { winrust_common::style::BAD } else if default == Some(true) { winrust_common::style::GOOD } else if default == Some(false) || matches!(cmd, Cmd::Vpn(v) if v.on) || value == t!("Подключено", "Connected", ja: "接続済み", pt: "Conectado", zh: "已连接", es: "Conectado", de: "Verbunden", fr: "Connecté", tr: "Bağlı", tw: "已連線", uk: "Підключено") { t.accent } else { t.dim };
+                    let color = if armed { novawin_common::style::BAD } else if default == Some(true) { novawin_common::style::GOOD } else if default == Some(false) || matches!(cmd, Cmd::Vpn(v) if v.on) || value == t!("Подключено", "Connected", ja: "接続済み", pt: "Conectado", zh: "已连接", es: "Conectado", de: "Verbunden", fr: "Connecté", tr: "Bağlı", tw: "已連線", uk: "Підключено") { t.accent } else { t.dim };
                     ink.body(14.5, &value, RECT { left: inner.left + lw + p(16), right: inner.right - p(22), ..inner }, color, DT_RIGHT);
                     // a finished default shows a check; a row that still needs setup keeps the arrow
                     let (glyph, icon_ink) = match default {
@@ -220,8 +220,8 @@ pub(super) unsafe fn paint_rows(mem: HDC, a: &App, t: Theme, view: RECT, scroll:
                     let w = (h * GetSystemMetrics(SM_CXSCREEN) / GetSystemMetrics(SM_CYSCREEN).max(1)).min(r.right - r.left - p(32));
                     let sv = SaveDC(mem);
                     IntersectClipRect(mem, r.left, r.top, r.right, r.bottom);
-                    let playing = playing.get_or_insert_with(winrust_common::live_wallpaper::Live::load);
-                    picture(mem, RECT { left: mid - w / 2, top: top + p(10), right: mid - w / 2 + w, bottom: top + p(10) + h }, rd(12), live::shown(playing).unwrap_or_else(winrust_common::wallpaper::stamp));
+                    let playing = playing.get_or_insert_with(novawin_common::live_wallpaper::Live::load);
+                    picture(mem, RECT { left: mid - w / 2, top: top + p(10), right: mid - w / 2 + w, bottom: top + p(10) + h }, rd(12), live::shown(playing).unwrap_or_else(novawin_common::wallpaper::stamp));
                     RestoreDC(mem, sv);
                 }
                 Row::Styles(k) | Row::Swatches(k) => {

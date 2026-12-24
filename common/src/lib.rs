@@ -1,7 +1,7 @@
-//! Code shared by the WinRust programs: the language switch (`t!`, `tf!`, `lang!`, `en!`), the NTFS MFT reader, Win+D.
-//! Use it with `#[macro_use] extern crate winrust_common;` at the crate root.
+//! Code shared by the NovaWin programs: the language switch (`t!`, `tf!`, `lang!`, `en!`), the NTFS MFT reader, Win+D.
+//! Use it with `#[macro_use] extern crate novawin_common;` at the crate root.
 //!
-//! The language of %ProgramData%\WinRust\lang.txt ("en", "ru", "ja", "pt", "zh", ..., "uk", written by the language list in the
+//! The language of %ProgramData%\NovaWin\lang.txt ("en", "ru", "ja", "pt", "zh", ..., "uk", written by the language list in the
 //! installer and in rust-settings); until one is picked, the Windows display language (English if untranslated).
 //! Every program follows a switch live: the file is read again at most once a second, and the switch broadcasts the
 //! "style changed" message (`style::msg()`, which makes windows repaint and re-read it at once).
@@ -151,11 +151,11 @@ macro_rules! en {
     };
 }
 
-/// `dot!()`: true where the decimal separator is a dot (English, Japanese, Chinese); Russian and Portuguese use a comma.
+/// `dot!()`: true where the decimal separator is a dot (English, Peruvian Spanish, Japanese, Chinese); Russian and Portuguese use a comma.
 #[macro_export]
 macro_rules! dot {
     () => {
-        matches!($crate::lang!(), $crate::Lang::En | $crate::Lang::Ja | $crate::Lang::Zh | $crate::Lang::ZhTw | $crate::Lang::Ko)
+        matches!($crate::lang!(), $crate::Lang::En | $crate::Lang::Es | $crate::Lang::Ja | $crate::Lang::Zh | $crate::Lang::ZhTw | $crate::Lang::Ko)
     };
 }
 
@@ -254,7 +254,7 @@ mod tests {
         assert_eq!(Lang::parse("cs-CZ"), Lang::Cs);
         assert_eq!(Lang::parse("JA"), Lang::Ja);
         assert_eq!(Lang::parse("ru"), Lang::Ru);
-        assert_eq!(Lang::parse("x"), Lang::En);
+        assert_eq!(Lang::parse("x"), Lang::DEFAULT);
         assert_eq!(Lang::Pt.next(), Lang::Zh);
     }
 
@@ -282,7 +282,7 @@ mod tests {
 
     #[test]
     fn system_folders_ignore_bogus_environment() {
-        let root = std::env::temp_dir().join(format!("winrust-system-folders-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("novawin-system-folders-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let bogus_pf = root.join("ProgramFiles");
         let bogus_pd = root.join("ProgramData");
@@ -294,34 +294,34 @@ mod tests {
             r"rust-explorer\rust-explorer.exe",
             r"rust-settings\rust-settings.exe",
             r"rust-shortcuts\rust-shortcuts.exe",
-            r"WinRust\WinRust.exe",
-            r"WinRust\version.txt",
+            r"NovaWin\NovaWin.exe",
+            r"NovaWin\version.txt",
             r"rs-search\rs.exe",
             r"topbar\topbar.exe",
-            r"winrust-files\rs-files.exe",
+            r"novawin-files\rs-files.exe",
             r"rtaskmgr\rtaskmgr-win32.exe",
             r"photoview\photoview.exe",
-            r"winrust-disk\wiztree.exe",
+            r"novawin-disk\wiztree.exe",
             r"PowerShell\7\pwsh.exe",
             r"bogus-only\probe.exe",
         ] {
             make(&bogus_pf.join(rel), "decoy");
         }
-        make(&bogus_pf.join(r"wiztree\wiztree.exe"), "WinRust Disk decoy");
+        make(&bogus_pf.join(r"wiztree\wiztree.exe"), "NovaWin Disk decoy");
         for rel in [
-            r"WinRust\lang.txt",
-            r"WinRust\profile.txt",
-            r"WinRust\autopurge.txt",
-            r"WinRust\style.txt",
-            r"WinRust\shortcuts.txt",
+            r"NovaWin\lang.txt",
+            r"NovaWin\profile.txt",
+            r"NovaWin\autopurge.txt",
+            r"NovaWin\style.txt",
+            r"NovaWin\shortcuts.txt",
             r"Microsoft\Windows\Start Menu\Programs\Startup\Probe.lnk",
         ] {
             make(&bogus_pd.join(rel), "game");
         }
         let status = std::process::Command::new(std::env::current_exe().unwrap())
             .args(["--ignored", "--exact", "tests::system_folders_ignore_bogus_environment_child"])
-            .env("WINRUST_TEST_BOGUS_PF", &bogus_pf)
-            .env("WINRUST_TEST_BOGUS_PD", &bogus_pd)
+            .env("NOVAWIN_TEST_BOGUS_PF", &bogus_pf)
+            .env("NOVAWIN_TEST_BOGUS_PD", &bogus_pd)
             .status()
             .unwrap();
         let _ = std::fs::remove_dir_all(&root);
@@ -336,16 +336,16 @@ mod tests {
         let real_pd = known_folder_program_data();
         let real_pf_path = PathBuf::from(&real_pf);
         let real_pd_path = PathBuf::from(&real_pd);
-        let bogus_pf = PathBuf::from(std::env::var_os("WINRUST_TEST_BOGUS_PF").expect("bogus ProgramFiles"));
-        let bogus_pd = PathBuf::from(std::env::var_os("WINRUST_TEST_BOGUS_PD").expect("bogus ProgramData"));
+        let bogus_pf = PathBuf::from(std::env::var_os("NOVAWIN_TEST_BOGUS_PF").expect("bogus ProgramFiles"));
+        let bogus_pd = PathBuf::from(std::env::var_os("NOVAWIN_TEST_BOGUS_PD").expect("bogus ProgramData"));
         // Windows ignores ProgramFiles changes passed through CreateProcess, so set the variables in this process.
         unsafe {
             std::env::set_var("ProgramFiles", &bogus_pf);
             std::env::set_var("ProgramData", &bogus_pd);
-            std::env::remove_var("WINRUST_TEST_BOGUS_PF");
-            std::env::remove_var("WINRUST_TEST_BOGUS_PD");
-            std::env::remove_var("WINRUST_TEST_ROOT");
-            std::env::remove_var("WINRUST_SHORTCUTS");
+            std::env::remove_var("NOVAWIN_TEST_BOGUS_PF");
+            std::env::remove_var("NOVAWIN_TEST_BOGUS_PD");
+            std::env::remove_var("NOVAWIN_TEST_ROOT");
+            std::env::remove_var("NOVAWIN_SHORTCUTS");
             std::env::remove_var("APPDATA");
         }
         assert_eq!(std::env::var_os("ProgramFiles").as_deref(), Some(bogus_pf.as_os_str()));
@@ -355,27 +355,27 @@ mod tests {
         assert_eq!(super::launch::program_files_dir(), real_pf);
         assert_eq!(super::launch::program_data_dir(), real_pd);
         assert_eq!(super::launch::system_program("pwsh"), format!(r"{real_pf}\PowerShell\7\pwsh.exe"));
-        assert_eq!(super::install::home(), real_pf_path.join("WinRust"));
-        assert_eq!(super::install::self_exe(), real_pf_path.join(r"WinRust\WinRust.exe"));
-        assert_eq!(super::install::version_file(), real_pf_path.join(r"WinRust\version.txt"));
-        assert_eq!(super::style::data_dir(), Some(real_pd_path.join("WinRust")));
-        assert_eq!(super::style::data_file("style.txt"), Some(real_pd_path.join(r"WinRust\style.txt")));
-        assert_eq!(super::mem::auto_file(), Some(real_pd_path.join(r"WinRust\autopurge.txt")));
-        assert_eq!(super::file(), Some(real_pd_path.join(r"WinRust\lang.txt")));
+        assert_eq!(super::install::home(), real_pf_path.join("NovaWin"));
+        assert_eq!(super::install::self_exe(), real_pf_path.join(r"NovaWin\NovaWin.exe"));
+        assert_eq!(super::install::version_file(), real_pf_path.join(r"NovaWin\version.txt"));
+        assert_eq!(super::style::data_dir(), Some(real_pd_path.join("NovaWin")));
+        assert_eq!(super::style::data_file("style.txt"), Some(real_pd_path.join(r"NovaWin\style.txt")));
+        assert_eq!(super::mem::auto_file(), Some(real_pd_path.join(r"NovaWin\autopurge.txt")));
+        assert_eq!(super::file(), Some(real_pd_path.join(r"NovaWin\lang.txt")));
         assert_eq!(super::file_manager(), Some(real_pf_path.join(r"rust-explorer\rust-explorer.exe")).filter(|p| p.is_file()));
         assert_eq!(
             super::apps::own_start_menus(),
             vec![format!(r"{}\microsoft\windows\start menu\programs\", real_pd.trim_end_matches('\\').to_lowercase())]
         );
         assert_eq!(super::startup::Scope::HklmStartupFolder.folder_path(), Some(real_pd_path.join(r"Microsoft\Windows\Start Menu\Programs\Startup")));
-        assert_eq!(super::shortcuts::file(), Some(real_pd_path.join(r"WinRust\shortcuts.txt")));
+        assert_eq!(super::shortcuts::file(), Some(real_pd_path.join(r"NovaWin\shortcuts.txt")));
         assert_eq!(super::shortcuts::program_file(r"wiztree\wiztree.exe"), real_pf_path.join(r"wiztree\wiztree.exe"));
         assert!(!super::shortcuts::pf(r"bogus-only\probe.exe"), "bogus ProgramFiles probe must not be found");
         assert_eq!(super::shortcuts::pf(r"rust-explorer\rust-explorer.exe"), real_pf_path.join(r"rust-explorer\rust-explorer.exe").is_file());
         let installed = real_pf_path.join(r"rust-shortcuts\rust-shortcuts.exe");
         let beside = std::env::current_exe().ok().map(|e| e.with_file_name("rust-shortcuts.exe"));
         assert_eq!(super::shortcuts::tool_exe(), [Some(installed), beside].into_iter().flatten().find(|p| p.is_file()));
-        assert_eq!(super::eco::profile_file(), Some(real_pd_path.join(r"WinRust\profile.txt")));
+        assert_eq!(super::eco::profile_file(), Some(real_pd_path.join(r"NovaWin\profile.txt")));
         let own = real_pf_path.join("rust-settings").join("rust-settings.exe");
         assert_eq!(super::settings::own_exe(), own.is_file().then_some(own.clone()));
         assert_eq!(super::settings::rust_explorer_exe(), real_pf_path.join(r"rust-explorer\rust-explorer.exe"));

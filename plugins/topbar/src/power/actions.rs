@@ -10,7 +10,7 @@ pub(crate) fn power_keys() -> Vec<i32> {
         return if opt(Opt::Keyboard) != 0 { vec![KEYB] } else { Vec::new() };
     }
     static HIB: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    pill_keys(opt(Opt::Keyboard) != 0, power_shown(), *HIB.get_or_init(winrust_common::power::can_hibernate), opt(Opt::PowerOrder))
+    pill_keys(opt(Opt::Keyboard) != 0, power_shown(), *HIB.get_or_init(novawin_common::power::can_hibernate), opt(Opt::PowerOrder))
 }
 
 /// The pill's keys: `keyboard` adds the touch keyboard, `shown` the power buttons, `hibernate` the Hibernate button,
@@ -100,14 +100,14 @@ pub(crate) unsafe fn power_click(key: i32) {
         return;
     }
     if key == POW_H {
-        if winrust_common::power::can_hibernate() && ask_power(4) {
+        if novawin_common::power::can_hibernate() && ask_power(4) {
             let _ = Command::new("shutdown.exe").arg("/h").creation_flags(NO_WINDOW).spawn();
         }
         return;
     }
     let (p, action) = match key {
-        POW_R => (2, winrust_common::power::Action::Restart),
-        POW_S => (3, winrust_common::power::Action::ShutDown),
+        POW_R => (2, novawin_common::power::Action::Restart),
+        POW_S => (3, novawin_common::power::Action::ShutDown),
         _ => return,
     };
     if ask_power(p) {
@@ -131,14 +131,14 @@ pub(crate) unsafe fn restart_menu(x: i32) {
         let ok = Command::new("shutdown.exe").args(args).creation_flags(NO_WINDOW).status().is_ok_and(|s| s.success());
         if !ok {
             let t = t!("Windows отказала в такой перезагрузке (нужны UEFI и права администратора)", "Windows refused this restart (it needs UEFI and administrator rights)", ja: "この再起動は拒否されました (UEFI と管理者権限が必要です)", pt: "O Windows recusou (precisa de UEFI e direitos de administrador)", zh: "Windows 拒绝了此重启（需要 UEFI 和管理员权限）", es: "Windows rechazó este reinicio (necesita UEFI y permisos de administrador)", de: "Windows hat diesen Neustart verweigert (UEFI und Administratorrechte sind nötig)", fr: "Windows a refusé ce redémarrage (UEFI et des droits d’administrateur sont nécessaires)", tr: "Windows yeniden başlatmayı reddetti (UEFI ve yönetici izni gerekiyor)", tw: "Windows 拒絕此重新啟動（需要 UEFI 與系統管理員權限）", uk: "Windows відмовила у такому перезавантаженні (потрібні UEFI та права адміністратора)");
-            MessageBoxW(BAR.load(Relaxed) as HWND, wide(t).as_ptr(), wide("WinRust").as_ptr(), MB_ICONWARNING | MB_TOPMOST | MB_SETFOREGROUND);
+            MessageBoxW(BAR.load(Relaxed) as HWND, wide(t).as_ptr(), wide("NovaWin").as_ptr(), MB_ICONWARNING | MB_TOPMOST | MB_SETFOREGROUND);
         }
     });
 }
 
 /// Right-click on Start's Sleep button: Hibernate, when Windows has it switched on (#509; also in Win+X).
 pub(crate) unsafe fn sleep_menu(x: i32) {
-    if !winrust_common::power::can_hibernate() {
+    if !novawin_common::power::can_hibernate() {
         return;
     }
     let items = vec![fly::MItem::new(t!("Гибернация", "Hibernate", ja: "休止状態", pt: "Hibernar", zh: "休眠", es: "Hibernar", de: "Ruhezustand", fr: "Mettre en veille prolongée", tr: "Hazırda beklet", tw: "休眠", uk: "Гібернація"))];

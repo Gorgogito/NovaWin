@@ -2,7 +2,7 @@ use super::media::{open, open_all, step, toggle};
 use super::state::*;
 use crate::{draw, gui::*, theme};
 use windows_sys::Win32::Graphics::Gdi::*;
-use winrust_common::{style, t};
+use novawin_common::{style, t};
 
 pub(super) fn fullscreen(h: HWND, on: bool) {
     use windows_sys::Win32::Graphics::Gdi::*;

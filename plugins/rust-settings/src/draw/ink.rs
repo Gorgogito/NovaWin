@@ -51,7 +51,7 @@ impl Ink {
     }
     /// Draws what was collected.
     pub(super) unsafe fn flush(&mut self, dc: HDC, bounds: RECT, a: &App) {
-        use winrust_common::{dwrite, style};
+        use novawin_common::{dwrite, style};
         let px = |v: f32| (v * a.dpi as f32 / 96.0).round() as i32;
         let words = std::mem::take(&mut self.items);
         let how = |w: &Word| w.flags | DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS;

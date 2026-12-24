@@ -44,7 +44,7 @@ unsafe fn taskbar_monitors() -> Vec<[i32; 4]> {
     }).collect()
 }
 
-/// Monitors other than the bar's own that get no WinRust bar and no visible Explorer taskbar, with their current work
+/// Monitors other than the bar's own that get no NovaWin bar and no visible Explorer taskbar, with their current work
 /// area. Their work area must be the whole monitor: a stale smaller area would shrink their maximized windows.
 unsafe fn free_work_areas(barred: &[[i32; 4]]) -> Vec<([i32; 4], [i32; 4])> {
     let taskbars = taskbar_monitors();
@@ -161,7 +161,7 @@ pub(crate) unsafe fn sync() {
         set_work_area(rect(work(m, strip(m, b), at_top())));
         InvalidateRect(w, null(), 0);
     }
-    // Monitors without a WinRust bar and without a visible Explorer taskbar (the primary with the main bar on another
+    // Monitors without a NovaWin bar and without a visible Explorer taskbar (the primary with the main bar on another
     // monitor and "A bar on every monitor" off, or a display set to have no taskbar): give them their whole area back.
     for (m, _) in free_work_areas(&want) {
         set_work_area(rect(m));

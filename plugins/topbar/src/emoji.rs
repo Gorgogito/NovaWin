@@ -13,17 +13,19 @@ use emoji_data::EMOJIS;
 #[path = "emoji_tw.rs"]
 mod emoji_tw;
 use emoji_tw::{EMOJIS_TW, SYMBOLS_TW};
+#[path = "emoji_es.rs"]
+mod emoji_es;
+use emoji_es::{EMOJIS_ES, SYMBOLS_ES};
+use novawin_common::Lang;
 
 mod input;
+mod labels;
 mod state;
 mod symbols;
+use labels::{fold, labels};
 use state::*;
 use symbols::SYMBOLS;
 pub use state::show;
-
-fn labels_tw(sym_mode: bool) -> &'static [(&'static str, &'static str, &'static str)] {
-    if sym_mode { SYMBOLS_TW } else { EMOJIS_TW }
-}
 
 const W_DP: i32 = 340;
 const H_DP: i32 = 428;
@@ -200,7 +202,7 @@ unsafe fn paint(hw: HWND) {
         t!("General punctuation & symbols", "General punctuation & symbols", zh: "常用标点与符号", es: "Puntuación y símbolos generales", tw: "常用標點與符號", uk: "Загальна пунктуація та символи")
     } else {
         let category = CATS[cat as usize].1;
-        winrust_common::tables::extra(category, category)
+        novawin_common::tables::extra(category, category)
     };
     SelectObject(mem, f_sec as _);
     text(mem, sec_title, RECT { left: pad_x + sc(4), top: y, right: w - pad_x, bottom: y + sc(18) }, p.dim, DT_LEFT);
@@ -301,18 +303,23 @@ mod tests {
     }
 
     #[test]
-    fn traditional_chinese_labels_match_and_keep_english_search() {
-        for (items, labels) in [(EMOJIS, EMOJIS_TW), (SYMBOLS, SYMBOLS_TW)] {
+    fn localized_labels_match_and_keep_english_search() {
+        for (items, labels) in [(EMOJIS, EMOJIS_TW), (SYMBOLS, SYMBOLS_TW), (EMOJIS, EMOJIS_ES), (SYMBOLS, SYMBOLS_ES)] {
             assert_eq!(items.len(), labels.len());
             for (item, label) in items.iter().zip(labels) {
                 assert_eq!(item.ch, label.0);
                 assert!(!label.1.is_empty());
             }
         }
-        assert!(filter_localized(false, 0, "螃蟹", &[], true).contains(&"🦀"));
-        assert!(filter_localized(false, 0, "crab", &[], true).contains(&"🦀"));
-        assert!(filter_localized(false, 0, "螃蟹", &[], false).is_empty());
-        assert!(filter_localized(true, 0, "箭頭", &[], true).contains(&"→"));
+        assert!(filter_localized(false, 0, "螃蟹", &[], Lang::ZhTw).contains(&"🦀"));
+        assert!(filter_localized(false, 0, "crab", &[], Lang::ZhTw).contains(&"🦀"));
+        assert!(filter_localized(false, 0, "螃蟹", &[], Lang::En).is_empty());
+        assert!(filter_localized(true, 0, "箭頭", &[], Lang::ZhTw).contains(&"→"));
+        assert!(filter_localized(false, 0, "cangrejo", &[], Lang::Es).contains(&"🦀"));
+        for q in ["corazón", "corazon", "CORAZÓN", "red heart"] {
+            assert!(filter_localized(false, 0, q, &[], Lang::Es).contains(&"❤\u{FE0F}"), "{q}");
+        }
+        assert!(filter_localized(true, 0, "flecha", &[], Lang::Es).contains(&"→"));
     }
 
     #[test]

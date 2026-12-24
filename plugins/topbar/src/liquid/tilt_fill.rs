@@ -18,7 +18,7 @@ thread_local! {
 /// The dock lies down (`k` towards 1) or stands up (towards 0), turning on its lower edge. The frame on screen is
 /// shown again leaning that far, without a paint; frames painted meanwhile lean as well. One window at a time.
 pub(crate) unsafe fn tilt(hwnd: HWND, k: f32) {
-    let on = winrust_common::motion::enabled();
+    let on = novawin_common::motion::enabled();
     let again = TILT.with_borrow_mut(|t| {
         let k = k.clamp(0.0, 1.0);
         let changed = if on { t.hwnd == hwnd as isize && (t.k - k).abs() > 0.0005 } else { t.hwnd == hwnd as isize && t.k != k };

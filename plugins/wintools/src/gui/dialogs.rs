@@ -34,7 +34,7 @@ fn file_dialog(owner: HWND, save: bool, initial: &str, filter: &str) -> Option<s
 }
 
 pub fn open_file(owner: HWND, filter: &str) -> Option<std::path::PathBuf> {
-    winrust_picker::choose(owner, filter, || file_dialog(owner, false, "", filter))
+    novawin_picker::choose(owner, filter, || file_dialog(owner, false, "", filter))
 }
 
 pub fn save_file(owner: HWND, initial: &str, filter: &str) -> Option<std::path::PathBuf> {
@@ -94,7 +94,7 @@ fn ask(owner: HWND, title: &str, initial: &str, lines: bool) -> Option<String> {
         set_text(edit, initial); // after the limit is lifted
     }
     let ok = ctl(h, "BUTTON", "OK", WS_TABSTOP | BS_DEFPUSHBUTTON as u32, 0, IDOK as usize);
-    let no = ctl(h, "BUTTON", winrust_common::t!("Отмена", "Cancel", tw: "取消", uk: "Скасувати", es: "Cancelar"), WS_TABSTOP, 0, IDCANCEL as usize);
+    let no = ctl(h, "BUTTON", novawin_common::t!("Отмена", "Cancel", tw: "取消", uk: "Скасувати", es: "Cancelar"), WS_TABSTOP, 0, IDCANCEL as usize);
     let (cx, cy) = client(h);
     place(edit, px(12), px(16), cx - px(24), if lines { cy - px(68) } else { px(24) });
     place(ok, cx - px(196), cy - px(40), px(90), px(28));
@@ -111,7 +111,7 @@ fn ask(owner: HWND, title: &str, initial: &str, lines: bool) -> Option<String> {
         SetFocus(edit);
         send(edit, EM_SETSEL, 0, if lines { 0 } else { -1 }); // many lines: a stray key must not replace them all
         let mut m: MSG = std::mem::zeroed();
-        while PROMPT.get() == 0 && winrust_common::msg::next(&mut m) {
+        while PROMPT.get() == 0 && novawin_common::msg::next(&mut m) {
             if IsDialogMessageW(h, &m) == 0 {
                 TranslateMessage(&m);
                 DispatchMessageW(&m);

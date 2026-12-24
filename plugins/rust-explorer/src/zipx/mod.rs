@@ -123,7 +123,7 @@ fn plain_name(name: &str) -> String {
         s.pop();
         s.push('_');
     }
-    if winrust_common::files::is_device_name(&s) { s.insert(0, '_'); }
+    if novawin_common::files::is_device_name(&s) { s.insert(0, '_'); }
     s
 }
 
@@ -490,7 +490,7 @@ mod tests {
 
     #[test]
     fn names_windows_cannot_store_are_unpacked_under_another() {
-        let d = std::env::temp_dir().join(format!("winrust-zipnames-{}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("novawin-zipnames-{}", std::process::id()));
         let _ = fs::remove_dir_all(&d);
         fs::create_dir_all(&d).unwrap();
         let mut w = Writer::new(fs::File::create(d.join("o.zip")).unwrap());

@@ -95,8 +95,8 @@ pub(crate) unsafe fn show(h: HWND, run: bool) {
         let w = st(|s| (W as f32 * s.scale) as i32);
         (mi.rcWork.left + (mi.rcWork.right - mi.rcWork.left - w) / 2, mi.rcWork.top + (mi.rcWork.bottom - mi.rcWork.top) / 5)
     };
-    let pins = if run { Vec::new() } else { winrust_common::search::pins() };
-    winrust_common::apps::refresh_if_older(std::time::Duration::from_secs(30)); // apps installed or removed since
+    let pins = if run { Vec::new() } else { novawin_common::search::pins() };
+    novawin_common::apps::refresh_if_older(std::time::Duration::from_secs(30)); // apps installed or removed since
     st(|s| {
         s.pins = pins;
         s.run = run;
@@ -118,7 +118,7 @@ pub(crate) unsafe fn show(h: HWND, run: bool) {
         }
         (s.top, s.sel, s.sel_f, s.caret) = (0, 0, 0.0, true);
         s.th = target_height(s);
-        if winrust_common::motion::enabled() {
+        if novawin_common::motion::enabled() {
             (s.height, s.alpha, s.ta, s.slide, s.x, s.y, s.last) = (s.th, 0.0, 1.0, 16.0 * s.scale, x, y, None);
         } else {
             // animation effects off: no fade and no slide, the card is there at its size at once
@@ -128,7 +128,7 @@ pub(crate) unsafe fn show(h: HWND, run: bool) {
     let (w, hgt, slide, alpha) = st(|s| ((W as f32 * s.scale) as i32, s.height as i32, s.slide as i32, s.alpha));
     SetLayeredWindowAttributes(h, 0, (alpha * 255.0).round() as u8, LWA_ALPHA);
     SetWindowPos(h, HWND_TOPMOST, x, y + slide, w, hgt, SWP_SHOWWINDOW);
-    winrust_common::fg::force(h); // a plain SetForegroundWindow may be refused: the card shows, typing goes elsewhere (#72)
+    novawin_common::fg::force(h); // a plain SetForegroundWindow may be refused: the card shows, typing goes elsewhere (#72)
     place_ime(h); // before the first keystroke: an IME turned on inside the card must not fall back to (0, 0)
     KillTimer(h, T_DEACTIVATE); // a re-check left over from an earlier open must not close this card
     SetTimer(h, T_CARET, 530, None);
@@ -167,7 +167,7 @@ pub(crate) unsafe fn step(h: HWND) {
         let (k, ks) = (1.0 - (-dt * 20.0).exp(), 1.0 - (-dt * 32.0).exp());
         let mut moving = false;
         let want_row = (s.sel - s.top) as f32;
-        if winrust_common::motion::enabled() {
+        if novawin_common::motion::enabled() {
             ease(&mut s.alpha, s.ta, k, 0.004, &mut moving);
             ease(&mut s.height, s.th, k, 0.6, &mut moving);
             ease(&mut s.slide, 0.0, k, 0.6, &mut moving);
@@ -193,8 +193,8 @@ pub(crate) unsafe fn step(h: HWND) {
         KillTimer(h, T_CARET);
     } else if !moving {
         KillTimer(h, T_ANIM);
-    } else if winrust_common::motion::enabled() {
-        winrust_common::frames::next(h, T_ANIM);
+    } else if novawin_common::motion::enabled() {
+        novawin_common::frames::next(h, T_ANIM);
     }
 }
 
@@ -220,19 +220,19 @@ pub(crate) unsafe fn refresh(h: HWND) {
     std::thread::spawn(move || {
         // pinned matches lead ask()'s answer; they go above the calculator, command and mod rows too, so Enter opens them
         let mut found = ask(&q);
-        let pins = winrust_common::search::pins();
-        let n = found.iter().take_while(|p| winrust_common::search::is_pinned(&pins, p)).count();
+        let pins = novawin_common::search::pins();
+        let n = found.iter().take_while(|p| novawin_common::search::is_pinned(&pins, p)).count();
         let mut res: Vec<String> = found.drain(..n).collect();
         // apps next, Start Menu shortcuts and Apps folder entries ranked together: Store apps (the new Outlook, Settings,
         // Calculator) have no file whose name is the app's, so only the Apps folder finds them. Among equally good
         // matches the ones launched more often (here or from Start) lead. A pinned one leads them all.
-        let catalog = winrust_common::apps::catalog(); // read before the counts are held: the first read takes a second
-        winrust_common::apps::drop_gone(&mut found);
-        let apps = winrust_common::usage::with(|used| winrust_common::apps::app_rows_by(&mut found, &catalog, &q, |n| used.get(n).copied().unwrap_or(0)));
-        let (pinned_apps, apps): (Vec<String>, Vec<String>) = apps.into_iter().partition(|p| winrust_common::search::is_pinned(&pins, p));
+        let catalog = novawin_common::apps::catalog(); // read before the counts are held: the first read takes a second
+        novawin_common::apps::drop_gone(&mut found);
+        let apps = novawin_common::usage::with(|used| novawin_common::apps::app_rows_by(&mut found, &catalog, &q, |n| used.get(n).copied().unwrap_or(0)));
+        let (pinned_apps, apps): (Vec<String>, Vec<String>) = apps.into_iter().partition(|p| novawin_common::search::is_pinned(&pins, p));
         res.extend(pinned_apps);
         res.extend(apps);
-        res.extend(quick::answers(&q, &mods, winrust_common::proc::list));
+        res.extend(quick::answers(&q, &mods, novawin_common::proc::list));
         res.extend(mods_rt::search_rows(&q, &scripts));
         res.extend(found);
         if QUERY_SEQ.load(SeqCst) == seq {
@@ -247,9 +247,9 @@ pub(crate) unsafe fn search_text(h: HWND, seq: u64, q: String) {
     use std::sync::atomic::Ordering::SeqCst;
     let hint = |title: &str| quick::row(title, r"text:phrase *.rs C:\folder", "\u{E721}", "");
     let Some(query) = content::parse(&q) else {
-        return apply_results(h, vec![hint(winrust_common::t!("Введите текст для поиска в файлах", "Type the text to find inside files", ja: "ファイル内で探すテキストを入力", pt: "Digite o texto a procurar nos arquivos", zh: "输入要在文件中查找的文字", es: "Escribe el texto que buscar en los archivos", de: "Text eingeben, der in Dateien gesucht wird", fr: "Saisissez le texte à chercher dans les fichiers", tr: "Dosyaların içinde aranacak metni yazın", tw: "輸入要在檔案中尋找的文字", ko: "파일에서 찾을 텍스트를 입력하세요", uk: "Введіть текст для пошуку у файлах"))]);
+        return apply_results(h, vec![hint(novawin_common::t!("Введите текст для поиска в файлах", "Type the text to find inside files", ja: "ファイル内で探すテキストを入力", pt: "Digite o texto a procurar nos arquivos", zh: "输入要在文件中查找的文字", es: "Escribe el texto que buscar en los archivos", de: "Text eingeben, der in Dateien gesucht wird", fr: "Saisissez le texte à chercher dans les fichiers", tr: "Dosyaların içinde aranacak metni yazın", tw: "輸入要在檔案中尋找的文字", ko: "파일에서 찾을 텍스트를 입력하세요", uk: "Введіть текст для пошуку у файлах"))]);
     };
-    apply_results(h, vec![hint(winrust_common::t!("Читаю файлы…", "Reading files…", ja: "ファイルを読み取り中…", pt: "Lendo arquivos…", zh: "正在读取文件…", es: "Leyendo archivos…", de: "Dateien werden gelesen…", fr: "Lecture des fichiers…", tr: "Dosyalar okunuyor…", tw: "正在讀取檔案…", ko: "파일을 읽는 중…", uk: "Читаю файли…"))]);
+    apply_results(h, vec![hint(novawin_common::t!("Читаю файлы…", "Reading files…", ja: "ファイルを読み取り中…", pt: "Lendo arquivos…", zh: "正在读取文件…", es: "Leyendo archivos…", de: "Dateien werden gelesen…", fr: "Lecture des fichiers…", tr: "Dosyalar okunuyor…", tw: "正在讀取檔案…", ko: "파일을 읽는 중…", uk: "Читаю файли…"))]);
     let hw = h as isize;
     std::thread::spawn(move || {
         let post = |res: Vec<String>| {
@@ -261,8 +261,8 @@ pub(crate) unsafe fn search_text(h: HWND, seq: u64, q: String) {
         // matches appear as they are found: a first search over cold files can take minutes
         let res = match content::search(&query, || QUERY_SEQ.load(SeqCst) == seq, |sofar| post(sofar.to_vec())) {
             Some(found) if !found.is_empty() => found,
-            Some(_) => vec![hint(winrust_common::t!("Ничего не найдено", "Nothing found", ja: "見つかりません", pt: "Nada encontrado", zh: "未找到任何内容", es: "No se encontró nada", de: "Nichts gefunden", fr: "Aucun résultat", tr: "Hiçbir şey bulunamadı", tw: "找不到任何內容", ko: "결과 없음", uk: "Нічого не знайдено"))],
-            None => vec![hint(winrust_common::t!("Служба поиска не отвечает", "The search service does not answer", ja: "検索サービスが応答しません", pt: "O serviço de busca não responde", zh: "搜索服务无响应", es: "El servicio de búsqueda no responde", de: "Der Suchdienst antwortet nicht", fr: "Le service de recherche ne répond pas", tr: "Arama hizmeti yanıt vermiyor", tw: "搜尋服務沒有回應", ko: "검색 서비스가 응답하지 않습니다", uk: "Служба пошуку не відповідає"))],
+            Some(_) => vec![hint(novawin_common::t!("Ничего не найдено", "Nothing found", ja: "見つかりません", pt: "Nada encontrado", zh: "未找到任何内容", es: "No se encontró nada", de: "Nichts gefunden", fr: "Aucun résultat", tr: "Hiçbir şey bulunamadı", tw: "找不到任何內容", ko: "결과 없음", uk: "Нічого не знайдено"))],
+            None => vec![hint(novawin_common::t!("Служба поиска не отвечает", "The search service does not answer", ja: "検索サービスが応答しません", pt: "O serviço de busca não responde", zh: "搜索服务无响应", es: "El servicio de búsqueda no responde", de: "Der Suchdienst antwortet nicht", fr: "Le service de recherche ne répond pas", tr: "Arama hizmeti yanıt vermiyor", tw: "搜尋服務沒有回應", ko: "검색 서비스가 응답하지 않습니다", uk: "Служба пошуку не відповідає"))],
         };
         post(res);
     });

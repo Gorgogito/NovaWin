@@ -3,7 +3,7 @@
 
 use super::*;
 use windows_sys::Win32::Graphics::GdiPlus::*;
-use winrust_common::style::{self, Style};
+use novawin_common::style::{self, Style};
 
 mod back;
 pub(super) use back::{backdrop, dib, fade};

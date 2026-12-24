@@ -96,7 +96,7 @@ const NEW_ID: i32 = 5000; // New folder, the registry's ShellNew types and the t
 const NEW_SHORTCUT_ID: i32 = 4998; // "Shortcut…", after New folder as in Explorer
 const NEW_TYPE_ID: i32 = 4999; // "New file type…" at the bottom of the New submenu
 
-fn menu_label_for(kind: &Kind, key: winrust_common::shortcuts::Shortcut) -> String {
+fn menu_label_for(kind: &Kind, key: novawin_common::shortcuts::Shortcut) -> String {
     if kind.is_folder() && !key.is_none() { format!("{}\t{}", kind.label, key.format()) } else { kind.label.clone() }
 }
 
@@ -108,7 +108,7 @@ pub(super) struct Choices {
 
 pub(super) unsafe fn populate(new: HMENU) -> Choices {
     let new_kinds = kinds();
-    let key = winrust_common::shortcuts::get(winrust_common::shortcuts::Action::ExplorerNewFolder);
+    let key = novawin_common::shortcuts::get(novawin_common::shortcuts::Action::ExplorerNewFolder);
     let mut new_icons = Vec::new();
     for (i, k) in new_kinds.iter().enumerate() {
         let label = menu_label_for(k, key);
@@ -257,7 +257,7 @@ mod tests {
 
     #[test]
     fn only_folder_shows_the_active_binding() {
-        use winrust_common::shortcuts::{Action::ExplorerNewFolder, NONE, Shortcut};
+        use novawin_common::shortcuts::{Action::ExplorerNewFolder, NONE, Shortcut};
         let mut k = Kind { label: "Folder".into(), ext: String::new(), base: String::new(), action: Action::Directory };
         assert_eq!(menu_label_for(&k, ExplorerNewFolder.default()), "Folder\tCtrl+Shift+N");
         let key = Shortcut::parse("Ctrl+Alt+J", false).unwrap();

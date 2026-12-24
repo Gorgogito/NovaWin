@@ -1,8 +1,8 @@
-//! Personalization: the WinRust look (a gallery of styles, own colours, the bar) over the files in %ProgramData%\WinRust
-//! that every WinRust program reads. The bar creates most of them elevated; it lets users write them (topbar/src/shared.rs),
+//! Personalization: the NovaWin look (a gallery of styles, own colours, the bar) over the files in %ProgramData%\NovaWin
+//! that every NovaWin program reads. The bar creates most of them elevated; it lets users write them (topbar/src/shared.rs),
 //! an older bar does not, and then a change is refused with a note.
 use super::*;
-use winrust_common::style::{self as st, ALL, AUTOHIDES, CORNERS, ICON_SIZES, OPACITIES, PALS, SIDES};
+use novawin_common::style::{self as st, ALL, AUTOHIDES, CORNERS, ICON_SIZES, OPACITIES, PALS, SIDES};
 
 /// The gallery: GALLERY_COLS cards a line, each line two rows tall.
 pub(super) const GALLERY_COLS: usize = 4;
@@ -10,7 +10,7 @@ pub(super) const GALLERY_SLOTS: u8 = (ALL.len().div_ceil(GALLERY_COLS) * 2) as u
 pub(super) const SWATCHES: usize = 7;
 
 fn write_denied_note() {
-    note(t!("Этот параметр пока закрыт для записи: обновите и перезапустите панель задач WinRust.", "This setting cannot be written yet: update and restart the WinRust taskbar.", ja: "この設定はまだ書き込めません。WinRust タスクバーを更新して再起動してください。", pt: "Ainda não é possível gravar: atualize e reinicie a barra WinRust.", zh: "暂时无法写入：请更新并重启 WinRust 任务栏。", es: "Aún no se puede guardar: actualiza y reinicia la barra de WinRust.", de: "Noch nicht beschreibbar: WinRust-Taskleiste aktualisieren und neu starten.", fr: "Écriture impossible : mettez à jour et relancez la barre WinRust.", tr: "Henüz yazılamıyor: WinRust çubuğunu güncelleyip yeniden başlatın.", tw: "暫時無法寫入：請更新並重新啟動 WinRust 工作列。", ko: "아직 쓸 수 없습니다. WinRust 작업 표시줄을 업데이트하고 다시 시작하세요.", uk: "Цей параметр поки закритий для запису: оновіть і перезапустіть панель завдань WinRust.").to_string());
+    note(t!("Этот параметр пока закрыт для записи: обновите и перезапустите панель задач NovaWin.", "This setting cannot be written yet: update and restart the NovaWin taskbar.", ja: "この設定はまだ書き込めません。NovaWin タスクバーを更新して再起動してください。", pt: "Ainda não é possível gravar: atualize e reinicie a barra NovaWin.", zh: "暂时无法写入：请更新并重启 NovaWin 任务栏。", es: "Aún no se puede guardar: actualiza y reinicia la barra de NovaWin.", de: "Noch nicht beschreibbar: NovaWin-Taskleiste aktualisieren und neu starten.", fr: "Écriture impossible : mettez à jour et relancez la barre NovaWin.", tr: "Henüz yazılamıyor: NovaWin çubuğunu güncelleyip yeniden başlatın.", tw: "暫時無法寫入：請更新並重新啟動 NovaWin 工作列。", ko: "아직 쓸 수 없습니다. NovaWin 작업 표시줄을 업데이트하고 다시 시작하세요.", uk: "Цей параметр поки закритий для запису: оновіть і перезапустіть панель завдань NovaWin.").to_string());
 }
 
 /// The icons' variant, the corners and the rows of the bar's settings, `Op::Look(N)`.
@@ -21,7 +21,7 @@ pub(super) fn bar_rows() -> Vec<Row> {
     vec![
         row(t!("Значки программ", "App icons", ja: "アプリのアイコン", pt: "Ícones dos aplicativos", zh: "应用图标", es: "Iconos de las apps", de: "App-Symbole", fr: "Icônes des applications", tr: "Uygulama simgeleri", tw: "應用程式圖示", ko: "앱 아이콘", uk: "Значки програм"), value::<7>, 7),
         row(t!("Углы", "Corners", ja: "角の形", pt: "Cantos", zh: "边角", es: "Esquinas", de: "Ecken", fr: "Coins", tr: "Köşeler", tw: "邊角", ko: "모서리", uk: "Кути"), value::<8>, 8),
-        Row::Header(t!("Панель задач WinRust", "WinRust taskbar", ja: "WinRust タスクバー", pt: "Barra de tarefas WinRust", zh: "WinRust 任务栏", es: "Barra de WinRust", de: "WinRust-Taskleiste", fr: "Barre WinRust", tr: "WinRust görev çubuğu", tw: "WinRust 工作列", ko: "WinRust 작업 표시줄", uk: "Панель завдань WinRust").into()),
+        Row::Header(t!("Панель задач NovaWin", "NovaWin taskbar", ja: "NovaWin タスクバー", pt: "Barra de tarefas NovaWin", zh: "NovaWin 任务栏", es: "Barra de NovaWin", de: "NovaWin-Taskleiste", fr: "Barre NovaWin", tr: "NovaWin görev çubuğu", tw: "NovaWin 工作列", ko: "NovaWin 작업 표시줄", uk: "Панель завдань NovaWin").into()),
         row(t!("Положение", "Position", ja: "位置", pt: "Posição", zh: "位置", es: "Posición", tr: "Konum", tw: "位置", ko: "위치", uk: "Положення"), value::<0>, 0),
         row(t!("Прятать панель, пока она не нужна", "Hide the bar until needed", ja: "必要なときだけバーを表示", pt: "Esconder a barra até ser necessária", zh: "不用时隐藏任务栏", es: "Ocultar la barra hasta que haga falta", de: "Leiste ausblenden, bis sie gebraucht wird", fr: "Masquer la barre jusqu’à ce qu’elle soit nécessaire", tr: "Gerekene kadar çubuğu gizle", tw: "不使用時自動隱藏工作列", ko: "필요할 때까지 작업 표시줄 숨기기", uk: "Ховати панель, доки вона не потрібна"), value::<1>, 1),
         row(t!("Размер панели", "Bar size", ja: "バーのサイズ", pt: "Tamanho da barra", zh: "任务栏大小", es: "Tamaño de la barra", de: "Größe der Leiste", fr: "Taille de la barre", tr: "Çubuk boyutu", tw: "工作列大小", ko: "작업 표시줄 크기", uk: "Розмір панелі"), value::<2>, 2),
@@ -63,7 +63,7 @@ pub(super) fn choices(id: u8) -> (Vec<String>, Option<usize>) {
             t!("A: стекло", "A: glass", ja: "A: ガラス", pt: "A: vidro", zh: "A：玻璃", es: "A: cristal", de: "A: Glas", fr: "A : verre", tr: "A: cam", tw: "A：玻璃", ko: "A: 유리", uk: "A: скло").into(),
             t!("B: плитки", "B: tiles", ja: "B: タイル", pt: "B: blocos", zh: "B：磁贴", es: "B: mosaicos", de: "B: Kacheln", fr: "B : tuiles", tr: "B: karolar", tw: "B：磚", ko: "B: 타일", uk: "B: плитки").into(),
             t!("C: грани", "C: bevel", ja: "C: 面取り", pt: "C: chanfro", zh: "C：斜角", es: "C: bisel", de: "C: Fase", fr: "C : biseau", tr: "C: pah", tw: "C：斜角", ko: "C: 베벨", uk: "C: грані").into(),
-        ], Some(winrust_common::icons::variant() as usize)),
+        ], Some(novawin_common::icons::variant() as usize)),
         8 => (vec![
             t!("Как в стиле", "As in the style", ja: "スタイルに合わせる", pt: "Conforme o estilo", zh: "跟随风格", es: "Según el estilo", de: "Wie im Stil", fr: "Selon le style", tr: "Stile göre", tw: "依風格", ko: "스타일에 따름", uk: "Як у стилі").into(),
             t!("Скруглённые", "Rounded", ja: "丸い", pt: "Arredondados", zh: "圆角", es: "Redondeadas", de: "Abgerundet", fr: "Arrondis", tr: "Yuvarlak", tw: "圓角", ko: "둥글게", uk: "Заокруглені").into(),
@@ -82,7 +82,7 @@ pub(super) fn choose(id: u8, i: usize) {
         4 => OPACITIES.get(i).copied().map_or(Ok(()), st::try_set_bar_opacity),
         5 => st::try_set_align_left(i == 1),
         6 => st::try_set_start_left(i == 1),
-        7 => winrust_common::icons::try_set_variant(i as u8),
+        7 => novawin_common::icons::try_set_variant(i as u8),
         8 => CORNERS.get(i).copied().map_or(Ok(()), st::try_set_corners),
         _ => return,
     };

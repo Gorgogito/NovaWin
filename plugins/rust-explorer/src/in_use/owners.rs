@@ -11,7 +11,7 @@ use windows_sys::Win32::{
     System::{RestartManager::*, Threading::{GetCurrentProcess, GetProcessId, GetProcessTimes, IsProcessCritical, OpenProcess, OpenProcessToken, PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_SYNCHRONIZE, WaitForSingleObject}},
     UI::WindowsAndMessaging::*,
 };
-use winrust_common::window_list;
+use novawin_common::window_list;
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
 pub struct Identity {
@@ -109,7 +109,7 @@ fn title_score(title: &str, file: &Path) -> u8 {
 }
 
 fn find_window(id: Identity, file: &Path) -> Option<(isize, Identity)> {
-    use winrust_common::proc;
+    use novawin_common::proc;
     unsafe extern "system" fn collect(h: HWND, data: isize) -> i32 {
         let mut pid = 0;
         unsafe {

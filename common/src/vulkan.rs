@@ -13,7 +13,7 @@ static NOTE: OnceLock<Vec<u16>> = OnceLock::new(); // the note's path, made in a
 /// is watched for such a crash too. Reads a file; call it before the GPU is started.
 pub fn crashed() -> bool {
     let Some(base) = std::env::var_os("LOCALAPPDATA") else { return false };
-    let dir = PathBuf::from(base).join("WinRust");
+    let dir = PathBuf::from(base).join("NovaWin");
     let _ = std::fs::create_dir_all(&dir);
     let note = dir.join("vulkan-crash.txt");
     if NOTE.set(note.as_os_str().encode_wide().chain([0]).collect()).is_ok() {

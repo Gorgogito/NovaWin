@@ -166,7 +166,7 @@ mod tests {
     #[test]
     fn shell_and_file_manager_roots_skip_descendant_sweep() {
         assert!(!may_sweep_descendants(r"c:\windows\explorer.exe", false));
-        assert!(!may_sweep_descendants(r"c:\program files\winrust\rust-explorer.exe", false));
+        assert!(!may_sweep_descendants(r"c:\program files\novawin\rust-explorer.exe", false));
         assert!(!may_sweep_descendants(r"c:\custom\shell.exe", true));
         assert!(may_sweep_descendants(r"c:\program files\google\chrome\application\chrome.exe", false));
         assert!(may_sweep_descendants(r"c:\windows\system32\notepad.exe", false));

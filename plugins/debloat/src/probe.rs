@@ -6,7 +6,7 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
 };
-use winrust_common::{reg, t};
+use novawin_common::{reg, t};
 
 pub(crate) fn run(prog: &str, args: &[&str]) -> (bool, String) {
     match Command::new(prog).args(args).output() {
@@ -28,7 +28,7 @@ pub(crate) fn psq(s: &str) -> String {
 
 /// Current start mode as `sc config` spells it. None = service missing, or boot/system driver (never touched).
 pub(crate) fn start_mode(svc: &str) -> Option<&'static str> {
-    winrust_common::svc::start_mode(svc)
+    novawin_common::svc::start_mode(svc)
 }
 
 #[derive(Debug, PartialEq)]
@@ -53,7 +53,7 @@ pub(crate) fn reg_set(key: &str, value: &str, data: u32) -> bool {
 }
 
 pub(crate) fn undo_path(g: Group) -> PathBuf {
-    PathBuf::from(env::var("ProgramData").unwrap_or_else(|_| r"C:\ProgramData".into())).join("winrust-debloat").join(g.file())
+    PathBuf::from(env::var("ProgramData").unwrap_or_else(|_| r"C:\ProgramData".into())).join("novawin-debloat").join(g.file())
 }
 
 pub(crate) fn hosts_path() -> PathBuf {

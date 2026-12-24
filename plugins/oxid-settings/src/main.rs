@@ -1,6 +1,6 @@
-//! Oxid's settings: a Liquid Glass dock for WinRust. Drawn with rust-glass over the user's wallpaper.
+//! Oxid's settings: a Liquid Glass dock for NovaWin. Drawn with rust-glass over the user's wallpaper.
 //!
-//! Every change is written at once to %ProgramData%\WinRust (glass.txt, icon-size.txt and the accent in colors.txt);
+//! Every change is written at once to %ProgramData%\NovaWin (glass.txt, icon-size.txt and the accent in colors.txt);
 //! the bar re-reads those files every second and repaints, so the dock changes while the slider moves.
 //!
 //!   oxid-settings --welcome             opens on the welcome page (the bar does this once, after a first install)
@@ -9,10 +9,10 @@
 #![windows_subsystem = "windows"]
 
 #[macro_use]
-extern crate winrust_common;
+extern crate novawin_common;
 
 use rust_glass::prelude::*;
-use winrust_common::style::{self as st, GlassCfg};
+use novawin_common::style::{self as st, GlassCfg};
 
 mod welcome; // the first-run page
 
@@ -122,7 +122,7 @@ impl App for Glass {
         }
         ctx.theme.dark = true;
         ctx.theme.accent = hex(ACCENTS[self.accent].2);
-        ctx.theme.reduce_motion = !winrust_common::motion::enabled(); // Windows' animation effects (see rust-glass)
+        ctx.theme.reduce_motion = !novawin_common::motion::enabled(); // Windows' animation effects (see rust-glass)
         if let Some((w, h, px)) = self.wall.take() {
             self.wall_size = (w as f32, h as f32);
             self.wall_id = Some(ctx.add_image(w, h, px));
@@ -136,7 +136,7 @@ impl App for Glass {
         let screen = ctx.screen;
         ctx.theme.dark = true;
         ctx.theme.accent = hex(ACCENTS[self.accent].2);
-        ctx.theme.reduce_motion = !winrust_common::motion::enabled(); // Windows' animation effects (reread while open)
+        ctx.theme.reduce_motion = !novawin_common::motion::enabled(); // Windows' animation effects (reread while open)
         // the wallpaper, cropped to fill the window
         match self.wall_id {
             Some(id) => {
@@ -178,10 +178,10 @@ fn shot(file: &str, app: &mut Glass, (w, h): (f32, f32)) -> Result<(), String> {
 }
 
 fn main() -> Result<(), String> {
-    if winrust_common::vulkan::crashed() {
+    if novawin_common::vulkan::crashed() {
         rust_glass::avoid_vulkan();
     }
-    let args: Vec<String> = winrust_common::launch::args().skip(1).collect();
+    let args: Vec<String> = novawin_common::launch::args().skip(1).collect();
     let mut app = Glass::load();
     // asked for, or nobody has been here yet: the bar opens the page after a first install, this covers its failing to
     app.welcome = args.iter().any(|a| a == "--welcome") || st::welcome_due();

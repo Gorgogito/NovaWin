@@ -31,7 +31,7 @@ pub(super) unsafe fn windows(r: Rt) -> (HWND, HWND) {
     let px = |v: i32| v * dpi / 96;
 
     let hi = GetModuleHandleW(null());
-    let (ring_cls, pill_cls) = (wide("WinRustRecFrame"), wide("WinRustRec"));
+    let (ring_cls, pill_cls) = (wide("NovaWinRecFrame"), wide("NovaWinRec"));
     let mut wc: WNDCLASSW = zeroed();
     wc.hInstance = hi;
     wc.lpfnWndProc = Some(DefWindowProcW);

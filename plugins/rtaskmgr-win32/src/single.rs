@@ -158,7 +158,7 @@ pub fn ensure_on_screen(hwnd: HWND) {
         if GetWindowRect(hwnd, &mut r) == 0 || r.right <= r.left || r.bottom <= r.top {
             return;
         }
-        let place = winrust_common::place::centered(r.right - r.left, r.bottom - r.top);
+        let place = novawin_common::place::centered(r.right - r.left, r.bottom - r.top);
         SetWindowPos(hwnd, ptr::null_mut(), place.x, place.y, place.w, place.h, SWP_NOACTIVATE | SWP_NOZORDER);
     }
 }

@@ -5,7 +5,7 @@ mod num;
 mod ui;
 
 use ui::{Mode, proc, set_mode};
-use winrust_common::t;
+use novawin_common::t;
 
 pub fn run() {
     let h = window("wintools-calc", t!("Калькулятор", "Calculator", tw: "小算盤", uk: "Калькулятор", es: "Calculadora"), 560, 500, proc, MAIN, 0);

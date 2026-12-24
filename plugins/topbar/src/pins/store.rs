@@ -69,7 +69,7 @@ mod tests {
     #[ignore = "needs Windows' Calculator"]
     fn a_store_app_is_pinned_by_its_id_not_its_host() {
         let id = "microsoft.windowscalculator_8wekyb3d8bbwe!app"; // as win_aumid gives it: lower-case
-        let file = std::env::temp_dir().join(format!("winrust-store-pin-{}.lnk", std::process::id()));
+        let file = std::env::temp_dir().join(format!("novawin-store-pin-{}.lnk", std::process::id()));
         unsafe {
             CoInitializeEx(None, COINIT_APARTMENTTHREADED).ok().unwrap();
             let item: IShellItem = SHCreateItemFromParsingName(PCWSTR(wide(&format!(r"shell:AppsFolder\{id}")).as_ptr()), None).unwrap();

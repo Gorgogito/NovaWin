@@ -1,7 +1,7 @@
-//! Elevated WinRust update apply, restart, and runner helpers.
+//! Elevated NovaWin update apply, restart, and runner helpers.
 
 use super::*;
-use super::winrust_updates::{WR_CHECK, WrCheck};
+use super::novawin_updates::{WR_CHECK, WrCheck};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum ElevatedErr {
@@ -49,8 +49,8 @@ fn run_elevated_hidden(exe: &std::path::Path, args_str: &str) -> Result<u32, Ele
     }
 }
 
-/// Applies a detected update silently in-place inside Settings (never opens `WinRust Updater.exe` GUI).
-pub(crate) fn run_winrust_apply(version: String) {
+/// Applies a detected update silently in-place inside Settings (never opens `NovaWin Updater.exe` GUI).
+pub(crate) fn run_novawin_apply(version: String) {
     {
         let mut g = WR_CHECK.lock().unwrap();
         if g.as_ref().is_some_and(|c| c.busy) {
@@ -59,7 +59,7 @@ pub(crate) fn run_winrust_apply(version: String) {
         *g = Some(WrCheck {
             busy: true,
             is_error: false,
-            prog_label: Some(tf!("Обновление WinRust до {version}…", "Updating WinRust to {version}…", ja: "WinRust を {version} に更新中…", pt: "Atualizando o WinRust para {version}…", zh: "正在将 WinRust 更新到 {version}…", es: "Actualizando WinRust a {version}…", de: "WinRust wird auf {version} aktualisiert…", fr: "Mise à jour de WinRust vers {version}…", tr: "WinRust {version} sürümüne güncelleniyor…", tw: "正在將 WinRust 更新至 {version}…", ko: "WinRust를 {version}(으)로 업데이트 중…", uk: "Оновлення WinRust до {version}…")),
+            prog_label: Some(tf!("Обновление NovaWin до {version}…", "Updating NovaWin to {version}…", ja: "NovaWin を {version} に更新中…", pt: "Atualizando o NovaWin para {version}…", zh: "正在将 NovaWin 更新到 {version}…", es: "Actualizando NovaWin a {version}…", de: "NovaWin wird auf {version} aktualisiert…", fr: "Mise à jour de NovaWin vers {version}…", tr: "NovaWin {version} sürümüne güncelleniyor…", tw: "正在將 NovaWin 更新至 {version}…", ko: "NovaWin를 {version}(으)로 업데이트 중…", uk: "Оновлення NovaWin до {version}…")),
             prog_pct: 5,
             latest: Some(version.clone()),
             note: tf!("Обновление до {version}…", "Updating to {version}…", ja: "{version} に更新中…", pt: "Atualizando para {version}…", zh: "正在更新到 {version}…", es: "Actualizando a {version}…", de: "Wird auf {version} aktualisiert…", fr: "Mise à jour vers {version}…", tr: "{version} sürümüne güncelleniyor…", tw: "正在更新至 {version}…", ko: "{version}(으)로 업데이트 중…", uk: "Оновлення до {version}…"),
@@ -82,7 +82,7 @@ pub(crate) fn run_winrust_apply(version: String) {
             }
             if let Some(c) = g.as_mut() {
                 c.prog_pct = pct;
-                c.prog_label = Some(tf!("Обновление WinRust до {v_anim}…", "Updating WinRust to {v_anim}…", ja: "WinRust を {v_anim} に更新中…", pt: "Atualizando o WinRust para {v_anim}…", zh: "正在将 WinRust 更新到 {v_anim}…", es: "Actualizando WinRust a {v_anim}…", de: "WinRust wird auf {v_anim} aktualisiert…", fr: "Mise à jour de WinRust vers {v_anim}…", tr: "WinRust {v_anim} sürümüne güncelleniyor…", tw: "正在將 WinRust 更新至 {v_anim}…", ko: "WinRust를 {v_anim}(으)로 업데이트 중…", uk: "Оновлення WinRust до {v_anim}…"));
+                c.prog_label = Some(tf!("Обновление NovaWin до {v_anim}…", "Updating NovaWin to {v_anim}…", ja: "NovaWin を {v_anim} に更新中…", pt: "Atualizando o NovaWin para {v_anim}…", zh: "正在将 NovaWin 更新到 {v_anim}…", es: "Actualizando NovaWin a {v_anim}…", de: "NovaWin wird auf {v_anim} aktualisiert…", fr: "Mise à jour de NovaWin vers {v_anim}…", tr: "NovaWin {v_anim} sürümüne güncelleniyor…", tw: "正在將 NovaWin 更新至 {v_anim}…", ko: "NovaWin를 {v_anim}(으)로 업데이트 중…", uk: "Оновлення NovaWin до {v_anim}…"));
             }
             drop(g);
             ping();
@@ -91,13 +91,13 @@ pub(crate) fn run_winrust_apply(version: String) {
 
     std::thread::spawn(move || {
         let started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
-        let self_exe = winrust_common::install::self_exe();
-        let upd_exe = winrust_common::install::updater_exe();
+        let self_exe = novawin_common::install::self_exe();
+        let upd_exe = novawin_common::install::updater_exe();
         let primary = if self_exe.is_file() { self_exe.clone() } else { upd_exe.clone() };
         let args = format!("autoupdate approved {version}");
         let mut code = run_elevated_hidden(&primary, &args);
         let mut used_legacy = false;
-        // Legacy v0.8.6/v0.8.7/v0.8.8 WinRust.exe exits with code 2 on `autoupdate approved`: fall back silently.
+        // Legacy v0.8.6/v0.8.7/v0.8.8 NovaWin.exe exits with code 2 on `autoupdate approved`: fall back silently.
         if code == Ok(2) {
             if upd_exe.is_file() && upd_exe != primary {
                 code = run_elevated_hidden(&upd_exe, &args);
@@ -111,33 +111,33 @@ pub(crate) fn run_winrust_apply(version: String) {
         }
         done.store(true, std::sync::atomic::Ordering::Relaxed);
 
-        let now_ver = winrust_common::install::installed_version().unwrap_or_default();
-        let reached_target = winrust_common::install::parse_ver(&now_ver)
-            .zip(winrust_common::install::parse_ver(&version))
+        let now_ver = novawin_common::install::installed_version().unwrap_or_default();
+        let reached_target = novawin_common::install::parse_ver(&now_ver)
+            .zip(novawin_common::install::parse_ver(&version))
             .is_some_and(|(cur, tgt)| cur >= tgt);
-        let (disk_ts, _, disk_note) = winrust_common::install::read_update_state();
+        let (disk_ts, _, disk_note) = novawin_common::install::read_update_state();
         let fresh_disk_err = disk_ts.is_some_and(|ts| ts >= started_at)
             && !disk_note.is_empty()
             && disk_note != "Up to date"
             && !disk_note.starts_with("Update available:");
-        let log_note = winrust_common::install::read_last_install_log_autoupdate().unwrap_or_default();
+        let log_note = novawin_common::install::read_last_install_log_autoupdate().unwrap_or_default();
         let err_detail = if fresh_disk_err {
-            winrust_common::install::friendly_update_error(&disk_note)
+            novawin_common::install::friendly_update_error(&disk_note)
         } else if !log_note.is_empty() && !log_note.ends_with("up to date") {
-            winrust_common::install::friendly_update_error(&log_note)
-        } else if used_legacy && !winrust_common::install::autoupdate_enabled() {
+            novawin_common::install::friendly_update_error(&log_note)
+        } else if used_legacy && !novawin_common::install::autoupdate_enabled() {
             t!(
-                "Включите автообновление, чтобы обновиться с этой старой версии WinRust.",
-                "Enable Auto-update to apply this update from the older installed WinRust release.",
-                ja: "旧バージョンの WinRust から更新するには自動更新を有効にしてください。",
+                "Включите автообновление, чтобы обновиться с этой старой версии NovaWin.",
+                "Enable Auto-update to apply this update from the older installed NovaWin release.",
+                ja: "旧バージョンの NovaWin から更新するには自動更新を有効にしてください。",
                 pt: "Ative a atualização automática para atualizar a partir desta versão antiga.",
-                zh: "请启用自动更新以从此旧版 WinRust 完成更新。",
-                es: "Activa la actualización automática para actualizar desde esta versión anterior de WinRust.",
-                de: "Aktivieren Sie Auto-Update, um von dieser älteren WinRust-Version zu aktualisieren.",
-                fr: "Activez la mise à jour automatique pour mettre à jour depuis cette ancienne version de WinRust.",
-                tr: "Bu eski WinRust sürümünden güncellemek için Otomatik güncellemeyi etkinleştirin.",
-                tw: "請啟用自動更新以從此舊版 WinRust 完成更新。",
-                ko: "이전 WinRust 버전에서 업데이트하려면 자동 업데이트를 켜세요.", uk: "Увімкніть автооновлення, щоб оновитися з цієї старішої версії WinRust."
+                zh: "请启用自动更新以从此旧版 NovaWin 完成更新。",
+                es: "Activa la actualización automática para actualizar desde esta versión anterior de NovaWin.",
+                de: "Aktivieren Sie Auto-Update, um von dieser älteren NovaWin-Version zu aktualisieren.",
+                fr: "Activez la mise à jour automatique pour mettre à jour depuis cette ancienne version de NovaWin.",
+                tr: "Bu eski NovaWin sürümünden güncellemek için Otomatik güncellemeyi etkinleştirin.",
+                tw: "請啟用自動更新以從此舊版 NovaWin 完成更新。",
+                ko: "이전 NovaWin 버전에서 업데이트하려면 자동 업데이트를 켜세요.", uk: "Увімкніть автооновлення, щоб оновитися з цієї старішої версії NovaWin."
             ).into()
         } else {
             t!("Ошибка обновления. Попробуйте снова позже.", "Update failed. Please try again later.", ja: "更新に失敗しました。しばらくしてから再試行してください。", pt: "Falha na atualização. Tente novamente mais tarde.", zh: "更新失败，请稍后重试。", es: "Error al actualizar. Inténtalo más tarde.", de: "Update fehlgeschlagen. Bitte später erneut versuchen.", fr: "Échec de la mise à jour. Réessayez plus tard.", tr: "Güncelleme başarısız. Lütfen daha sonra tekrar deneyin.", tw: "更新失敗，請稍後再試。", ko: "업데이트에 실패했습니다. 잠시 후 다시 시도하세요.", uk: "Помилка оновлення. Спробуйте пізніше.").into()
@@ -158,7 +158,7 @@ pub(crate) fn run_winrust_apply(version: String) {
                 prog_label: None,
                 prog_pct: 0,
                 latest: Some(version),
-                note: t!("WinRust.exe не найден (возможно, удалён антивирусом).", "WinRust.exe not found (it may have been quarantined by antivirus).", ja: "WinRust.exe が見つかりません (ウイルス対策に隔離された可能性があります)。", pt: "WinRust.exe não encontrado (pode ter sido removido pelo antivírus).", zh: "未找到 WinRust.exe（可能已被杀毒软件隔离）。", es: "No se encontró WinRust.exe (puede haber sido bloqueado por el antivirus).", de: "WinRust.exe nicht gefunden (möglicherweise vom Antivirus entfernt).", fr: "WinRust.exe introuvable (peut-être mis en quarantaine par l’antivirus).", tr: "WinRust.exe bulunamadı (antivirüs tarafından karantinaya alınmış olabilir).", tw: "找不到 WinRust.exe（可能已被防毒軟體隔離）。", ko: "WinRust.exe를 찾을 수 없습니다 (백신에 의해 격리되었을 수 있습니다).", uk: "WinRust.exe не знайдено (можливо, видалений антивірусом).").into(),
+                note: t!("NovaWin.exe не найден (возможно, удалён антивирусом).", "NovaWin.exe not found (it may have been quarantined by antivirus).", ja: "NovaWin.exe が見つかりません (ウイルス対策に隔離された可能性があります)。", pt: "NovaWin.exe não encontrado (pode ter sido removido pelo antivírus).", zh: "未找到 NovaWin.exe（可能已被杀毒软件隔离）。", es: "No se encontró NovaWin.exe (puede haber sido bloqueado por el antivirus).", de: "NovaWin.exe nicht gefunden (möglicherweise vom Antivirus entfernt).", fr: "NovaWin.exe introuvable (peut-être mis en quarantaine par l’antivirus).", tr: "NovaWin.exe bulunamadı (antivirüs tarafından karantinaya alınmış olabilir).", tw: "找不到 NovaWin.exe（可能已被防毒軟體隔離）。", ko: "NovaWin.exe를 찾을 수 없습니다 (백신에 의해 격리되었을 수 있습니다).", uk: "NovaWin.exe не знайдено (можливо, видалений антивірусом).").into(),
             },
             Err(ElevatedErr::Blocked) => WrCheck {
                 busy: false,
@@ -191,7 +191,7 @@ pub(crate) fn run_winrust_apply(version: String) {
 }
 
 /// Restarts one stale component (or all stale components when `id` is `None`) silently in-place from Settings.
-pub(crate) fn run_winrust_restart(id: Option<&'static str>) {
+pub(crate) fn run_novawin_restart(id: Option<&'static str>) {
     {
         let mut g = WR_CHECK.lock().unwrap();
         if g.as_ref().is_some_and(|c| c.busy) {
@@ -212,19 +212,19 @@ pub(crate) fn run_winrust_restart(id: Option<&'static str>) {
     std::thread::spawn(move || {
         let target = id.unwrap_or("all");
         let arg = format!("autoupdate restart {target}");
-        let self_exe = winrust_common::install::self_exe();
-        let upd_exe = winrust_common::install::updater_exe();
+        let self_exe = novawin_common::install::self_exe();
+        let upd_exe = novawin_common::install::updater_exe();
         let primary = if self_exe.is_file() { self_exe.clone() } else { upd_exe.clone() };
         let mut code = run_elevated_hidden(&primary, &arg);
-        // Legacy v0.8.6/v0.8.7/v0.8.8 WinRust.exe does not have `autoupdate restart` (or may be missing): use our own elevated helper.
+        // Legacy v0.8.6/v0.8.7/v0.8.8 NovaWin.exe does not have `autoupdate restart` (or may be missing): use our own elevated helper.
         if matches!(code, Ok(2) | Err(ElevatedErr::Missing)) {
             if let Ok(me) = std::env::current_exe() {
                 code = run_elevated_hidden(&me, &format!("--restart-component {target}"));
             }
         }
         std::thread::sleep(std::time::Duration::from_millis(300));
-        let comps = winrust_common::install::installed_components();
-        let still_stale = winrust_common::install::stale_components(&comps);
+        let comps = novawin_common::install::installed_components();
+        let still_stale = novawin_common::install::stale_components(&comps);
         let target_still_stale = match id {
             Some(cid) => still_stale.contains(cid),
             None => !still_stale.is_empty(),
@@ -260,9 +260,9 @@ pub(crate) fn run_winrust_restart(id: Option<&'static str>) {
     });
 }
 
-/// Runs `WinRust.exe` with `args` silently elevated (used by the Auto-update switch).
-pub(crate) fn run_winrust(args: &'static str) {
-    let exe = winrust_common::install::self_exe();
+/// Runs `NovaWin.exe` with `args` silently elevated (used by the Auto-update switch).
+pub(crate) fn run_novawin(args: &'static str) {
+    let exe = novawin_common::install::self_exe();
     if !exe.is_file() {
         return;
     }
@@ -270,13 +270,13 @@ pub(crate) fn run_winrust(args: &'static str) {
     std::thread::spawn(move || {
         let code = run_elevated_hidden(&exe, args);
         let notice = match code {
-            Err(_) => Some(t!("Команда не запущена или отменена.", "The command was canceled or could not start.", tw: "已取消操作或無法啟動 WinRust。", uk: "Команду не запущено або скасовано.", es: "El comando se canceló o no pudo iniciarse.")),
+            Err(_) => Some(t!("Команда не запущена или отменена.", "The command was canceled or could not start.", tw: "已取消操作或無法啟動 NovaWin。", uk: "Команду не запущено або скасовано.", es: "El comando se canceló o no pudo iniciarse.")),
             Ok(0) => None,
-            Ok(_) if toggle => Some(t!("Не удалось изменить все параметры обновления. Проверьте задачу WinRust-update.", "The update preference or scheduled task could not be changed. Check WinRust-update.", tw: "更新設定或排程工作未能變更，請檢查 WinRust-update 排程。", uk: "Не вдалося змінити всі параметри оновлення. Перевірте завдання WinRust-update.", es: "No se pudo cambiar la preferencia de actualización ni la tarea programada. Comprueba WinRust-update.")),
+            Ok(_) if toggle => Some(t!("Не удалось изменить все параметры обновления. Проверьте задачу NovaWin-update.", "The update preference or scheduled task could not be changed. Check NovaWin-update.", tw: "更新設定或排程工作未能變更，請檢查 NovaWin-update 排程。", uk: "Не вдалося змінити всі параметри оновлення. Перевірте завдання NovaWin-update.", es: "No se pudo cambiar la preferencia de actualización ni la tarea programada. Comprueba NovaWin-update.")),
             Ok(_) => None,
         };
         if let Some(msg) = notice {
-            unsafe { MessageBoxW(std::ptr::null_mut(), wide(msg).as_ptr(), wide("WinRust").as_ptr(), MB_ICONWARNING) };
+            unsafe { MessageBoxW(std::ptr::null_mut(), wide(msg).as_ptr(), wide("NovaWin").as_ptr(), MB_ICONWARNING) };
         }
         ping();
     });

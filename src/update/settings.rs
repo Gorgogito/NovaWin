@@ -10,8 +10,8 @@ pub(crate) fn probe_latest() -> Result<Option<String>, String> {
     r
 }
 
-/// The installed WinRust version being tracked (so a standalone `WinRust Updater.exe` still detects updates
-/// for an older `v0.8.6` `WinRust.exe` and stays intact even after updating to `v0.8.7`).
+/// The installed NovaWin version being tracked (so a standalone `NovaWin Updater.exe` still detects updates
+/// for an older `v0.8.6` `NovaWin.exe` and stays intact even after updating to `v0.8.7`).
 pub(crate) fn tracked_version() -> String {
     i18n::install::installed_version().unwrap_or_else(|| current().to_string())
 }
@@ -27,7 +27,7 @@ pub(super) fn probe() -> Result<Option<String>, String> {
         return Err(i18n::install::no_release_for_cpu());
     }
     let nonce = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
-    let work = env::temp_dir().join(format!("winrust-vercheck-{}-{nonce}", std::process::id()));
+    let work = env::temp_dir().join(format!("novawin-vercheck-{}-{nonce}", std::process::id()));
     fs::create_dir(&work).map_err(|e| e.to_string())?;
     let base_ver = tracked_version();
     let r = available_version(BASE, &work, KEY, &base_ver, &CurlTransport);
@@ -75,7 +75,7 @@ pub(crate) fn updater_sync() {
         let own = env::current_exe().and_then(|p| p.canonicalize()).ok().zip(home().canonicalize().ok()).is_some_and(|(me, h)| me.starts_with(h));
         let r = swap::remove_dir(&home(), if own { 1 } else { 50 });
         if !own {
-            soft("WinRust", r);
+            soft("NovaWin", r);
         }
     }
 }
@@ -111,11 +111,11 @@ pub(crate) fn set_autoupdate(on: bool) -> Result<String, String> {
     }
 }
 
-/// Keeps `WinRust Updater.exe` and its Start Menu shortcut mutually exclusive with `rust-settings`:
-/// - When `rust-settings` IS installed: removes `WinRust Updater.exe` (or moves it aside to `.old` if running)
-///   and deletes the `WinRust Updater` Start Menu shortcut so Settings handles all updates.
+/// Keeps `NovaWin Updater.exe` and its Start Menu shortcut mutually exclusive with `rust-settings`:
+/// - When `rust-settings` IS installed: removes `NovaWin Updater.exe` (or moves it aside to `.old` if running)
+///   and deletes the `NovaWin Updater` Start Menu shortcut so Settings handles all updates.
 /// - When `rust-settings` is NOT installed (and at least one plugin is installed): creates or swap-updates
-///   `WinRust Updater.exe` from `source_exe` and registers the `WinRust Updater` Start Menu shortcut.
+///   `NovaWin Updater.exe` from `source_exe` and registers the `NovaWin Updater` Start Menu shortcut.
 pub(crate) fn sync_updater_presence(source_exe: &Path) {
     let upd_exe = i18n::install::updater_exe();
     if i18n::install::settings_installed() {
@@ -138,7 +138,7 @@ pub(crate) fn sync_updater_presence(source_exe: &Path) {
         } else {
             put(source_exe, &upd_exe)
         };
-        soft("WinRust Updater.exe", r);
+        soft("NovaWin Updater.exe", r);
     }
     let target = if upd_exe.is_file() { upd_exe } else { self_exe() };
     soft(UPDATER_LNK, shortcut(&start_lnk(UPDATER_LNK), &target, "--updater"));
@@ -147,9 +147,9 @@ pub(crate) fn sync_updater_presence(source_exe: &Path) {
 
 pub(super) fn register_watch_task() -> Result<(), String> {
     let upd_exe = i18n::install::updater_exe();
-    // On v0.8.8+ `WinRust.exe` itself carries `autoupdate watch`, so removing `WinRust Updater.exe` when
-    // `rust-settings` is installed never breaks the scheduled task. Fall back to `WinRust Updater.exe` only
-    // when `WinRust.exe` is missing or an older pre-updater release.
+    // On v0.8.8+ `NovaWin.exe` itself carries `autoupdate watch`, so removing `NovaWin Updater.exe` when
+    // `rust-settings` is installed never breaks the scheduled task. Fall back to `NovaWin Updater.exe` only
+    // when `NovaWin.exe` is missing or an older pre-updater release.
     let self_outdated = fs::read_to_string(version_file()).ok().is_some_and(|s| marker_outdated(&s, current()));
     let watch_exe = if !i18n::install::settings_installed() && upd_exe.is_file() && (!self_exe().is_file() || self_outdated) {
         upd_exe
@@ -177,7 +177,7 @@ pub(super) fn enable() -> Result<(), String> {
     }
     let exe = self_exe().display().to_string();
     let uninstall = format!("\"{exe}\" rollback --yes");
-    let vals = [("DisplayName", "REG_SZ", "WinRust"), ("DisplayVersion", "REG_SZ", env!("CARGO_PKG_VERSION")), ("Publisher", "REG_SZ", "Lemxy"), ("DisplayIcon", "REG_SZ", &exe), ("UninstallString", "REG_SZ", &uninstall), ("NoModify", "REG_DWORD", "1"), ("NoRepair", "REG_DWORD", "1")];
+    let vals = [("DisplayName", "REG_SZ", "NovaWin"), ("DisplayVersion", "REG_SZ", env!("CARGO_PKG_VERSION")), ("Publisher", "REG_SZ", "Gorgogito"), ("DisplayIcon", "REG_SZ", &exe), ("UninstallString", "REG_SZ", &uninstall), ("NoModify", "REG_DWORD", "1"), ("NoRepair", "REG_DWORD", "1")];
     for (name, kind, data) in vals {
         soft(t!("нет записи в «Установленных приложениях»", "no entry in Installed apps", ja: "インストール済みアプリに登録されませんでした", pt: "sem entrada em Aplicativos instalados", zh: "未添加到“已安装的应用”", es: "no hay entrada en Aplicaciones instaladas", de: "kein Eintrag unter „Installierte Apps“", fr: "aucune entrée dans les applications installées", tr: "Yüklü uygulamalar listesinde kayıt yok", tw: "「已安裝的應用程式」中沒有項目", uk: "немає запису в «Установлених програмах»"), run("reg", &["add", ARP, "/v", name, "/t", kind, "/d", data, "/f"]));
     }

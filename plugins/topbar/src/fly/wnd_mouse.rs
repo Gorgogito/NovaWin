@@ -210,14 +210,14 @@ pub(super) unsafe fn on_mouse(hw: HWND, msg: u32, wp: WPARAM, lp: LPARAM, k: Kin
                 }
             }
         }
-        winrust_common::touch::WM_GESTURENOTIFY if k == Kind::Start => {
-            winrust_common::touch::allow_vertical_pan(hw);
+        novawin_common::touch::WM_GESTURENOTIFY if k == Kind::Start => {
+            novawin_common::touch::allow_vertical_pan(hw);
             return DefWindowProcW(hw, msg, wp, lp);
         }
-        winrust_common::touch::WM_GESTURE if k == Kind::Start => {
+        novawin_common::touch::WM_GESTURE if k == Kind::Start => {
             let step = crate::sc(28).max(1);
             if crate::mac() {
-                if let Some(steps) = winrust_common::touch::vertical_pan_steps(hw, lp, step) {
+                if let Some(steps) = novawin_common::touch::vertical_pan_steps(hw, lp, step) {
                     if steps != 0 {
                         let st = if grid() { GRID_COLS } else { 2 };
                         let cur = SCROLL.get();
@@ -232,7 +232,7 @@ pub(super) unsafe fn on_mouse(hw: HWND, msg: u32, wp: WPARAM, lp: LPARAM, k: Kin
                     return 0;
                 }
             } else if style() == i18n::style::Style::Win7 && !(OPEN_PIN_GROUP.get().is_some() && QUERY.with_borrow(|q| q.is_empty())) {
-                if let Some(dy) = winrust_common::touch::vertical_pan_logical(hw, lp, crate::sc(96).max(96) as u32) {
+                if let Some(dy) = novawin_common::touch::vertical_pan_logical(hw, lp, crate::sc(96).max(96) as u32) {
                     if dy != 0 {
                         let max_y = win7_max_scroll();
                         SCROLL_Y.set(SCROLL_Y.get().saturating_add(dy).clamp(0, max_y));
@@ -242,7 +242,7 @@ pub(super) unsafe fn on_mouse(hw: HWND, msg: u32, wp: WPARAM, lp: LPARAM, k: Kin
                     return 0;
                 }
             } else if OPEN_PIN_GROUP.get().is_some() {
-                if let Some(steps) = winrust_common::touch::vertical_pan_steps(hw, lp, step) {
+                if let Some(steps) = novawin_common::touch::vertical_pan_steps(hw, lp, step) {
                     let mut changed = false;
                     for _ in 0..steps.unsigned_abs().min(32) {
                         changed |= scroll_pin_group(steps < 0);
@@ -250,7 +250,7 @@ pub(super) unsafe fn on_mouse(hw: HWND, msg: u32, wp: WPARAM, lp: LPARAM, k: Kin
                     if changed { InvalidateRect(hw, null(), 0); }
                     return 0;
                 }
-            } else if let Some(dy) = winrust_common::touch::vertical_pan_logical(hw, lp, crate::sc(96).max(96) as u32) {
+            } else if let Some(dy) = novawin_common::touch::vertical_pan_logical(hw, lp, crate::sc(96).max(96) as u32) {
                 if dy != 0 {
                     let max_y = max_scroll_y(start_layout(size(Kind::Start).0).content_h);
                     SCROLL_Y.set(SCROLL_Y.get().saturating_add(dy).clamp(0, max_y));

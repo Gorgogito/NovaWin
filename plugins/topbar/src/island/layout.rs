@@ -66,7 +66,7 @@ pub(super) unsafe fn fullscreen_app() -> bool {
         return false; // asked to stay over games and videos too
     }
     // the bar's own look at the window in front comes first: Windows' answer below needs Explorer's taskbar, which is
-    // not there under WinRust (it then says nothing at all, and the island stood over videos and games)
+    // not there under NovaWin (it then says nothing at all, and the island stood over videos and games)
     if FULLSCREEN.load(Relaxed) {
         return true;
     }

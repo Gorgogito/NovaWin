@@ -39,12 +39,12 @@ pub(crate) unsafe fn apply_main_scale(s: f32) -> bool {
 pub(super) fn run() {
     unsafe {
         // `topbar --activate <app id>`: the short-lived helper of an elevated bar (see activate_app); no bar, no hooks
-        let argv: Vec<String> = winrust_common::launch::args().collect();
+        let argv: Vec<String> = novawin_common::launch::args().collect();
         if let Some(id) = activate_request(&argv) {
             let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
             std::process::exit(if activate_here(id) { 0 } else { 1 }); // the exit code tells whether the app started
         }
-        if winrust_common::launch::args().any(|a| a == "--restore") {
+        if novawin_common::launch::args().any(|a| a == "--restore") {
             show_taskbar(saved_taskbar_state().unwrap_or(ABS_ALWAYSONTOP as usize));
             forget_taskbar_state();
             barmon::apply();
@@ -54,11 +54,11 @@ pub(super) fn run() {
             announce(); // a killed bar took its tray icons with it; apps re-register with explorer
             return;
         }
-        if let Some(file) = winrust_common::launch::args().skip_while(|a| a != "--edit").nth(1) {
+        if let Some(file) = novawin_common::launch::args().skip_while(|a| a != "--edit").nth(1) {
             shot::edit(std::path::Path::new(&file)); // a picture in the editor a screenshot's notice opens
             return;
         }
-        if winrust_common::launch::args().any(|a| a == "--shot") {
+        if novawin_common::launch::args().any(|a| a == "--shot") {
             init_dpi_awareness();
             barmon::apply();
             let s = main_bar_scale();
@@ -71,13 +71,13 @@ pub(super) fn run() {
             return;
         }
         // `topbar --clip [video]`: the clipper of Win+Shift+S without a bar, until it and a recording it started are done
-        if winrust_common::launch::args().any(|a| a == "--clip") {
+        if novawin_common::launch::args().any(|a| a == "--clip") {
             SetProcessDPIAware();
-            winrust_common::style::load_private_fonts();
+            novawin_common::style::load_private_fonts();
             let (mut tok, mut inp): (usize, GdiplusStartupInput) = (0, zeroed());
             inp.GdiplusVersion = 1;
             GdiplusStartup(&mut tok, &inp, null_mut());
-            clip::run(winrust_common::launch::args().any(|a| a == "video"));
+            clip::run(novawin_common::launch::args().any(|a| a == "video"));
             while rec::running() {
                 thread::sleep(std::time::Duration::from_millis(50));
             }
@@ -87,18 +87,18 @@ pub(super) fn run() {
         // to look at a style change (`month`: the calendar the island's date opens); the process is closed by hand
         // `topbar --end-app <window handle> [dry]`: what "End process" does for that window's app, without a bar (to
         // check it on a window made for the test); with `dry` it only lists the processes in the trace file
-        if let Some(h) = winrust_common::launch::args().skip_while(|a| a != "--end-app").nth(1).and_then(|h| h.parse::<isize>().ok()) {
-            end_app(&[h as HWND], winrust_common::launch::args().any(|a| a == "dry"));
+        if let Some(h) = novawin_common::launch::args().skip_while(|a| a != "--end-app").nth(1).and_then(|h| h.parse::<isize>().ok()) {
+            end_app(&[h as HWND], novawin_common::launch::args().any(|a| a == "dry"));
             return;
         }
-        if let Some(p) = winrust_common::launch::args().skip_while(|a| a != "--preview").nth(1) {
+        if let Some(p) = novawin_common::launch::args().skip_while(|a| a != "--preview").nth(1) {
             init_dpi_awareness();
             barmon::apply();
             let s = main_bar_scale();
             SCALE.set(s);
             SCALE_BITS.store(s.to_bits(), Relaxed);
             let catalog = (p == "start").then(|| thread::Builder::new().spawn(fly::load_apps));
-            winrust_common::style::load_private_fonts();
+            novawin_common::style::load_private_fonts();
             let (mut tok, mut inp): (usize, GdiplusStartupInput) = (0, zeroed());
             inp.GdiplusVersion = 1;
             GdiplusStartup(&mut tok, &inp, null_mut());
@@ -153,7 +153,7 @@ pub(super) fn run() {
                 fly::toggle(match p.as_str() { "wifi" => fly::Kind::Wifi, "bt" => fly::Kind::Bt, _ => fly::Kind::Quick });
             }
             let mut msg: MSG = zeroed();
-            while winrust_common::msg::next(&mut msg) {
+            while novawin_common::msg::next(&mut msg) {
                 if fly::start_admin_key(&msg) { continue; }
                 TranslateMessage(&msg);
                 DispatchMessageW(&msg);
@@ -166,7 +166,7 @@ pub(super) fn run() {
             return; // already running
         }
         // our Shell_TrayWnd up before Explorer's kept a sign-in Explorer from becoming the shell (no Settings, no Win+I)
-        winrust_common::settings::wait_for_explorer(std::time::Duration::from_secs(45));
+        novawin_common::settings::wait_for_explorer(std::time::Duration::from_secs(45));
         let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
         // Without explorer nobody hides minimized windows: they sit as small caption stubs at the bottom left of the screen.
         // ARW_HIDE moves them off screen (this session only: fWinIni 0 does not touch the saved setting).
@@ -179,7 +179,7 @@ pub(super) fn run() {
         let (mut gtok, mut gin): (usize, GdiplusStartupInput) = (0, zeroed());
         gin.GdiplusVersion = 1;
         GdiplusStartup(&mut gtok, &gin, null_mut()); // anti-aliased shapes; fill() falls back to GDI if this failed
-        winrust_common::style::load_private_fonts(); // Inter for the macOS style, when it ships next to the exe
+        novawin_common::style::load_private_fonts(); // Inter for the macOS style, when it ships next to the exe
         TB_MSG.set(RegisterWindowMessageW(wide("TaskbarCreated").as_ptr()));
         SH_MSG.set(RegisterWindowMessageW(wide("SHELLHOOK").as_ptr()));
         init_dpi_awareness();
@@ -192,8 +192,8 @@ pub(super) fn run() {
         SHOWN.set(std::fs::read_to_string(appdata_file("topbar-tray.txt")).ok().map(|s| s.lines().map(str::to_string).collect()).or_else(windows_promoted));
         load_pins();
         fly::init(GetModuleHandleW(null()));
-        thread::spawn(winrust_common::eco::auto_loop); // efficiency mode for background CPU hogs while the Game profile is on
-        thread::spawn(winrust_common::mem::auto_loop); // standby purge when memory runs short, switched on from the task manager's Speed page
+        thread::spawn(novawin_common::eco::auto_loop); // efficiency mode for background CPU hogs while the Game profile is on
+        thread::spawn(novawin_common::mem::auto_loop); // standby purge when memory runs short, switched on from the task manager's Speed page
         let hi = GetModuleHandleW(null());
         let class = wide("topbar");
         let wc = WNDCLASSW { lpfnWndProc: Some(wndproc), hInstance: hi, hCursor: LoadCursorW(null_mut(), IDC_ARROW), lpszClassName: class.as_ptr(), ..zeroed() };
@@ -276,7 +276,7 @@ pub(super) fn run() {
             // GetMessageW on this thread, so swapping here never delivers a key twice.
             SetTimer(null_mut(), 0, 30_000, None);
             let mut m: MSG = zeroed();
-            while winrust_common::msg::next(&mut m) {
+            while novawin_common::msg::next(&mut m) {
                 if m.message == WM_TIMER {
                     if !REMOTE_FG.load(Relaxed) {
                         let new = SetWindowsHookExW(WH_KEYBOARD_LL, Some(kb_hook), GetModuleHandleW(null()), 0);
@@ -291,7 +291,7 @@ pub(super) fn run() {
             }
         });
         let mut m: MSG = zeroed();
-        while winrust_common::msg::next(&mut m) {
+        while novawin_common::msg::next(&mut m) {
             if fly::start_admin_key(&m) { continue; }
             TranslateMessage(&m);
             DispatchMessageW(&m);

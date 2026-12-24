@@ -1,5 +1,5 @@
 //! rust-settings: the brightness of the display the rows act on. A laptop's own panel answers through its driver
-//! (`winrust_common::brightness`), a monitor on a cable through DDC/CI (dxva2). DDC/CI takes tens of milliseconds a call,
+//! (`novawin_common::brightness`), a monitor on a cable through DDC/CI (dxva2). DDC/CI takes tens of milliseconds a call,
 //! so reads and writes run in a thread and a drag only sends the newest level.
 
 use super::display;
@@ -8,7 +8,7 @@ use std::sync::{
     atomic::{AtomicI32, Ordering::Relaxed},
 };
 use windows_sys::Win32::{Devices::Display::*, Graphics::Gdi::HMONITOR};
-use winrust_common::brightness;
+use novawin_common::brightness;
 
 static LEVEL: AtomicI32 = AtomicI32::new(-1); // percent; -1: this display has no brightness to set
 /// (the writer is running, the level it has to write next)

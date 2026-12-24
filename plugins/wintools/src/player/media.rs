@@ -12,7 +12,7 @@ use windows::{
     core::{GUID, PCWSTR},
 };
 use windows_sys::Win32::System::LibraryLoader::{GetProcAddress, LOAD_LIBRARY_SEARCH_SYSTEM32, LoadLibraryExW};
-use winrust_common::{t, tf};
+use novawin_common::{t, tf};
 
 pub(super) type MFPCreateMediaPlayerFn = unsafe extern "system" fn(
     windows::core::PCWSTR,

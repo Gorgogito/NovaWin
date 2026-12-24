@@ -8,7 +8,7 @@ use std::{
     io,
     path::Path,
 };
-use winrust_common::{
+use novawin_common::{
     reg, t, tf,
     tweaks::{TELEMETRY_TASKS, bg_regs, ntfs_regs, vbs_regs},
 };
@@ -131,7 +131,7 @@ pub(crate) fn restore_entry(entry: UndoEntry<'_>) -> bool {
     }
     match entry {
         // the program was uninstalled since and took its service along: nothing to put back
-        UndoEntry::Service { name, mode } => winrust_common::svc::set_start(name, mode) || !winrust_common::svc::exists(name),
+        UndoEntry::Service { name, mode } => novawin_common::svc::set_start(name, mode) || !novawin_common::svc::exists(name),
         UndoEntry::Registry { key, value, previous: "-" } => delete_saved_value(key, value),
         UndoEntry::Registry { key, value, previous } => {
             previous.parse().is_ok_and(|data| reg_set(key, value, data))
@@ -143,7 +143,7 @@ pub(crate) fn restore_entry(entry: UndoEntry<'_>) -> bool {
             run("schtasks.exe", &["/delete", "/tn", name, "/f"]).0 || task_is_missing(name, ps)
         }
         // Defender was removed from Windows: its cmdlets are gone too, only the registry can still hold the exclusion
-        UndoEntry::DefenderExclusion { kind, value } if !winrust_common::svc::exists("WinDefend") => {
+        UndoEntry::DefenderExclusion { kind, value } if !novawin_common::svc::exists("WinDefend") => {
             let key = if kind == "Path" { "Paths" } else { "Processes" };
             reg::delete_value(&format!(r"HKLM\SOFTWARE\Microsoft\Windows Defender\Exclusions\{key}"), value)
         }

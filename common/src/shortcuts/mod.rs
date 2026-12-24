@@ -1,6 +1,6 @@
-//! One place for every configurable keyboard shortcut of the WinRust programs.
+//! One place for every configurable keyboard shortcut of the NovaWin programs.
 //!
-//! The choices live in %APPDATA%\WinRust\shortcuts.txt (`id = Ctrl+Alt+T`, only the lines that differ from the defaults;
+//! The choices live in %APPDATA%\NovaWin\shortcuts.txt (`id = Ctrl+Alt+T`, only the lines that differ from the defaults;
 //! `none` disables a shortcut). Programs read them through `get` (re-reads the file at most once a second) or, inside a
 //! low-level keyboard hook where no file access is allowed, through `cached`. A change broadcasts `msg()`: every program
 //! calls `reload()` and re-registers what it registered.
@@ -241,7 +241,7 @@ mod tests {
 
     #[test]
     fn write_atomic_handles_bare_and_nested_paths() {
-        let base = std::env::temp_dir().join(format!("winrust-atomic-{}", std::process::id()));
+        let base = std::env::temp_dir().join(format!("novawin-atomic-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&base);
         let nested = base.join("sub").join("shortcuts.txt");
         write_atomic(&nested, "search.open = Ctrl+Space\n").unwrap();
@@ -254,10 +254,10 @@ mod tests {
 
     #[test]
     fn migrates_legacy_launcher_hotkey_once() {
-        let base = std::env::temp_dir().join(format!("winrust-hotkey-mig-{}", std::process::id()));
+        let base = std::env::temp_dir().join(format!("novawin-hotkey-mig-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&base);
         std::fs::create_dir_all(&base).unwrap();
-        let shortcuts = base.join("WinRust").join("shortcuts.txt");
+        let shortcuts = base.join("NovaWin").join("shortcuts.txt");
         let legacy = base.join("launcher-hotkey.txt");
 
         // 1. "off" (with BOM/whitespace/case) migrates to "none" and deletes the legacy file
@@ -296,7 +296,7 @@ mod tests {
 
     #[test]
     fn migration_leaves_an_unreadable_shortcuts_file_alone() {
-        let base = std::env::temp_dir().join(format!("winrust-hotkey-unreadable-{}", std::process::id()));
+        let base = std::env::temp_dir().join(format!("novawin-hotkey-unreadable-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&base);
         std::fs::create_dir_all(&base).unwrap();
         let (shortcuts, legacy) = (base.join("shortcuts.txt"), base.join("launcher-hotkey.txt"));
@@ -312,7 +312,7 @@ mod tests {
 
     #[test]
     fn only_a_missing_or_blank_file_gets_the_template_not_an_unreadable_one() {
-        let f = std::env::temp_dir().join(format!("winrust-shortcuts-seed-{}.txt", std::process::id()));
+        let f = std::env::temp_dir().join(format!("novawin-shortcuts-seed-{}.txt", std::process::id()));
         let _ = std::fs::remove_file(&f);
         let missing = needs_seed(&f);
         std::fs::write(&f, " \r\n").unwrap();

@@ -50,18 +50,19 @@ pub(super) fn push_mru(v: &mut Vec<&'static str>, ch: &'static str) {
 
 #[cfg(test)]
 pub(super) fn filter_items(sym_mode: bool, cat: u8, query: &str, mru: &[&'static str]) -> Vec<&'static str> {
-    filter_localized(sym_mode, cat, query, mru, lang!() == winrust_common::Lang::ZhTw)
+    filter_localized(sym_mode, cat, query, mru, lang!())
 }
 
-pub(super) fn filter_localized(sym_mode: bool, cat: u8, query: &str, mru: &[&'static str], tw: bool) -> Vec<&'static str> {
-    let q = query.trim().to_ascii_lowercase();
+pub(super) fn filter_localized(sym_mode: bool, cat: u8, query: &str, mru: &[&'static str], lang: Lang) -> Vec<&'static str> {
+    let q = fold(query.trim());
+    let local = labels(sym_mode, lang);
     let pool = if sym_mode { SYMBOLS } else { EMOJIS };
     if !q.is_empty() {
         return pool
             .iter()
             .enumerate()
             .filter(|(i, e)| e.name.contains(&q) || e.kw.contains(&q) ||
-                (tw && labels_tw(sym_mode).get(*i).is_some_and(|(_, name, kw)| name.contains(&q) || kw.contains(&q))))
+                local.and_then(|l| l.get(*i)).is_some_and(|(_, name, kw)| fold(name).contains(&q) || fold(kw).contains(&q)))
             .map(|(_, e)| e.ch)
             .collect();
     }
@@ -173,8 +174,8 @@ pub(super) unsafe fn pick_char(ch: &'static str) {
 }
 
 pub(super) fn entry_name(sym_mode: bool, ch: &str) -> &'static str {
-    if lang!() == winrust_common::Lang::ZhTw {
-        return labels_tw(sym_mode).iter().find(|e| e.0 == ch).map(|e| e.1).unwrap_or("");
+    if let Some(l) = labels(sym_mode, lang!()) {
+        return l.iter().find(|e| e.0 == ch).map(|e| e.1).unwrap_or("");
     }
     let pool = if sym_mode { SYMBOLS } else { EMOJIS };
     pool.iter().find(|e| e.ch == ch).map(|e| e.name).unwrap_or("")
@@ -185,11 +186,11 @@ struct ItemCache {
     sym_mode: bool,
     cat: u8,
     query: String,
-    tw: bool,
+    lang: Lang,
     items: Rc<[&'static str]>,
 }
 
-fn cached_items(sym_mode: bool, cat: u8, query: &str, mru: &[&'static str], tw: bool) -> Rc<[&'static str]> {
+fn cached_items(sym_mode: bool, cat: u8, query: &str, mru: &[&'static str], lang: Lang) -> Rc<[&'static str]> {
     thread_local! {
         static CACHE: RefCell<Option<ItemCache>> = const { RefCell::new(None) };
     }
@@ -197,21 +198,20 @@ fn cached_items(sym_mode: bool, cat: u8, query: &str, mru: &[&'static str], tw: 
     let recent = !sym_mode && cat == 0 && query.is_empty();
     CACHE.with_borrow_mut(|cache| {
         if let Some(last) = cache.as_ref() {
-            if last.sym_mode == sym_mode && last.cat == cat && last.tw == tw
+            if last.sym_mode == sym_mode && last.cat == cat && last.lang == lang
                 && last.query.eq_ignore_ascii_case(query) && (!recent || last.items.as_ref() == mru)
             {
                 return Rc::clone(&last.items);
             }
         }
-        let items = Rc::from(filter_localized(sym_mode, cat, query, mru, tw));
-        *cache = Some(ItemCache { sym_mode, cat, query: query.to_owned(), tw, items: Rc::clone(&items) });
+        let items = Rc::from(filter_localized(sym_mode, cat, query, mru, lang));
+        *cache = Some(ItemCache { sym_mode, cat, query: query.to_owned(), lang, items: Rc::clone(&items) });
         items
     })
 }
 
 pub(super) fn current_items() -> Rc<[&'static str]> {
-    let tw = lang!() == winrust_common::Lang::ZhTw;
-    QUERY.with_borrow(|q| MRU.with_borrow(|mru| cached_items(SYM_MODE.get(), CAT.get(), q, mru, tw)))
+    QUERY.with_borrow(|q| MRU.with_borrow(|mru| cached_items(SYM_MODE.get(), CAT.get(), q, mru, lang!())))
 }
 
 pub(super) unsafe fn draw_color_emojis(mem: HDC, rc: &RECT, draws: &[(&str, RECT, bool, u32)]) -> bool {
@@ -221,7 +221,7 @@ pub(super) unsafe fn draw_color_emojis(mem: HDC, rc: &RECT, draws: &[(&str, RECT
         .iter()
         .map(|&(ch, r, is_tab, col)| (ch, r, if is_tab { px_tab } else { px_grid }, col))
         .collect();
-    winrust_common::dwrite::draw_text_batch(
+    novawin_common::dwrite::draw_text_batch(
         mem,
         *rc,
         "Segoe UI Emoji",
@@ -290,17 +290,17 @@ mod cache_tests {
 
     #[test]
     fn reuses_equivalent_searches_and_refreshes_changed_inputs() {
-        let first = cached_items(false, 1, " Crab ", &[], false);
-        assert!(Rc::ptr_eq(&first, &cached_items(false, 1, "crab", &[], false)));
-        assert!(cached_items(false, 1, "螃蟹", &[], false).is_empty());
-        assert!(cached_items(false, 1, "螃蟹", &[], true).contains(&"🦀"));
+        let first = cached_items(false, 1, " Crab ", &[], Lang::En);
+        assert!(Rc::ptr_eq(&first, &cached_items(false, 1, "crab", &[], Lang::En)));
+        assert!(cached_items(false, 1, "螃蟹", &[], Lang::En).is_empty());
+        assert!(cached_items(false, 1, "螃蟹", &[], Lang::ZhTw).contains(&"🦀"));
         assert!(first.contains(&"🦀"));
 
         for (sym, cat, mru) in [
             (false, 1, &["🔥", "👍"]), (false, 0, &["🔥", "👍"]),
             (false, 0, &["👍", "🔥"]), (true, 0, &["👍", "🔥"]),
         ] {
-            assert_eq!(cached_items(sym, cat, "", mru, false).as_ref(), filter_items(sym, cat, "", mru));
+            assert_eq!(cached_items(sym, cat, "", mru, Lang::En).as_ref(), filter_items(sym, cat, "", mru));
         }
     }
 }

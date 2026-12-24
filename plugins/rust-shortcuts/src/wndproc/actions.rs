@@ -6,7 +6,7 @@ use windows_sys::Win32::{
     Graphics::Gdi::{ClientToScreen, InvalidateRect},
     UI::{Input::KeyboardAndMouse::VK_ESCAPE, WindowsAndMessaging::*},
 };
-use winrust_common::shortcuts::{self as sc, Action, Shortcut, Tool, TOOLS};
+use novawin_common::shortcuts::{self as sc, Action, Shortcut, Tool, TOOLS};
 
 pub(super) const TIMER_SEARCH_ANIM: usize = 1;
 pub(super) const TIMER_SEARCH_CARET: usize = 2;

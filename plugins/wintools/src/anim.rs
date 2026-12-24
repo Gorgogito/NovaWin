@@ -15,7 +15,7 @@ thread_local! {
 
 /// The shared switch (windows' "animation effects"), cache included.
 pub fn enabled() -> bool {
-    winrust_common::motion::enabled()
+    novawin_common::motion::enabled()
 }
 
 /// Fast start, soft landing.
@@ -43,7 +43,7 @@ const T_HOVER: usize = 0xA12;
 fn frame(h: HWND, id: usize) {
     unsafe {
         SetWindowSubclass(h, Some(step_proc), T_OPEN, 0); // asked again it only stays
-        winrust_common::frames::next(h, id);
+        novawin_common::frames::next(h, id);
     }
 }
 

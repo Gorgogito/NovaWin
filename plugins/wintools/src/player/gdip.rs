@@ -3,7 +3,7 @@ use super::paint::inset;
 use super::state::r;
 use crate::{draw, gui::*};
 use windows_sys::Win32::Graphics::Gdi::HDC;
-use winrust_common::style;
+use novawin_common::style;
 use std::ptr::null_mut;
 use windows_sys::Win32::Graphics::GdiPlus::*;
 

@@ -52,7 +52,7 @@ mod tests {
         assert!(verified(&bad, &sig, &pubk).is_none(), "a changed byte fails");
         let other = hex(SigningKey::from_bytes(&[8; 32]).verifying_key().as_bytes());
         assert!(verified(body.as_bytes(), &sig, &other).is_none(), "another key fails");
-        let manifest = "winrust-manifest 1\n";
+        let manifest = "novawin-manifest 1\n";
         assert!(verified(manifest.as_bytes(), &hex(&k.sign(manifest.as_bytes()).to_bytes()), &pubk).is_none(), "a release manifest is not a mod list");
         assert_eq!(KEY.trim().len(), 64);
     }

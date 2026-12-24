@@ -3,7 +3,7 @@ use super::volume::{seek_penalty};
 use super::walk::{Entry, JobProduct, free_name, spawn, walk};
 use crate::exact as fs;
 use std::{path::{Path, PathBuf}, sync::{atomic::{AtomicU64, Ordering::Relaxed}}};
-use winrust_common::{t, tf};
+use novawin_common::{t, tf};
 
 // ---------- ZIP / 7z ----------
 

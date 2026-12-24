@@ -3,7 +3,7 @@
 use crate::{gui::*, regsearch::Search};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::cell::{Cell, RefCell};
-use winrust_common::{reg, t};
+use novawin_common::{reg, t};
 
 mod multi;
 mod ops;

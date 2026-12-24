@@ -12,7 +12,7 @@ use windows_sys::Win32::{
     System::{LibraryLoader::GetModuleHandleW, Threading::{CreateMutexW, GetCurrentThreadId}},
     UI::{HiDpi::*, WindowsAndMessaging::*},
 };
-use winrust_common::live_wallpaper::{self, Display, Live, displays, fill_crop};
+use novawin_common::live_wallpaper::{self, Display, Live, displays, fill_crop};
 
 /// The video's size is known: the crop can be set.
 const WM_LOADED: u32 = WM_APP + 1;
@@ -123,7 +123,7 @@ impl Surface {
         unsafe {
             let mut at = POINT { x: l, y: t };
             ScreenToClient(host, &mut at);
-            let class = wide("WinRustWallpaper");
+            let class = wide("NovaWinWallpaper");
             let hwnd = CreateWindowExW(0, class.as_ptr(), null(), WS_CHILD | WS_VISIBLE, at.x, at.y, r - l, b - t, host, null_mut(), GetModuleHandleW(null()), null());
             if hwnd.is_null() {
                 return Err(windows_core::Error::from_thread());
@@ -229,7 +229,7 @@ fn apply_all(surfaces: &[Surface], live: &Live) {
 
 fn main() -> windows_core::Result<()> {
     unsafe {
-        let name = wide(r"Local\WinRustWallpaper");
+        let name = wide(r"Local\NovaWinWallpaper");
         CreateMutexW(null(), 0, name.as_ptr());
         if GetLastError() == ERROR_ALREADY_EXISTS {
             return Ok(()); // the running one follows the settings file
@@ -237,7 +237,7 @@ fn main() -> windows_core::Result<()> {
         SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
         CoInitializeEx(None, COINIT_MULTITHREADED).ok()?;
         MFStartup(MF_VERSION, MFSTARTUP_FULL)?;
-        let class = wide("WinRustWallpaper");
+        let class = wide("NovaWinWallpaper");
         let wc = WNDCLASSW { lpfnWndProc: Some(DefWindowProcW), hInstance: GetModuleHandleW(null()), lpszClassName: class.as_ptr(), hbrBackground: GetStockObject(BLACK_BRUSH) as _, ..std::mem::zeroed() };
         RegisterClassW(&wc);
 
@@ -247,7 +247,7 @@ fn main() -> windows_core::Result<()> {
         let mut m: MSG = std::mem::zeroed();
         // one pass before the first tick
         PostThreadMessageW(GetCurrentThreadId(), WM_TIMER, 0, 0);
-        while winrust_common::msg::next(&mut m) {
+        while novawin_common::msg::next(&mut m) {
             match m.message {
                 WM_TIMER if m.hwnd.is_null() => {
                     let now = modified();
@@ -262,7 +262,7 @@ fn main() -> windows_core::Result<()> {
                         apply_all(&surfaces, &live);
                     }
                     let front = covering();
-                    let game = winrust_common::eco::game_on();
+                    let game = novawin_common::eco::game_on();
                     for s in &surfaces {
                         s.pause(live.pause && (game || front.iter().any(|&w| covers(w, s.display.rect))));
                     }

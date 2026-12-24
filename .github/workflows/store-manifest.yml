@@ -2,7 +2,7 @@ name: store manifest
 on:
   pull_request:
     paths:
-      - "**/winrust.toml"
+      - "**/novawin.toml"
 
 permissions:
   contents: read
@@ -12,5 +12,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate winrust.toml files
+      - name: Validate novawin.toml files
         run: python -X utf8 scripts/check-store-manifest.py

@@ -14,8 +14,8 @@ pub(crate) unsafe fn base(hwnd: HWND, bits: *mut u32, w: i32, h: i32, radius: i3
         return;
     }
     let frame = std::slice::from_raw_parts_mut(bits, (w * h) as usize);
-    let cfg = winrust_common::style::glass_cfg();
-    let light = winrust_common::style::mac_light();
+    let cfg = novawin_common::style::glass_cfg();
+    let light = novawin_common::style::mac_light();
     let gpu = cfg.liquid && mat != Mat::Label;
     if gpu {
         warm();

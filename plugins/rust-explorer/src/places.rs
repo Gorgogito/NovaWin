@@ -26,12 +26,12 @@ pub(super) fn reload_wall() {
 pub(super) fn follow_wallpaper(h: HWND) {
     static ONE: std::sync::Mutex<()> = std::sync::Mutex::new(()); // each conversion reads the choice anew, so the last one is right
     static READY: AtomicBool = AtomicBool::new(false);
-    let now = winrust_common::wallpaper::stamp();
+    let now = novawin_common::wallpaper::stamp();
     if WALL_STAMP.replace(Some(now.clone())).is_some_and(|old| old != now) {
         let hw = h as isize;
         std::thread::spawn(move || {
             let _one = ONE.lock();
-            winrust_common::wallpaper::bmp(true);
+            novawin_common::wallpaper::bmp(true);
             READY.store(true, Relaxed);
             unsafe { PostMessageW(hw as HWND, WM_TIMER, 7, 0) }; // the desktop's timer: back here at once
         });
@@ -97,8 +97,8 @@ pub(super) fn saved_place() -> Option<(bool, RECT)> {
 
 /// The bar's actual edge wins over a stale work area left by its previous position.
 /// A bar temporarily slid offscreen for a fullscreen window still reserves its thickness.
-pub(super) fn bar_strips(side: winrust_common::style::Side, theme: winrust_common::style::Style, autohide: bool, b: RECT, sh: i32) -> (i32, i32) {
-    use winrust_common::style::{Side, Style};
+pub(super) fn bar_strips(side: novawin_common::style::Side, theme: novawin_common::style::Style, autohide: bool, b: RECT, sh: i32) -> (i32, i32) {
+    use novawin_common::style::{Side, Style};
     if autohide || (theme == Style::Dock && side == Side::Bottom) { return (0, 0); }
     let thick = b.bottom - b.top;
     let valid_thick = thick > 0 && thick <= (sh / 4).max(1);
@@ -112,8 +112,8 @@ pub(super) fn bar_strips(side: winrust_common::style::Side, theme: winrust_commo
 }
 
 /// What a non-autohide left/right bar reserves on the primary monitor, including when slid offscreen for fullscreen.
-pub(super) fn bar_side_strips(side: winrust_common::style::Side, autohide: bool, b: RECT, sw: i32) -> (i32, i32) {
-    use winrust_common::style::Side;
+pub(super) fn bar_side_strips(side: novawin_common::style::Side, autohide: bool, b: RECT, sw: i32) -> (i32, i32) {
+    use novawin_common::style::Side;
     if autohide { return (0, 0); }
     let thick = b.right - b.left;
     if thick <= 0 || thick > (sw / 4).max(1) { return (0, 0); }
@@ -132,7 +132,7 @@ pub(super) fn work_strips() -> (i32, i32) {
     let fallback = (r.top.clamp(0, (sh / 4).max(0)), (sh - r.bottom).clamp(0, (sh / 4).max(0)));
     let bar = unsafe { FindWindowW(w("topbar").as_ptr(), ptr::null()) };
     if bar.is_null() { return fallback; }
-    use winrust_common::style::{self, Side, Style};
+    use novawin_common::style::{self, Side, Style};
     let mut b: RECT = unsafe { std::mem::zeroed() };
     if unsafe { GetWindowRect(bar, &mut b) } == 0 { return fallback; }
     let (side, theme) = (if style::tiling_top() { Side::Top } else { style::side() }, style::bar_style());
@@ -151,7 +151,7 @@ pub(super) fn work_strips() -> (i32, i32) {
 
 /// What a side bar covers on the left and right (#295), including a small breathing gap.
 pub(super) fn desk_sides() -> (i32, i32) {
-    use winrust_common::style::{self, Side};
+    use novawin_common::style::{self, Side};
     let sw = unsafe { GetSystemMetrics(SM_CXSCREEN) };
     let mut r: RECT = unsafe { std::mem::zeroed() };
     let fallback = if unsafe { SystemParametersInfoW(SPI_GETWORKAREA, 0, &mut r as *mut _ as *mut _, 0) } != 0 {
@@ -187,5 +187,5 @@ pub(super) fn desk_bottom() -> i32 {
     if reserved > 0 { return reserved + ui::sc(4); }
     if top > 0 { return 0; } // a top bar leaves the bottom edge available for desktop icons
     let bar_up = unsafe { !FindWindowW(w("topbar").as_ptr(), ptr::null()).is_null() };
-    if bar_up && matches!(winrust_common::style::bar_style(), winrust_common::style::Style::Dock | winrust_common::style::Style::Mac) { ui::sc(52) } else { ui::sc(8) }
+    if bar_up && matches!(novawin_common::style::bar_style(), novawin_common::style::Style::Dock | novawin_common::style::Style::Mac) { ui::sc(52) } else { ui::sc(8) }
 }

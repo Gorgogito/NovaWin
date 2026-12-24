@@ -134,7 +134,7 @@ unsafe fn ask_network() -> (i32, bool, bool) {
     let mut q = -1;
     if h.is_null() {
         let mut ver = 0u32;
-        if !winrust_common::wlan_api() || WlanOpenHandle(2, null(), &mut ver, &mut h) != 0 {
+        if !novawin_common::wlan_api() || WlanOpenHandle(2, null(), &mut ver, &mut h) != 0 {
             h = null_mut();
             HAS_WLAN.store(0, Relaxed);
         }

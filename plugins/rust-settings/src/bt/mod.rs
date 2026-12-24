@@ -13,7 +13,7 @@ use windows::{
     },
     core::HSTRING,
 };
-use winrust_common::radios::switch;
+use novawin_common::radios::switch;
 
 mod device;
 pub use device::{connect, disconnect, pair, unpair};

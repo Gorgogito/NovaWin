@@ -6,7 +6,7 @@
 use crate::sys;
 use windows_sys::Win32::System::Registry::{HKEY_CURRENT_USER, RegDeleteKeyValueW};
 
-const NIGHT: &str = r"Software\WinRust\NightLight";
+const NIGHT: &str = r"Software\NovaWin\NightLight";
 const FROM: &str = "SchedFrom";
 const TO: &str = "SchedTo";
 const APPLIED: &str = "SchedApplied";

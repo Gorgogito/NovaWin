@@ -2,7 +2,7 @@
 use super::{IndexEntry, Manifest, fetch_deny_list, is_blocked, pin_matches};
 use std::path::{Path, PathBuf};
 
-/// True when `project` is safe to use as a folder name under `%LOCALAPPDATA%\WinRust\store`:
+/// True when `project` is safe to use as a folder name under `%LOCALAPPDATA%\NovaWin\store`:
 /// ASCII letters, digits, space, `.`, `_` and `-` only, not empty. Windows drops a dot at the end (`...` would be the store
 /// folder itself, `App.` another app's) and takes `NUL` for a device: no such names.
 pub fn safe_project_name(project: &str) -> bool {
@@ -22,12 +22,12 @@ pub fn install_dir(project: &str) -> Option<std::path::PathBuf> {
     let base = std::env::var_os("LOCALAPPDATA")
         .map(std::path::PathBuf::from)
         .unwrap_or_else(|| std::path::PathBuf::from("."));
-    Some(base.join("WinRust").join("store").join(project.trim()))
+    Some(base.join("NovaWin").join("store").join(project.trim()))
 }
 
 /// True if a project is installed per user.
 pub fn is_installed(project: &str) -> bool {
-    install_dir(project).is_some_and(|d| d.join("winrust.toml").is_file())
+    install_dir(project).is_some_and(|d| d.join("novawin.toml").is_file())
 }
 
 /// Remove a project installed per user. Returns Ok even if the folder is already gone.
@@ -58,7 +58,7 @@ pub fn fetch_manifest_text(repo: &str, commit: &str) -> Option<String> {
     if repo.trim().is_empty() || commit.trim().is_empty() {
         return None;
     }
-    let url = format!("https://raw.githubusercontent.com/{repo}/{commit}/winrust.toml");
+    let url = format!("https://raw.githubusercontent.com/{repo}/{commit}/novawin.toml");
     let text = crate::mods::fetch(&url)?;
     let m = Manifest::parse(&text).ok()?;
     m.validate().ok()?;
@@ -133,7 +133,7 @@ pub fn extract_zip(data: &[u8], dir: &std::path::Path) -> Result<(), String> {
 }
 
 /// Install an approved project per user: fetch manifest, check pin + deny list, download, verify sha256,
-/// extract into install_dir, write winrust.toml. Returns the install dir.
+/// extract into install_dir, write novawin.toml. Returns the install dir.
 pub fn install_project(entry: &IndexEntry) -> Result<std::path::PathBuf, String> {
     if entry.repo.trim().is_empty() {
         return Err("missing repo".into());
@@ -196,10 +196,10 @@ fn unpack(entry: &IndexEntry, manifest: &Manifest, bytes: &[u8], dir: &Path) -> 
         std::fs::write(dir.join(fname), bytes).map_err(|e| e.to_string())?;
     }
     if let Some(text) = fetch_manifest_text(&entry.repo, &entry.commit) {
-        let _ = std::fs::write(dir.join("winrust.toml"), text);
+        let _ = std::fs::write(dir.join("novawin.toml"), text);
     } else {
         // ensure is_installed marker exists
-        let _ = std::fs::write(dir.join("winrust.toml"), "");
+        let _ = std::fs::write(dir.join("novawin.toml"), "");
     }
     Ok(())
 }
@@ -220,7 +220,7 @@ mod tests {
 
     #[test]
     fn the_installed_version_stays_until_the_new_one_is_whole() {
-        let root = std::env::temp_dir().join(format!("winrust-replace-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("novawin-replace-{}", std::process::id()));
         let dir = root.join("store").join("App");
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("v"), "1").unwrap();

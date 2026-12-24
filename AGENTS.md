@@ -1,4 +1,4 @@
-# WinRust: notes for coding agents
+# NovaWin: notes for coding agents
 
 `plugin-launcher.exe` installs and removes plugins that replace parts of Windows. User docs: `README.md`, plans: `ROADMAP.md`.
 
@@ -50,7 +50,7 @@ start the installer through `explorer.exe` (details in `docs/agents/gotchas.md`)
 | `src/main.rs` | the `PLUGINS` table and shared state |
 | `src/install/` | what each plugin changes and how it is undone, a file per plugin |
 | `src/cli.rs`, `src/ui.rs`, `src/update/` | command line, window (`ui/desk.rs` draws the desktop of components, `ui/layout.rs` places them), self update |
-| `common/` | `winrust-common`: `t!`/`tf!` translations, style, registry, services, processes, MFT. Look here before writing a helper |
+| `common/` | `novawin-common`: `t!`/`tf!` translations, style, registry, services, processes, MFT. Look here before writing a helper |
 | `plugins/*`, `ReShell/` | the programs; the big ones have their own `AGENTS.md` (see the table above) |
 | `vendor/rust-glass/` | glass renderer, an own Cargo project |
 | `mods/` | rust-search mods and the signed list of reviewed ones |

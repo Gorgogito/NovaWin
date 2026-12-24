@@ -144,7 +144,7 @@ pub(super) unsafe fn paint_pv(host: HWND, p: &PvState) {
                     let tb = p.tb.get(k).map_or(&[][..], Vec::as_slice);
                     if tb.is_empty() {
                         let playing = crate::quick::MEDIA.lock().unwrap().as_ref().is_some_and(|m| m.playing);
-                        let fg = CreateFontW(-sc(13), 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0, wide(winrust_common::style::icon_face()).as_ptr());
+                        let fg = CreateFontW(-sc(13), 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0, wide(novawin_common::style::icon_face()).as_ptr());
                         SelectObject(mem, fg);
                         for (j, br) in media_rects(c).into_iter().enumerate() {
                             let hot_btn = p.media_hot == Some((k, j as u8));

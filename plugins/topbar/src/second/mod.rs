@@ -32,7 +32,7 @@ pub(super) fn hidden() -> String {
     let now = unsafe { now_ms() };
     HIDDEN.with_borrow_mut(|(at, list)| {
         if now.saturating_sub(*at) > 1000 {
-            (*at, *list) = (now, winrust_common::bar_displays::list());
+            (*at, *list) = (now, novawin_common::bar_displays::list());
         }
         list.clone()
     })
@@ -40,7 +40,7 @@ pub(super) fn hidden() -> String {
 
 /// No taskbar on this display (`dev` is its GDI name, \\.\DISPLAY2). The main display is never asked.
 pub(super) fn hidden_display(list: &str, dev: &[u16]) -> bool {
-    !list.is_empty() && winrust_common::bar_displays::monitor_key(dev).is_some_and(|k| winrust_common::bar_displays::listed(list, &k))
+    !list.is_empty() && novawin_common::bar_displays::monitor_key(dev).is_some_and(|k| novawin_common::bar_displays::listed(list, &k))
 }
 
 /// Explorer's taskbar `t` sits on the monitor that hosts the main bar: our bar replaces it there.

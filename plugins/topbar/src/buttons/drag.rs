@@ -57,7 +57,7 @@ fn a_glide_takes_the_same_time_at_any_frame_rate() {
 /// With Windows' animation effects off it sits at the target at once.
 pub(crate) fn slide_x(key: &Option<DragButton>, target: i32) -> i32 {
     let Some(key) = key else { return target };
-    if !winrust_common::motion::enabled() {
+    if !novawin_common::motion::enabled() {
         SLIDE.with_borrow_mut(|v| {
             if let Some(i) = v.iter().position(|(k, _)| k == key) {
                 v[i].1 = target as f32;

@@ -103,7 +103,7 @@ pub(super) fn proc_args(pid: u32) -> String {
         return String::new();
     }
     // the PEB first (microseconds); WMI only for a process that cannot be opened for reading
-    let cl = winrust_common::proc::cmdline(pid).or_else(|| wmi::string(r"root\cimv2", &format!("SELECT CommandLine FROM Win32_Process WHERE ProcessId={pid}"), "CommandLine"));
+    let cl = novawin_common::proc::cmdline(pid).or_else(|| wmi::string(r"root\cimv2", &format!("SELECT CommandLine FROM Win32_Process WHERE ProcessId={pid}"), "CommandLine"));
     let cl = cl.map(|c| c.trim().to_string()).unwrap_or_default();
     let rest = match cl.strip_prefix('"') {
         Some(r) => r.split_once('"').map_or("", |x| x.1),
@@ -239,7 +239,7 @@ pub(super) unsafe fn drop_files(hwnd: HWND, h: i32, files: Vec<String>) {
         AllowSetForegroundWindow(u32::MAX); // ASFW_ANY
         match dropopen::plan(&exe, manager) {
             dropopen::Plan::Open => {
-                winrust_common::launch::open_files_with(&exe, &args, &files);
+                novawin_common::launch::open_files_with(&exe, &args, &files);
             }
             dropopen::Plan::Folders => files.iter().filter(|f| std::path::Path::new(f).is_dir()).for_each(|f| activate::open(&wide(f))),
             dropopen::Plan::Nothing => {}
@@ -259,7 +259,7 @@ mod tests {
     #[test]
     fn a_dropped_shortcut_keeps_its_app_id() {
         use windows::{core::GUID, Win32::{Foundation::PROPERTYKEY, System::Com::StructuredStorage::PROPVARIANT, UI::Shell::PropertiesSystem::IPropertyStore}};
-        let dir = std::env::temp_dir().join(format!("winrust-pin-id-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("novawin-pin-id-{}", std::process::id()));
         std::fs::create_dir(&dir).unwrap();
         unsafe {
             CoInitializeEx(None, COINIT_APARTMENTTHREADED).ok().unwrap();

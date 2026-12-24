@@ -27,7 +27,7 @@ The file manager, Recycle Bin and desktop. `main.rs` wires modules, re-exports s
 | `main.rs` | module declarations, re-exports and `fn main()`. |
 | `main_helpers.rs` | `namespace_target`, `bin_wanted`, `focus_is_text_input`, `toggle_fullscreen`. |
 | `main_tests.rs` | unit tests moved out of `main.rs`. |
-| `menu/` | WinRust menu drawing on top of native, keyboard-accessible popup menus. |
+| `menu/` | NovaWin menu drawing on top of native, keyboard-accessible popup menus. |
 | `menus/` | the context menus and "open terminal here". |
 | `navigate/` | going to folders, the address bar, tabs and drive names. |
 | `newfile/` | "New" submenu: registry ShellNew file types with their icons, plus "Shortcut…" (`shortcut.rs`, #1888) and "New file type…". |

@@ -11,7 +11,7 @@ use windows_sys::Win32::{
     Foundation::HWND,
     UI::{Shell::ShellExecuteW, WindowsAndMessaging::{CreatePopupMenu, HMENU, SW_SHOWNORMAL}},
 };
-use winrust_common::{t, tf};
+use novawin_common::{t, tf};
 use crate::{menu, w, warn};
 
 pub const MENU_SHARE_BASE: u32 = 0x9100;

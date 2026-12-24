@@ -1,10 +1,10 @@
 #![windows_subsystem = "windows"]
 #![allow(unsafe_op_in_unsafe_fn)]
-//! WinRust Shortcuts: one window to view and change the shortcuts of every installed WinRust tool.
-//! Follows the shared WinRust style and language live; changes are written to %APPDATA%\WinRust\shortcuts.txt and
-//! broadcast (`WinRustShortcutsChanged`) so every running tool picks them up without a restart.
+//! NovaWin Shortcuts: one window to view and change the shortcuts of every installed NovaWin tool.
+//! Follows the shared NovaWin style and language live; changes are written to %APPDATA%\NovaWin\shortcuts.txt and
+//! broadcast (`NovaWinShortcutsChanged`) so every running tool picks them up without a restart.
 #[macro_use]
-extern crate winrust_common;
+extern crate novawin_common;
 
 mod paint;
 mod state;
@@ -28,9 +28,9 @@ use windows_sys::Win32::{
         WindowsAndMessaging::*,
     },
 };
-use winrust_common::shortcuts::{self as sc, Tool, TOOLS};
+use novawin_common::shortcuts::{self as sc, Tool, TOOLS};
 
-const CLASS: &str = "WinRustShortcuts";
+const CLASS: &str = "NovaWinShortcuts";
 
 thread_local! { pub(crate) static APP: RefCell<App> = RefCell::new(App::default()); }
 
@@ -56,7 +56,7 @@ fn focus_existing(arg: &str) -> bool {
 }
 
 fn main() {
-    let arg = winrust_common::launch::args().nth(1).unwrap_or_default();
+    let arg = novawin_common::launch::args().nth(1).unwrap_or_default();
     if focus_existing(&arg) {
         return;
     }
@@ -92,7 +92,7 @@ fn main() {
             ..zeroed()
         };
         RegisterClassW(&wc);
-        let title = wide(t!("Горячие клавиши WinRust", "WinRust Shortcuts", ja: "WinRust ショートカット", pt: "Atalhos da WinRust", zh: "WinRust 快捷键设置", es: "Atajos de WinRust", tw: "WinRust 快速鍵", uk: "Гарячі клавіші WinRust"));
+        let title = wide(t!("Горячие клавиши NovaWin", "NovaWin Shortcuts", ja: "NovaWin ショートカット", pt: "Atalhos da NovaWin", zh: "NovaWin 快捷键设置", es: "Atajos de NovaWin", tw: "NovaWin 快速鍵", uk: "Гарячі клавіші NovaWin"));
         let hwnd = CreateWindowExW(
             0,
             cls.as_ptr(),
@@ -116,11 +116,11 @@ fn main() {
             }
             sc::allow_broadcast(hwnd as _);
             ChangeWindowMessageFilterEx(hwnd, WM_COPYDATA, MSGFLT_ALLOW, null_mut());
-            ChangeWindowMessageFilterEx(hwnd, winrust_common::style::msg(), MSGFLT_ALLOW, null_mut());
+            ChangeWindowMessageFilterEx(hwnd, novawin_common::style::msg(), MSGFLT_ALLOW, null_mut());
             frame(hwnd);
         }
         let mut m: MSG = zeroed();
-        while winrust_common::msg::next(&mut m) {
+        while novawin_common::msg::next(&mut m) {
             let translate = match m.message {
                 WM_KEYDOWN => APP.with_borrow(|a| state::should_translate_key(a, false)),
                 WM_SYSKEYDOWN => APP.with_borrow(|a| state::should_translate_key(a, true)),

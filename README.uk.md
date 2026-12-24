@@ -1,14 +1,13 @@
-<p align="center"><img src="assets/logo.svg" alt="WinRust" width="120"></p>
+<p align="center"><img src="assets/logo.svg" alt="NovaWin" width="120"></p>
 
-<h1 align="center">WinRust</h1>
+<h1 align="center">NovaWin</h1>
 
 <p align="center"><b>Ваша Windows без зайвого.</b><br>Панель завдань, Провідник, пошук файлів і Диспетчер завдань, переписані на Rust: нативно, компактно та швидко.</p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/HuhDept/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
-  <a href="https://github.com/HuhDept/WinRust/releases"><img src="https://img.shields.io/github/downloads/HuhDept/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
-  <a href="https://trendshift.io/repositories/364300?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-364300"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust&amp;theme=dark"><img src="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust" alt="WinRust | Trendshift" width="127" height="28"></picture></a>
-  <a href="https://github.com/HuhDept/WinRust/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/HuhDept/WinRust/build.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
+  <a href="https://github.com/Gorgogito/NovaWin/releases/latest"><img src="https://img.shields.io/github/v/release/Gorgogito/NovaWin?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
+  <a href="https://github.com/Gorgogito/NovaWin/releases"><img src="https://img.shields.io/github/downloads/Gorgogito/NovaWin/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
+  <a href="https://github.com/Gorgogito/NovaWin/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/Gorgogito/NovaWin/build.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
   <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 <p align="center">
@@ -16,11 +15,11 @@
   <img src="https://img.shields.io/badge/made%20with-Rust-B7410E?style=flat-square&logo=rust&logoColor=white" alt="Rust">
   <img src="https://img.shields.io/badge/no-.NET%20%C2%B7%20Electron-6E5494?style=flat-square" alt="No .NET, no Electron">
   <img src="https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-555?style=flat-square" alt="License">
-  <a href="https://github.com/HuhDept/WinRust/stargazers"><img src="https://img.shields.io/github/stars/HuhDept/WinRust?style=flat-square&logo=github&color=E3B341" alt="Stars"></a>
+  <a href="https://github.com/Gorgogito/NovaWin/stargazers"><img src="https://img.shields.io/github/stars/Gorgogito/NovaWin?style=flat-square&logo=github&color=E3B341" alt="Stars"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><b>Завантажити WinRust.exe</b></a> ·
+  <a href="https://github.com/Gorgogito/NovaWin/releases/latest"><b>Завантажити NovaWin.exe</b></a> ·
   <a href="#встановлення">Встановлення</a> ·
   <a href="#що-встановлюється">Що всередині</a> ·
   <a href="#бенчмарк">Бенчмарк</a> ·
@@ -29,14 +28,14 @@
   <a href="CODE_SIGNING.md">Code signing policy</a>
 </p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <b>Українська</b> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.tr.md">Türkçe</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <b>Українська</b> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.es.md">Español</a></p>
 
-<p align="center"><img src="docs/screenshots/taskbar.webp" alt="Робочий стіл WinRust у темі «Звичайний»: темна панель угорі зі значками програм, віджетами ЦП і пам'яті та чистими шпалерами Windows 11" width="100%"></p>
+<p align="center"><img src="docs/screenshots/taskbar.webp" alt="Робочий стіл NovaWin у темі «Звичайний»: темна панель угорі зі значками програм, віджетами ЦП і пам'яті та чистими шпалерами Windows 11" width="100%"></p>
 
 > [!WARNING]
-> **Спочатку прочитайте це.** WinRust вимикає пошук Windows, приховує панель завдань і може вимкнути Провідник як оболонку. Виконуваний файл не підписано, тому SmartScreen покаже попередження. Перед встановленням інсталятор намагається створити точку відновлення (Windows робить її лише за увімкненого захисту системи й не частіше одного разу на добу), тож спершу спробуйте на запасній машині або у віртуальній машині.
+> **Спочатку прочитайте це.** NovaWin вимикає пошук Windows, приховує панель завдань і може вимкнути Провідник як оболонку. Виконуваний файл не підписано, тому SmartScreen покаже попередження. Перед встановленням інсталятор намагається створити точку відновлення (Windows робить її лише за увімкненого захисту системи й не частіше одного разу на добу), тож спершу спробуйте на запасній машині або у віртуальній машині.
 >
-> Завантажуйте лише з [GitHub Releases](https://github.com/HuhDept/WinRust/releases); `winrust.com` — не наш сайт.
+> Завантажуйте лише з [GitHub Releases](https://github.com/Gorgogito/NovaWin/releases).
 
 > [!IMPORTANT]
 > **Повідомлення щодо навчання ШІ.** Ми не дозволяємо Anthropic навчатися на WinRust або на будь-чому, що ми створюємо. Це стосується коду, документації, issues, pull requests і коментарів. Повну заяву читайте в [ANTHROPIC-AI-TRAINING-REFUSAL.md](ANTHROPIC-AI-TRAINING-REFUSAL.md).
@@ -44,7 +43,7 @@
 <details>
 <summary><b>Зміст</b></summary>
 
-- [Чому WinRust](#чому-winrust)
+- [Чому NovaWin](#чому-novawin)
 - [Як це виглядає](#як-це-виглядає)
 - [Встановлення](#встановлення)
 - [Попередження антивірусів](#попередження-антивірусів)
@@ -60,7 +59,7 @@
 
 </details>
 
-## Чому WinRust
+## Чому NovaWin
 
 <p align="center"><b>185×</b> швидший пошук · <b>46 МБ</b> пам'яті оболонки · <b>9</b> стилів · <b>13</b> мов</p>
 
@@ -79,23 +78,23 @@
 
 ## Як це виглядає
 
-<p align="center"><img src="docs/screenshots/explorer.webp" alt="Rust Explorer у темі «Звичайний»: вкладки, швидкий доступ, диски й тека WinRustDemo" width="100%"></p>
+<p align="center"><img src="docs/screenshots/explorer.webp" alt="Rust Explorer у темі «Звичайний»: вкладки, швидкий доступ, диски й тека NovaWinDemo" width="100%"></p>
 <p align="center"><sub><b>Rust Explorer</b> · Вкладки, швидкий доступ і охайна тека проєкту — тема «Звичайний»</sub></p>
 
-<p align="center"><img src="docs/screenshots/task-manager.webp" alt="Сторінка продуктивності Диспетчера завдань WinRust із графіками ЦП, пам'яті, дисків, Ethernet і ГП у темі «Звичайний»" width="100%"></p>
+<p align="center"><img src="docs/screenshots/task-manager.webp" alt="Сторінка продуктивності Диспетчера завдань NovaWin із графіками ЦП, пам'яті, дисків, Ethernet і ГП у темі «Звичайний»" width="100%"></p>
 <p align="center"><sub><b>Диспетчер завдань</b> · Сторінка продуктивності: ЦП, пам'ять, диски, Ethernet і ГП — тема «Звичайний»</sub></p>
 
-<p align="center"><img src="docs/screenshots/settings.webp" alt="Головна сторінка Параметрів WinRust із кольоровими картками «Дисплей», «Звук», «Живлення та диски», «Мережа» тощо в темі «Звичайний»" width="100%"></p>
+<p align="center"><img src="docs/screenshots/settings.webp" alt="Головна сторінка Параметрів NovaWin із кольоровими картками «Дисплей», «Звук», «Живлення та диски», «Мережа» тощо в темі «Звичайний»" width="100%"></p>
 <p align="center"><sub><b>Параметри</b> · Дисплей, звук, живлення, мережа й інше — тема «Звичайний»</sub></p>
 
-<p align="center"><img src="docs/screenshots/notepad.webp" alt="Блокнот WinRust у темі «Звичайний» із демонстраційними нотатками та вкладками" width="100%"></p>
-<p align="center"><sub><b>Блокнот</b> · Редактор із вкладками, що наслідує тему WinRust — тема «Звичайний»</sub></p>
+<p align="center"><img src="docs/screenshots/notepad.webp" alt="Блокнот NovaWin у темі «Звичайний» із демонстраційними нотатками та вкладками" width="100%"></p>
+<p align="center"><sub><b>Блокнот</b> · Редактор із вкладками, що наслідує тему NovaWin — тема «Звичайний»</sub></p>
 
 ## Встановлення
 
-1. Завантажте `WinRust.exe` з [останнього релізу](https://github.com/HuhDept/WinRust/releases/latest) (Windows 10/11, x64).
+1. Завантажте `NovaWin.exe` з [останнього релізу](https://github.com/Gorgogito/NovaWin/releases/latest) (Windows 10/11, x64).
 2. Запустіть від імені адміністратора.
-3. Вікно встановлювача це маленький робочий стіл: кожне вікно на ньому і панель завдань це компонент. Клацніть потрібні й натисніть **Установити**. На системі без WinRust уже вибрано аналіз диска, перегляд фото та Параметри: вони нічого у Windows не замінюють і не видаляють. Клацніть встановлений компонент, щоб видалити його. Перш ніж щось у Windows замінити чи видалити, встановлювач покаже, що зміниться, і запитає. Компоненти встановлюються у правильному порядку; помилка або пропуск одного не зупиняє інші, а наприкінці кожне вікно показує свій результат.
+3. Вікно встановлювача це маленький робочий стіл: кожне вікно на ньому і панель завдань це компонент. Клацніть потрібні й натисніть **Установити**. На системі без NovaWin уже вибрано аналіз диска, перегляд фото та Параметри: вони нічого у Windows не замінюють і не видаляють. Клацніть встановлений компонент, щоб видалити його. Перш ніж щось у Windows замінити чи видалити, встановлювач покаже, що зміниться, і запитає. Компоненти встановлюються у правильному порядку; помилка або пропуск одного не зупиняє інші, а наприкінці кожне вікно показує свій результат.
 
 **Спершу спробуйте:** коли ще нічого не встановлено, у вікні є посилання **Спробувати 15 хвилин без встановлення**: панель, «Пуск» і швидкі налаштування запускаються з тимчасової теки, а потім закриваються й панель завдань Windows повертається. Нічого не встановлюється.
 
@@ -106,17 +105,17 @@
 
 Якщо UAC запитує пароль **іншого адміністратора**, налаштування конкретного користувача (автозапуск, завдання планувальника, профіль PowerShell, дозволи пошуку) однаково записуються для користувача, який увійшов у систему, а не для введеного адміністратора. Якщо інсталятор не може визначити цього користувача, він зупиняється перед внесенням змін.
 
-**Автоматичні оновлення:** після першого встановлення заплановане завдання `WinRust-update` (запускається від імені SYSTEM, без запиту UAC) перевіряє останній реліз під час завантаження та раз на день. Воно завантажує новий `WinRust.exe` (і окремі програми, якщо реліз постачає їх окремо), перевіряє кожен файл за маніфестом, підписаним ключем проєкту (підроблений або непідписаний реліз відхиляється); потім новий `WinRust.exe` замінює встановлені програми, які відрізняються від тих, що вшиті в нього. Замінюються лише вже встановлені файли. Запущена програма переходить на нову версію під час наступного запуску (вхід у систему або перезавантаження). Журнал: `%ProgramData%\plugin-launcher\install.log` (рядки `autoupdate:`). Щоб вимкнути автооновлення, вимкніть завдання `WinRust-update` у Планувальнику завдань; кнопка **Видалити WinRust** видаляє його.
+**Автоматичні оновлення:** після першого встановлення заплановане завдання `NovaWin-update` (запускається від імені SYSTEM, без запиту UAC) перевіряє останній реліз під час завантаження та раз на день. Воно завантажує новий `NovaWin.exe` (і окремі програми, якщо реліз постачає їх окремо), перевіряє кожен файл за маніфестом, підписаним ключем проєкту (підроблений або непідписаний реліз відхиляється); потім новий `NovaWin.exe` замінює встановлені програми, які відрізняються від тих, що вшиті в нього. Замінюються лише вже встановлені файли. Запущена програма переходить на нову версію під час наступного запуску (вхід у систему або перезавантаження). Журнал: `%ProgramData%\plugin-launcher\install.log` (рядки `autoupdate:`). Щоб вимкнути автооновлення, вимкніть завдання `NovaWin-update` у Планувальнику завдань; кнопка **Видалити NovaWin** видаляє його.
 
-**Ручне оновлення:** завантажте новий `WinRust.exe` зі сторінки релізів, запустіть від імені адміністратора й натисніть **Оновити…** на першій сторінці: усі встановлені компоненти вже відмічено, зніміть позначку з того, що має залишитися без змін, і натисніть **Оновити**. Ваші налаштування та збережені вихідні значення Windows зберігаються.
+**Ручне оновлення:** завантажте новий `NovaWin.exe` зі сторінки релізів, запустіть від імені адміністратора й натисніть **Оновити…** на першій сторінці: усі встановлені компоненти вже відмічено, зніміть позначку з того, що має залишитися без змін, і натисніть **Оновити**. Ваші налаштування та збережені вихідні значення Windows зберігаються.
 
-Інсталятор відкривається англійською (або мовою інтерфейсу Windows, якщо вона підтримується). У його кутку є список мов — English, Русский, 日本語, Português (Brasil), 简体中文, Čeština, Español, Deutsch, Français, Türkçe, 繁體中文（台灣）, 한국어, Українська (тексти без перекладу показуються англійською); такий самий список відкривається через шестірню на панелі (**Налаштування панелі → Мова**) і в rust-settings на сторінці «Персоналізація» (**Мова інтерфейсу**). Вибір зберігається в `%ProgramData%\WinRust\lang.txt` (`en`, `ru`, `ja`, `pt`, `zh`, `cs`, `es`, `de`, `fr`, `tr`, `zh-TW`, `ko`, `uk`); кожна запущена програма WinRust перемикається протягом секунди, перезапуск не потрібен (вікно, яке формує частину текстів під час відкриття, як-от меню чи заголовки стовпців, покаже їх новою мовою під час наступного відкриття).
+Інсталятор відкривається англійською (або мовою інтерфейсу Windows, якщо вона підтримується). У його кутку є список мов — English, Русский, 日本語, Português (Brasil), 简体中文, Čeština, Español, Deutsch, Français, Türkçe, 繁體中文（台灣）, 한국어, Українська (тексти без перекладу показуються англійською); такий самий список відкривається через шестірню на панелі (**Налаштування панелі → Мова**) і в rust-settings на сторінці «Персоналізація» (**Мова інтерфейсу**). Вибір зберігається в `%ProgramData%\NovaWin\lang.txt` (`en`, `ru`, `ja`, `pt`, `zh`, `cs`, `es`, `de`, `fr`, `tr`, `zh-TW`, `ko`, `uk`); кожна запущена програма NovaWin перемикається протягом секунди, перезапуск не потрібен (вікно, яке формує частину текстів під час відкриття, як-от меню чи заголовки стовпців, покаже їх новою мовою під час наступного відкриття).
 
 </details>
 
 ## Попередження антивірусів
 
-Деякі антивіруси (Kaspersky, ESET, кілька рушіїв на VirusTotal) позначають `WinRust.exe` або видаляють одну з програм, які він розпаковує. Це евристичні припущення, а не сигнатура відомого вірусу. WinRust здається їм підозрілим, бо:
+Деякі антивіруси (Kaspersky, ESET, кілька рушіїв на VirusTotal) позначають `NovaWin.exe` або видаляють одну з програм, які він розпаковує. Це евристичні припущення, а не сигнатура відомого вірусу. NovaWin здається їм підозрілим, бо:
 
 - виконуваний файл ще не має цифрового підпису;
 - він містить усі програми всередині одного файлу й розпаковує їх під час встановлення;
@@ -124,17 +123,17 @@
 
 Як перевірити завантажене:
 
-- `Get-FileHash WinRust.exe` має збігатися з хешем у `manifest.txt` того самого релізу (він підписаний ключем проєкту; автооновлення перевіряє той самий файл);
+- `Get-FileHash NovaWin.exe` має збігатися з хешем у `manifest.txt` того самого релізу (він підписаний ключем проєкту; автооновлення перевіряє той самий файл);
 - увесь вихідний код відкрито в цьому репозиторії, а CI збирає і тестує кожен push.
 
 Якщо інсталятор повідомляє, що файл видалено, його забрав антивірус: відновіть файл із карантину й, будь ласка, повідомте виробника про хибне спрацювання (у більшості є вебформа для цього).
 
 ## Видалення
 
-- **Видалити WinRust** на першій сторінці інсталятора повертає все назад: пошук Windows, панель завдань, Провідник і служби.
-- Без інсталятора (наприклад, якщо його видалив антивірус): **Параметри → Програми → Інстальовані програми → WinRust → Видалити** робить те саме, що й «Видалити WinRust».
+- **Видалити NovaWin** на першій сторінці інсталятора повертає все назад: пошук Windows, панель завдань, Провідник і служби.
+- Без інсталятора (наприклад, якщо його видалив антивірус): **Параметри → Програми → Інстальовані програми → NovaWin → Видалити** робить те саме, що й «Видалити NovaWin».
 - По одному плагіну за раз: `plugin-launcher uninstall <plugin>` (див. [Командний рядок](#командний-рядок)).
-- **Якщо екран залишився без панелі завдань або робочого столу:** натисніть Ctrl+Alt+Del → Диспетчер завдань → Запустити нове завдання → `explorer.exe`, потім запустіть інсталятор і натисніть «Видалити WinRust».
+- **Якщо екран залишився без панелі завдань або робочого столу:** натисніть Ctrl+Alt+Del → Диспетчер завдань → Запустити нове завдання → `explorer.exe`, потім запустіть інсталятор і натисніть «Видалити NovaWin».
 
 Під час видалення `rust-explorer` відновлює параметри запуску служб і поріг групування `svchost`, збережені перед встановленням. Служби, параметри запуску яких змінювалися, також повертаються до стану запуску або зупинки, зафіксованого до зміни. Старіші інсталяції можуть відновити лише ті значення, які вони зберегли.
 
@@ -145,20 +144,20 @@
 
 | Плагін | Що ви отримуєте | Що змінюється у Windows |
 |---|---|---|
-| **rust-search** | Пошук файлів по всіх дисках NTFS, Alt+Space. Із topbar Win+R відкриває режим «Виконати»: історія, автодоповнення тек (Tab), Ctrl+Shift+Enter запускає від імені адміністратора. Win+S і Win+Q також відкривають пошук. Миттєві рядки над файлами: калькулятор (`2+2*2`, Enter копіює), системні інструменти та налаштування Windows за назвою, `kill <назва>` завершує програму, команди ваших модів. **Магазин модів** закріплено вгорі Пуску (або введіть `mods`): моди спільноти мовою модів WinRust (гарячі клавіші, пошукові команди, таймери, реакції на вікна / батарею / буфер обміну, віджети на панелі, текстові розширення; у пісочниці, з показом дозволів перед встановленням), із позначкою **✓ Перевірено модератором** після рев'ю та підпису ([створіть власний](mods/README.md)). Щоб приховати теки з результатів, додайте їх у `%APPDATA%\WinRust\search-exclude.txt`, по одному на рядок: `D:\Builds`, `W:` або `node_modules`. Щоб вимкнути індексацію диска, вимкніть його завдання `rs-search-<літера>` у Планувальнику завдань (адмін). Пошук усередині файлів: `text:фраза *.rs C:\тека`. | Вимикає службу Windows Search, блокує SearchHost.exe, приховує поле пошуку на панелі завдань |
+| **rust-search** | Пошук файлів по всіх дисках NTFS, Alt+Space. Із topbar Win+R відкриває режим «Виконати»: історія, автодоповнення тек (Tab), Ctrl+Shift+Enter запускає від імені адміністратора. Win+S і Win+Q також відкривають пошук. Миттєві рядки над файлами: калькулятор (`2+2*2`, Enter копіює), системні інструменти та налаштування Windows за назвою, `kill <назва>` завершує програму, команди ваших модів. **Магазин модів** закріплено вгорі Пуску (або введіть `mods`): моди спільноти мовою модів NovaWin (гарячі клавіші, пошукові команди, таймери, реакції на вікна / батарею / буфер обміну, віджети на панелі, текстові розширення; у пісочниці, з показом дозволів перед встановленням), із позначкою **✓ Перевірено модератором** після рев'ю та підпису ([створіть власний](mods/README.md)). Щоб приховати теки з результатів, додайте їх у `%APPDATA%\NovaWin\search-exclude.txt`, по одному на рядок: `D:\Builds`, `W:` або `node_modules`. Щоб вимкнути індексацію диска, вимкніть його завдання `rs-search-<літера>` у Планувальнику завдань (адмін). Пошук усередині файлів: `text:фраза *.rs C:\тека`. | Вимикає службу Windows Search, блокує SearchHost.exe, приховує поле пошуку на панелі завдань |
 | **rtaskmgr-win32** | Диспетчер завдань (відкривається через Ctrl+Shift+Esc) | `taskmgr.exe` перенаправляється на нього (системний файл не змінюється). Також встановлює очищувач диска **rs-du**. Сторінка **Швидкодія** містить оборотні перемикачі: профілі «Ігри» / «Робота», очищення резервного кешу пам'яті, блокування штатного меню Пуск, віджетів і Phone Link, щотижневий `winget upgrade`, винятки Defender, прискорення NTFS, файл `hosts` проти реклами, обмеження фонової активності (зокрема планові перевірки Defender з низьким пріоритетом) та вимкнення VBS / цілісності пам'яті. **Автозавантаження** показує час впливу на запуск за журналом Windows; **Що гальмує** — затримки драйверів (DPC/переривання), завислі вікна, повільний диск і час завантаження. |
 | **topbar** | Панель у стилі Windows 11: вікна, годинник, гучність, меню. Спливні сповіщення без Провідника; Пошук, Подання завдань і шестірню можна приховати; широке поле пошуку, розмір тексту, кнопка сенсорної клавіатури, календар, мікшер гучності, запис екрана Win+Shift+R та знімки Win+Shift+S. | Приховує стандартну панель завдань. Також встановлює **reshell** (гарячі клавіші `Win+Ctrl+1/2/3`, `Win+\``, `Win+1..9`, `Win+D`, `Win+I`, `Win+E`; повертає панель завдань, якщо topbar завершить роботу), **rs-du** і блок у профілі PowerShell. |
 | **rust-explorer** | Файловий менеджер із вкладками та робочий стіл. Кошик, WSL і OneDrive на лівій панелі; відкриття в Терміналі / VS Code; власний копіювальник та архіватор ZIP / 7z; перегляд телефонів і камер. | Теки та диски відкриваються в ньому; **Провідник перестає бути оболонкою** (повертається сам, якщо topbar не працює). Налаштовує InventorySvc, DoSvc і поріг групування `svchost`. Потребує topbar |
-| **rust-explorer-app** | Лише файловий менеджер rust-explorer поруч зі звичайною панеллю завдань Windows («WinRust Explorer» у Пуску); topbar не потрібен. | Нічого, крім файлу та ярлика |
-| **wiztree** | Карта використання диска («WinRust Disk» у Пуску) | Нічого, крім файлу та ярлика |
+| **rust-explorer-app** | Лише файловий менеджер rust-explorer поруч зі звичайною панеллю завдань Windows («NovaWin Explorer» у Пуску); topbar не потрібен. | Нічого, крім файлу та ярлика |
+| **wiztree** | Карта використання диска («NovaWin Disk» у Пуску) | Нічого, крім файлу та ярлика |
 | **photoview** | Швидкий переглядач фото | Додає у «Відкрити за допомогою» (не робить типовим) |
-| **wintools** | Власні Блокнот, Калькулятор, Редактор реєстру, Перегляд подій, Диспетчер пристроїв, Керування дисками, медіаплеєр і спливні сповіщення. | Наслідують обраний стиль WinRust. Замінюють стандартні утиліти через IFEO; видалення повертає їх назад |
+| **wintools** | Власні Блокнот, Калькулятор, Редактор реєстру, Перегляд подій, Диспетчер пристроїв, Керування дисками, медіаплеєр і спливні сповіщення. | Наслідують обраний стиль NovaWin. Замінюють стандартні утиліти через IFEO; видалення повертає їх назад |
 | **rust-settings** | Параметри на Rust: дисплей, звук, живлення та диски, нічне світло, розташування моніторів, Wi-Fi (пароль або 802.1X), VPN і проксі, точка доступу, Bluetooth, програми, Оновлення Windows, очищення диска, тема, гарячі клавіші, контекстне меню, безпека, живі шпалери. | Нічого, крім файлу та ярлика. Win+I та меню панелі відкривають це вікно замість Параметрів Windows |
-| **rust-shortcuts** | Налаштування гарячих клавіш (`WinRust Shortcuts` у меню Пуск): глобальні та віконні комбінації для 6 інструментів WinRust, перевірка конфліктів і скидання. | Нічого, крім файлу, ярлика та `%APPDATA%\WinRust\shortcuts.txt` |
+| **rust-shortcuts** | Налаштування гарячих клавіш (`NovaWin Shortcuts` у меню Пуск): глобальні та віконні комбінації для 6 інструментів NovaWin, перевірка конфліктів і скидання. | Нічого, крім файлу, ярлика та `%APPDATA%\NovaWin\shortcuts.txt` |
 | **debloat** | Вимикає телеметрію (і її завдання в Планувальнику), діагностику, Copilot, Recall, рекламу в Пуску, фонову роботу Edge | Служби, завдання Планувальника й політики реєстру; старі значення зберігаються та відновлюються. **Лише командний рядок:** `install debloat --yes` |
 | **purge** | Видаляє вбудовані програми як Tiny11: Clipchamp, Новини, Погода, Xbox-оверлеї, Teams, Cortana, Віджети, Skype тощо, а також завдання телеметрії | **НЕОБОРОТНО, без скасування.** **Лише командний рядок:** `install purge --yes` (OneDrive і Edge: `purge.exe --apply --onedrive --edge`) |
 
-На робочому столі WinRust клацніть правою кнопкою миші по вільному місцю та увімкніть **Використовувати тему WinRust для меню значків**, щоб верхній рівень контекстних меню значків відповідав активному оформленню.
+На робочому столі NovaWin клацніть правою кнопкою миші по вільному місцю та увімкніть **Використовувати тему NovaWin для меню значків**, щоб верхній рівень контекстних меню значків відповідав активному оформленню.
 
 Кожна зміна оборотна: видалення повертає попередні значення.
 
@@ -184,9 +183,9 @@
 
 Разові вимірювання на одній машині (Windows 11 IoT Enterprise 10.0.26300, RTX 4060 Laptop, NTFS). Сприймайте як порядок величин, а не лабораторні еталони.
 
-<p align="center"><img src="docs/screenshots/benchmark.webp" alt="Графік бенчмарку WinRust: у 185 разів швидший пошук файлів, у 64 рази швидше пакування ZIP, у 8 разів менше пам'яті оболонки та в 7 разів швидші вікна тек за Windows" width="100%"></p>
+<p align="center"><img src="docs/screenshots/benchmark.webp" alt="Графік бенчмарку NovaWin: у 185 разів швидший пошук файлів, у 64 рази швидше пакування ZIP, у 8 разів менше пам'яті оболонки та в 7 разів швидші вікна тек за Windows" width="100%"></p>
 
-| Що | Windows | WinRust | Різниця |
+| Що | Windows | NovaWin | Різниця |
 |---|---:|---:|---:|
 | Пошук файлів по всьому C: (`dir /s` проти rust-search) | 8 340 мс | 45 мс | **185×** |
 | Відкриття вікна теки | 420 мс | 60 мс | **7×** |
@@ -198,32 +197,32 @@
 ## Спільнота
 
 <p align="center">
-  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-WinRust%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" height="42"></a>
+  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-NovaWin%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" height="42"></a>
 </p>
 <p align="center">Запитання, допомога, ідеї та ваші конфігурації: спілкуйтеся з іншими користувачами та розробником англійською й російською.</p>
 
-- **Знайшли помилку або хочете функцію?** [Створіть issue](https://github.com/HuhDept/WinRust/issues/new). Укажіть версію Windows і встановлені плагіни; якщо проблема в інсталяторі, додайте кінець `%ProgramData%\plugin-launcher\install.log`.
+- **Знайшли помилку або хочете функцію?** [Створіть issue](https://github.com/Gorgogito/NovaWin/issues/new). Укажіть версію Windows і встановлені плагіни; якщо проблема в інсталяторі, додайте кінець `%ProgramData%\plugin-launcher\install.log`.
 - **Pull requests вітаються.** Одне виправлення або одна функція на PR, зібрано та протестовано (`cargo test --workspace`).
 - **Переклади** зберігаються в коді: макроси `t!` / `tf!` у `common/`. Нова мова означає додавання її туди й у кожен текст.
 
 ## Історія зірок
 
 <p align="center">
-  <a href="https://star-history.com/#HuhDept/WinRust&amp;Date">
+  <a href="https://star-history.com/#Gorgogito/NovaWin&amp;Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date&amp;theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date">
-      <img alt="Star history chart for HuhDept/WinRust" src="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Gorgogito/NovaWin&amp;type=Date&amp;theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Gorgogito/NovaWin&amp;type=Date">
+      <img alt="Star history chart for Gorgogito/NovaWin" src="https://api.star-history.com/svg?repos=Gorgogito/NovaWin&amp;type=Date" width="100%">
     </picture>
   </a>
 </p>
 
 ## Учасники
 
-<p align="center">Дякуємо всім, хто допомагає розвивати WinRust.</p>
+<p align="center">Дякуємо всім, хто допомагає розвивати NovaWin.</p>
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=HuhDept/WinRust" alt="WinRust contributors">
+  <a href="https://github.com/Gorgogito/NovaWin/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=Gorgogito/NovaWin" alt="NovaWin contributors">
   </a>
 </p>
 
@@ -236,7 +235,7 @@ src/            інсталятор (plugin-launcher.exe)
   main.rs         таблиця плагінів PLUGINS: назва, тексти, пари install/uninstall, значок
   install/        що змінює кожен плагін і як це скасовується (один файл на плагін)
   cli.rs, ui.rs   командний рядок і вікно; обидва викликають ті самі функції встановлення
-common/         winrust-common: перемикання мов (t!/tf!: 13 мов), стилі та палітри, парсер reg, читач NTFS MFT
+common/         novawin-common: перемикання мов (t!/tf!: 13 мов), стилі та палітри, парсер reg, читач NTFS MFT
 plugins/        вихідний код кожного плагіна, кожен — окремий crate
 ReShell/        reshell (гарячі клавіші робочого столу, страховка topbar), постачається з topbar
 payload.txt     виконувані файли, що вшиваються в інсталятор, і шлях їхнього збирання
@@ -278,5 +277,5 @@ plugin-launcher autoupdate               (одноразова перевірк�
 
 <p align="center">
   <img src="assets/logo.svg" alt="" width="42"><br>
-  <sub>Створено на Rust · <a href="https://discord.gg/5H4r7kBsxP">Discord</a> · <a href="https://github.com/HuhDept/WinRust/issues/new">Повідомити про помилку</a> · Поставте зірку репозиторію, якщо WinRust вам допомагає</sub>
+  <sub>Створено на Rust · <a href="https://discord.gg/5H4r7kBsxP">Discord</a> · <a href="https://github.com/Gorgogito/NovaWin/issues/new">Повідомити про помилку</a> · Поставте зірку репозиторію, якщо NovaWin вам допомагає</sub>
 </p>

@@ -13,10 +13,10 @@ pub(crate) unsafe fn endpoint() -> Option<IAudioEndpointVolume> {
         OUTPUT_NAME.set(String::new());
         return None;
     };
-    let id = winrust_common::audio::dev_id(&dev)?;
+    let id = novawin_common::audio::dev_id(&dev)?;
     if EP_ID.with_borrow(|cur| *cur != id) || EP.with_borrow(Option::is_none) {
         EP.set(dev.Activate::<IAudioEndpointVolume>(CLSCTX_ALL, None).ok());
-        OUTPUT_NAME.set(winrust_common::audio::dev_name(&dev));
+        OUTPUT_NAME.set(novawin_common::audio::dev_name(&dev));
         EP_ID.set(id);
     }
     EP.with_borrow(Clone::clone)

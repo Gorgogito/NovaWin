@@ -2,7 +2,7 @@
 
 use super::*;
 use std::{io::{ErrorKind, Write}, path::{Path, PathBuf}};
-use winrust_common::wallpaper;
+use novawin_common::wallpaper;
 
 fn not_saved(e: impl std::fmt::Display) -> String {
     tf!("Не удалось сохранить картинку: {}", "Could not save the picture: {}", ja: "画像を保存できませんでした: {}", pt: "Não foi possível salvar a imagem: {}", zh: "无法保存图片：{}", es: "No se pudo guardar la imagen: {}", de: "Das Bild konnte nicht gespeichert werden: {}", fr: "Impossible d’enregistrer l’image : {}", tr: "Resim kaydedilemedi: {}", tw: "無法儲存圖片：{}", ko: "사진을 저장할 수 없습니다: {}", uk: "Не вдалося зберегти зображення: {}", e)
@@ -60,7 +60,7 @@ fn keep_and_set(dir: &Path, stem: &str, ext: &str, data: &[u8], set: impl FnOnce
 /// Keeps `data` in Pictures\Wallpapers and makes it the wallpaper.
 fn apply(stem: &str, ext: &str, data: &[u8]) -> Result<PathBuf, String> {
     let file = keep_and_set(&folder()?, stem, ext, data, wallpaper::set)?;
-    winrust_common::live_wallpaper::off();
+    novawin_common::live_wallpaper::off();
     Ok(file)
 }
 
@@ -131,7 +131,7 @@ mod tests {
         let b = solid_bmp([0x12, 0x34, 0x56]);
         assert_eq!((b.len(), &b[..2]), (54 + 8 * 8 * 3, &b"BM"[..]));
         assert_eq!(u32::from_le_bytes(b[2..6].try_into().unwrap()) as usize, b.len());
-        let file = std::env::temp_dir().join(format!("winrust-solid-{}.bmp", std::process::id()));
+        let file = std::env::temp_dir().join(format!("novawin-solid-{}.bmp", std::process::id()));
         std::fs::write(&file, &b).unwrap();
         // GDI reads it, as rust-explorer's desktop does
         unsafe {
@@ -149,7 +149,7 @@ mod tests {
     #[test]
     fn the_preview_of_a_solid_color_is_even() {
         use windows_sys::Win32::Graphics::GdiPlus::{GdiplusShutdown, GdiplusStartup, GdiplusStartupInput};
-        let file = std::env::temp_dir().join(format!("winrust-solid-preview-{}.bmp", std::process::id()));
+        let file = std::env::temp_dir().join(format!("novawin-solid-preview-{}.bmp", std::process::id()));
         std::fs::write(&file, solid_bmp([0x2F, 0x6F, 0xA8])).unwrap();
         unsafe {
             let (mut token, mut input): (usize, GdiplusStartupInput) = (0, std::mem::zeroed());
@@ -181,7 +181,7 @@ mod tests {
 
     #[test]
     fn a_refused_picture_leaves_no_file_and_an_older_one_stays() {
-        let dir = std::env::temp_dir().join(format!("winrust-wall-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("novawin-wall-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let files = || std::fs::read_dir(&dir).unwrap().count();

@@ -1,5 +1,5 @@
 //! Programs that live inside explorer.exe (Stardock Fences and its kind): with Explorer replaced they have nothing to attach to (#1749).
-use winrust_common::tf;
+use novawin_common::tf;
 
 /// How their names in the list of installed programs start, without the maker's.
 const GUESTS: [&str; 6] = ["Fences", "Start11", "StartAllBack", "StartIsBack", "ExplorerPatcher", "Open-Shell"];

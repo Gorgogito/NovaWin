@@ -161,7 +161,7 @@ impl App {
             unsafe {
                 ShowWindow(h, SW_RESTORE);
                 crate::single::ensure_on_screen(h);
-                winrust_common::fg::force(h as _);
+                novawin_common::fg::force(h as _);
             }
         }
         // up to 5 s old from the tray: fresh numbers right away

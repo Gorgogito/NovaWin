@@ -1,14 +1,13 @@
-<p align="center"><img src="assets/logo.svg" alt="WinRust" width="120"></p>
+<p align="center"><img src="assets/logo.svg" alt="NovaWin" width="120"></p>
 
-<h1 align="center">WinRust</h1>
+<h1 align="center">NovaWin</h1>
 
 <p align="center"><b>讓 Windows 更精簡，告別臃腫。</b><br>以 Rust 重寫工作列、檔案總管、檔案搜尋與工作管理員：原生、輕巧又快速。</p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/HuhDept/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
-  <a href="https://github.com/HuhDept/WinRust/releases"><img src="https://img.shields.io/github/downloads/HuhDept/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
-  <a href="https://trendshift.io/repositories/364300?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-364300"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust&amp;theme=dark"><img src="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust" alt="WinRust | Trendshift" width="127" height="28"></picture></a>
-  <a href="https://github.com/HuhDept/WinRust/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/HuhDept/WinRust/build.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
+  <a href="https://github.com/Gorgogito/NovaWin/releases/latest"><img src="https://img.shields.io/github/v/release/Gorgogito/NovaWin?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
+  <a href="https://github.com/Gorgogito/NovaWin/releases"><img src="https://img.shields.io/github/downloads/Gorgogito/NovaWin/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
+  <a href="https://github.com/Gorgogito/NovaWin/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/Gorgogito/NovaWin/build.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
   <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 <p align="center">
@@ -16,11 +15,11 @@
   <img src="https://img.shields.io/badge/made%20with-Rust-B7410E?style=flat-square&logo=rust&logoColor=white" alt="Rust">
   <img src="https://img.shields.io/badge/no-.NET%20%C2%B7%20Electron-6E5494?style=flat-square" alt="No .NET, no Electron">
   <img src="https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-555?style=flat-square" alt="License">
-  <a href="https://github.com/HuhDept/WinRust/stargazers"><img src="https://img.shields.io/github/stars/HuhDept/WinRust?style=flat-square&logo=github&color=E3B341" alt="Stars"></a>
+  <a href="https://github.com/Gorgogito/NovaWin/stargazers"><img src="https://img.shields.io/github/stars/Gorgogito/NovaWin?style=flat-square&logo=github&color=E3B341" alt="Stars"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><b>下載 WinRust.exe</b></a> ·
+  <a href="https://github.com/Gorgogito/NovaWin/releases/latest"><b>下載 NovaWin.exe</b></a> ·
   <a href="#安裝">安裝</a> ·
   <a href="#裝了些什麼">包含內容</a> ·
   <a href="#基準測試">基準測試</a> ·
@@ -29,19 +28,19 @@
   <a href="CODE_SIGNING.md">程式碼簽署政策</a>
 </p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">簡體中文</a> · <b>繁體中文（台灣）</b> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.tr.md">Türkçe</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">簡體中文</a> · <b>繁體中文（台灣）</b> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.es.md">Español</a></p>
 
-<p align="center"><img src="docs/screenshots/taskbar.webp" alt="正常主題下的 WinRust 桌面：頂端深色工作列、應用程式圖示、CPU 與記憶體小工具，以及清爽的 Windows 11 桌布" width="100%"></p>
+<p align="center"><img src="docs/screenshots/taskbar.webp" alt="正常主題下的 NovaWin 桌面：頂端深色工作列、應用程式圖示、CPU 與記憶體小工具，以及清爽的 Windows 11 桌布" width="100%"></p>
 
 > [!WARNING]
-> **請先讀這裡。** WinRust 會關閉 Windows 搜尋、隱藏工作列，也可以停用檔案總管外殼。exe 沒有程式碼簽名，SmartScreen 會顯示警告。安裝程式會先嘗試建立還原點（僅在開啟「系統保護」時有效，且 24 小時內最多一個），建議先在備用電腦或虛擬機器中測試。
+> **請先讀這裡。** NovaWin 會關閉 Windows 搜尋、隱藏工作列，也可以停用檔案總管外殼。exe 沒有程式碼簽名，SmartScreen 會顯示警告。安裝程式會先嘗試建立還原點（僅在開啟「系統保護」時有效，且 24 小時內最多一個），建議先在備用電腦或虛擬機器中測試。
 >
-> 請只從 [GitHub Releases](https://github.com/HuhDept/WinRust/releases) 下載；`winrust.com` 與本專案無關。
+> 請只從 [GitHub Releases](https://github.com/Gorgogito/NovaWin/releases) 下載。
 
 <details>
 <summary><b>目錄</b></summary>
 
-- [為什麼選擇 WinRust](#為什麼選擇-winrust)
+- [為什麼選擇 NovaWin](#為什麼選擇-novawin)
 - [截圖](#截圖)
 - [安裝](#安裝)
 - [防毒軟體誤報](#防毒軟體誤報)
@@ -57,7 +56,7 @@
 
 </details>
 
-## 為什麼選擇 WinRust
+## 為什麼選擇 NovaWin
 
 <p align="center"><b>185×</b> 搜尋提速 · <b>46 MB</b> 外殼記憶體 · <b>9</b> 種樣式 · <b>13</b> 種語言</p>
 
@@ -76,21 +75,21 @@
 
 ## 截圖
 
-<p align="center"><img src="docs/screenshots/explorer.webp" alt="正常主題下的 Rust Explorer，顯示標籤頁、快速存取、磁碟和 WinRustDemo 資料夾" width="100%"></p>
+<p align="center"><img src="docs/screenshots/explorer.webp" alt="正常主題下的 Rust Explorer，顯示標籤頁、快速存取、磁碟和 NovaWinDemo 資料夾" width="100%"></p>
 <p align="center"><sub><b>Rust Explorer</b> · 標籤頁、快速存取和整潔的專案資料夾 — 正常主題</sub></p>
 
-<p align="center"><img src="docs/screenshots/task-manager.webp" alt="正常主題下的 WinRust 工作管理員效能頁面，顯示 CPU 圖表、記憶體、磁碟、乙太網和 GPU" width="100%"></p>
+<p align="center"><img src="docs/screenshots/task-manager.webp" alt="正常主題下的 NovaWin 工作管理員效能頁面，顯示 CPU 圖表、記憶體、磁碟、乙太網和 GPU" width="100%"></p>
 <p align="center"><sub><b>工作管理員</b> · 效能頁面：CPU、記憶體、磁碟、乙太網和 GPU — 正常主題</sub></p>
 
-<p align="center"><img src="docs/screenshots/settings.webp" alt="正常主題下的 WinRust 設定首頁，顯示、聲音、電源和儲存、網路等彩色卡片" width="100%"></p>
+<p align="center"><img src="docs/screenshots/settings.webp" alt="正常主題下的 NovaWin 設定首頁，顯示、聲音、電源和儲存、網路等彩色卡片" width="100%"></p>
 <p align="center"><sub><b>設定</b> · 顯示、聲音、電源、網路等一頁搞定 — 正常主題</sub></p>
 
-<p align="center"><img src="docs/screenshots/notepad.webp" alt="正常主題下的 WinRust 記事本，顯示示範筆記和標籤頁列" width="100%"></p>
-<p align="center"><sub><b>記事本</b> · 跟隨 WinRust 主題的標籤頁編輯器 — 正常主題</sub></p>
+<p align="center"><img src="docs/screenshots/notepad.webp" alt="正常主題下的 NovaWin 記事本，顯示示範筆記和標籤頁列" width="100%"></p>
+<p align="center"><sub><b>記事本</b> · 跟隨 NovaWin 主題的標籤頁編輯器 — 正常主題</sub></p>
 
 ## 安裝
 
-1. 從[最新版本](https://github.com/HuhDept/WinRust/releases/latest)下載 `WinRust.exe`（Windows 10/11，x64）。
+1. 從[最新版本](https://github.com/Gorgogito/NovaWin/releases/latest)下載 `NovaWin.exe`（Windows 10/11，x64）。
 2. 以系統管理員身分執行它。
 3. 選擇 **推薦**，再按一下 **安裝**：磁碟分析、相片檢視器和設定；不替換也不刪除 Windows 的任何東西。其他元件在 **自己選擇** 裡挑。分為四個區段：**外殼**（工作列和替換檔案總管）、**替換 Windows 程式**（搜尋、工作管理員、記事本、計算機等）、**不更改 Windows 的程式** 和 **Windows 清理**。勾選一開始與系統目前狀態一致：勾上想要的，取消勾選已安裝的元件即可移除。元件會按正確順序安裝；某個失敗或被跳過不會中斷其他元件，最後一頁列出每個元件的結果。
 
@@ -103,17 +102,17 @@ Windows 搜尋是可選項：在精簡過的 Windows 上（例如已移除 Windo
 
 如果 UAC 要求的是**另一個管理員**的密碼，那麼依使用者儲存的設定（啟動項、排程工作、PowerShell 設定檔、搜尋權限）仍然寫到目前登入的使用者名稱下，而不是你輸入密碼的管理員帳戶。安裝程式判斷不出目前使用者時，會在改動任何東西之前停下。
 
-**自動更新：** 首次安裝後，排程工作 `WinRust-update`（以 SYSTEM 執行，不彈 UAC）會在開機時和每天一次檢查最新版本。它下載新的 `WinRust.exe`（以及版本單獨附帶的程式），以專案金鑰簽署的清單逐一驗證檔案（遭竄改或未簽署的版本會被拒絕）；然後新的 `WinRust.exe` 會替換與其內建版本不同的已安裝程式。只替換已經安裝過的檔案。正在執行的程式會在下次啟動（重新登入或重新開機）時更新至新版本。日誌：`%ProgramData%\plugin-launcher\install.log`（`autoupdate:` 開頭的行）。若要停用，請在「工作排程器」裡停用 `WinRust-update` 任務；**全部移除**會刪除這個任務。
+**自動更新：** 首次安裝後，排程工作 `NovaWin-update`（以 SYSTEM 執行，不彈 UAC）會在開機時和每天一次檢查最新版本。它下載新的 `NovaWin.exe`（以及版本單獨附帶的程式），以專案金鑰簽署的清單逐一驗證檔案（遭竄改或未簽署的版本會被拒絕）；然後新的 `NovaWin.exe` 會替換與其內建版本不同的已安裝程式。只替換已經安裝過的檔案。正在執行的程式會在下次啟動（重新登入或重新開機）時更新至新版本。日誌：`%ProgramData%\plugin-launcher\install.log`（`autoupdate:` 開頭的行）。若要停用，請在「工作排程器」裡停用 `NovaWin-update` 任務；**全部移除**會刪除這個任務。
 
-**手動更新：** 從 releases 頁面下載新的 `WinRust.exe`，以系統管理員身分執行，選要更新或安裝的元件。更新時已安裝的 `rust-explorer` 預設保持勾選。你的設定和儲存下來的 Windows 原始設定值都會保留。
+**手動更新：** 從 releases 頁面下載新的 `NovaWin.exe`，以系統管理員身分執行，選要更新或安裝的元件。更新時已安裝的 `rust-explorer` 預設保持勾選。你的設定和儲存下來的 Windows 原始設定值都會保留。
 
-安裝程式開啟時是英文。右上角是語言下拉式選單（English、Русский、日本語、Português (Brasil)、簡體中文、Čeština、Español、Deutsch、Français、Türkçe、繁體中文（台灣）、한국어、Українська（沒有譯文的文字顯示英文）），工作列的齒輪裡也有相同的清單（**工作列設定 → 語言**），rust-settings 的「個人化」頁裡同樣可以切換（**介面語言**）。目前選取的語言會儲存在 `%ProgramData%\WinRust\lang.txt`（`en`、`ru`、`ja`、`pt`、`zh`、`cs`、`es`、`de`、`fr`、`tr`、`zh-TW`、`ko`、`uk`）：所有正在執行的 WinRust 程式都會在一秒內切換，無需重啟（視窗開啟時才產生的部分文字（例如功能表或欄標題），會在下次開啟時換成新語言）。
+安裝程式開啟時是英文。右上角是語言下拉式選單（English、Русский、日本語、Português (Brasil)、簡體中文、Čeština、Español、Deutsch、Français、Türkçe、繁體中文（台灣）、한국어、Українська（沒有譯文的文字顯示英文）），工作列的齒輪裡也有相同的清單（**工作列設定 → 語言**），rust-settings 的「個人化」頁裡同樣可以切換（**介面語言**）。目前選取的語言會儲存在 `%ProgramData%\NovaWin\lang.txt`（`en`、`ru`、`ja`、`pt`、`zh`、`cs`、`es`、`de`、`fr`、`tr`、`zh-TW`、`ko`、`uk`）：所有正在執行的 NovaWin 程式都會在一秒內切換，無需重啟（視窗開啟時才產生的部分文字（例如功能表或欄標題），會在下次開啟時換成新語言）。
 
 </details>
 
 ## 防毒軟體誤報
 
-部分防毒軟體（卡巴斯基、ESET、VirusTotal 上的少數引擎）會標記 `WinRust.exe`，或刪除它解壓出的某個程式。這是啟發式判斷，並非已知惡意軟體的特徵碼。WinRust 在它們看來可疑，原因是：
+部分防毒軟體（卡巴斯基、ESET、VirusTotal 上的少數引擎）會標記 `NovaWin.exe`，或刪除它解壓出的某個程式。這是啟發式判斷，並非已知惡意軟體的特徵碼。NovaWin 在它們看來可疑，原因是：
 
 - exe 還沒有程式碼簽名；
 - 它把各個程式打包在一個檔案裡，安裝時再解壓；
@@ -121,7 +120,7 @@ Windows 搜尋是可選項：在精簡過的 Windows 上（例如已移除 Windo
 
 如何核對下載的檔案：
 
-- `Get-FileHash WinRust.exe` 的結果應與同一版本 `manifest.txt` 中的雜湊一致（該檔案由專案金鑰簽名，自動更新也校驗它）；
+- `Get-FileHash NovaWin.exe` 的結果應與同一版本 `manifest.txt` 中的雜湊一致（該檔案由專案金鑰簽名，自動更新也校驗它）；
 - 全部原始碼都在本倉庫中，CI 會對每次推送進行建置和測試。
 
 如果安裝程式提示某個檔案被刪除，那是防毒軟體所為：請從隔離區還原，並向廠商報告誤報（大多數廠商都有網頁表單）。
@@ -129,7 +128,7 @@ Windows 搜尋是可選項：在精簡過的 Windows 上（例如已移除 Windo
 ## 解除安裝
 
 - 安裝程式視窗裡的**全部移除**會撤銷一切：Windows 搜尋、工作列、檔案總管和相關服務都會還原。
-- 沒有安裝程式時（例如被防毒軟體刪除）：**設定 → 應用程式 → 已安裝的應用程式 → WinRust → 解除安裝**，效果與「移除 WinRust」相同。
+- 沒有安裝程式時（例如被防毒軟體刪除）：**設定 → 應用程式 → 已安裝的應用程式 → NovaWin → 解除安裝**，效果與「移除 NovaWin」相同。
 - 一次卸一個外掛：`plugin-launcher uninstall <plugin>`（見[命令列](#命令列)）。
 - **如果螢幕上的工作列或桌面沒了：** 按 Ctrl+Alt+Del → 工作管理員 → 執行新工作 → `explorer.exe`，然後執行安裝程式並按「全部移除」。
 
@@ -142,20 +141,20 @@ Windows 搜尋是可選項：在精簡過的 Windows 上（例如已移除 Windo
 
 | 外掛 | 提供功能 | 它改動了 Windows 的什麼 |
 |---|---|---|
-| **rust-search** | 覆蓋全部 NTFS 磁碟機的檔案搜尋，Alt+Space。配合 topbar 時 Win+R 開啟它的「執行」模式：歷史記錄、資料夾補全（Tab）、Ctrl+Shift+Enter 以系統管理員身分執行。Win+S 和 Win+Q 也能開啟搜尋。檔案結果上方有即時結果：計算機（`2+2*2`，Enter 複製）、按名稱開啟 Windows 工具和設定、`kill <名稱>` 結束程式、你的模組裡的命令。**模組商店**固定在開始功能表頂部（或輸入 `mods`）：用 WinRust 模組語言寫的社群模組（快速鍵、搜尋命令、計時器、對視窗／電池／剪貼簿事件的回應、工作列小工具、文字擴充功能；在沙盒中執行，安裝前顯示所需權限），經審核並簽署的標有 **✓ 已稽核**（[製作自己的模組](mods/README.md)）。要把資料夾排除在結果之外，請在 `%APPDATA%\WinRust\search-exclude.txt` 中每行填寫一項：`D:\Builds`（該資料夾及其內容）、`W:`（整個磁碟機）或 `node_modules`（任意位置的同名檔案或資料夾）；下次搜尋即生效。要停止索引某個磁碟機，請在工作排程器（管理員）中停用對應的 `rs-search-<磁碟機代號>` 任務：重新安裝和更新會保持其停用狀態。搜尋檔案內容：`text:phrase *.rs C:\folder`（可省略副檔名和資料夾；預設會搜尋使用者設定資料夾）。讀取純文字、PDF 和 Office 文件，優先處理最近修改的檔案。沒有背景索引：首次搜尋需要讀取檔案，可能耗時幾分鐘（防毒軟體會在開啟時逐個掃描），之後只需幾秒鐘。記錄的內容儲存在 `%LOCALAPPDATA%\rs-search\content.bin`（幾十萬個檔案約佔幾百 MB）。 | 關閉 Windows 搜尋服務、攔截 SearchHost.exe、隱藏工作列搜尋框 |
+| **rust-search** | 覆蓋全部 NTFS 磁碟機的檔案搜尋，Alt+Space。配合 topbar 時 Win+R 開啟它的「執行」模式：歷史記錄、資料夾補全（Tab）、Ctrl+Shift+Enter 以系統管理員身分執行。Win+S 和 Win+Q 也能開啟搜尋。檔案結果上方有即時結果：計算機（`2+2*2`，Enter 複製）、按名稱開啟 Windows 工具和設定、`kill <名稱>` 結束程式、你的模組裡的命令。**模組商店**固定在開始功能表頂部（或輸入 `mods`）：用 NovaWin 模組語言寫的社群模組（快速鍵、搜尋命令、計時器、對視窗／電池／剪貼簿事件的回應、工作列小工具、文字擴充功能；在沙盒中執行，安裝前顯示所需權限），經審核並簽署的標有 **✓ 已稽核**（[製作自己的模組](mods/README.md)）。要把資料夾排除在結果之外，請在 `%APPDATA%\NovaWin\search-exclude.txt` 中每行填寫一項：`D:\Builds`（該資料夾及其內容）、`W:`（整個磁碟機）或 `node_modules`（任意位置的同名檔案或資料夾）；下次搜尋即生效。要停止索引某個磁碟機，請在工作排程器（管理員）中停用對應的 `rs-search-<磁碟機代號>` 任務：重新安裝和更新會保持其停用狀態。搜尋檔案內容：`text:phrase *.rs C:\folder`（可省略副檔名和資料夾；預設會搜尋使用者設定資料夾）。讀取純文字、PDF 和 Office 文件，優先處理最近修改的檔案。沒有背景索引：首次搜尋需要讀取檔案，可能耗時幾分鐘（防毒軟體會在開啟時逐個掃描），之後只需幾秒鐘。記錄的內容儲存在 `%LOCALAPPDATA%\rs-search\content.bin`（幾十萬個檔案約佔幾百 MB）。 | 關閉 Windows 搜尋服務、攔截 SearchHost.exe、隱藏工作列搜尋框 |
 | **rtaskmgr-win32** | 工作管理員（按 Ctrl+Shift+Esc 開啟） | `taskmgr.exe` 被重定向到它（系統檔案本身不動）。同時安裝 **rs-du** 磁碟清理。**加速**頁裡有一批自願開啟、可逆的開關：遊戲／工作設定檔（停止背景服務、關閉啟動器或同步類應用程式，之後再把它們啟動回來；遊戲設定檔啟用期間，佔滿一個核心的背景程式會切換至效率模式）、清理記憶體備用快取（立即，或 topbar 執行時自動）、攔截 Windows 開始功能表、小工具和「手機連線」的處理程序、用每週一次的 `winget upgrade` 代替第三方更新器、給建置快取和遊戲庫加 Defender 排除項、更快的 NTFS（不記錄最後存取時間、不用 8.3 短名）、封鎖廣告的 hosts 檔案、減少背景活動（商店應用程式不在背景執行、不在電腦間分享更新、啟動項不再延遲），以及關閉基於虛擬化的安全性和記憶體完整性（遊戲更快，核心防護變弱；會先詢問）。**啟動項**頁還會列出登入／啟動工作和第三方自啟動服務，並給出它們各自拖慢了最近幾次啟動多少（用 Windows 自己的啟動日誌）。**什麼在變慢**頁顯示驅動耗時（DPC/中斷）、沒有回應的視窗、慢磁碟和啟動耗時。解除安裝時會還原所有變更 |
-| **topbar** | Windows 11 風格的工作列：視窗、時鐘、音量及各種選單。沒有檔案總管時也會顯示通知；可隱藏搜尋、任務檢視和齒輪按鈕，另有寬搜尋框、文字大小設定和觸控鍵盤按鈕。新選項：圖示置中；每個顯示器的工作列只顯示該螢幕上的視窗；多個視窗按一下即可顯示預覽；PrtSc 擷取畫面區域；可停用 Alt+Tab 的滑鼠停留選取功能及商店橫幅。按一下通知可檢視全文，網路清單中有 VPN 按鈕。v0.8.7 起：拖曳視窗時預覽貼齊位置；沒有 Explorer 時也能用 Win+方向鍵；從任務檢視按鈕切換虛擬桌面；應用程式的跳躍清單；將檔案拖到應用程式按鈕上即可用該應用程式開啟；快速設定中的 VPN 磁貼和音量混音程式；按一下靈動島日期開啟日曆；鎖定、睡眠或關機前先確認；可選的資源回收筒按鈕和 GPU 小工具；通知區域圖示大小和間距。Win+Shift+S 開啟工具列：以截圖或影片方式擷取區域、視窗或全螢幕；Win+Shift+R 開始和結束錄製（含電腦音訊的 MP4，儲存在 `Videos\Screen Recordings`）。 | 隱藏 Windows 系統工作列。同時安裝 **reshell**（快速鍵：Win+Ctrl+1/2/3 和 Win+` 切換桌面（Win+1..9 開啟工作列上的應用程式按鈕）、Win+D 顯示桌面、Win+I 開啟設定、Win+E 開啟檔案管理員；工作列停止回應時，它會協助重新顯示 Windows 工作列）、**rs-du**，以及 PowerShell 設定檔中的一段設定（`zoxide`、`grep`=rg、`ll`=eza、`cat`=bat；未安裝時不執行任何動作）。齒輪（或工作列右鍵選單中的**工作列設定**）會開啟設定視窗，左側為分類：主題與色彩（樣式、工作列與 WinRust 視窗的自訂色彩、工作列不透明度）、已儲存的外觀（儲存並切換自訂外觀）、位置與大小（底部／頂部／左側／右側、自動隱藏，以及工作列、圖示和文字的大小）、工作列按鈕（置中或如 Windows 10 般靠左、將開始按鈕放在最左側、選擇要顯示的按鈕）、視窗與通知（貼齊、平鋪、多螢幕工作列、Alt+Tab）、語言和重設；變更會立即生效，也可以用鍵盤操作（方向鍵、Enter、Tab、Esc）。應用程式按鈕可拖曳調整順序。另外：開始功能表會依其中的資料夾將應用程式分組（已釘選的應用程式在上方，其餘仍會列出）；啟用寬搜尋框後可直接輸入，結果會在其上方開啟；內建 CPU 和記憶體小工具；每個外接顯示器的工作列可以顯示各自選定的通知區域圖示；拖曳視窗時按一下滑鼠中鍵可將視窗移到下一個顯示器。 |
+| **topbar** | Windows 11 風格的工作列：視窗、時鐘、音量及各種選單。沒有檔案總管時也會顯示通知；可隱藏搜尋、任務檢視和齒輪按鈕，另有寬搜尋框、文字大小設定和觸控鍵盤按鈕。新選項：圖示置中；每個顯示器的工作列只顯示該螢幕上的視窗；多個視窗按一下即可顯示預覽；PrtSc 擷取畫面區域；可停用 Alt+Tab 的滑鼠停留選取功能及商店橫幅。按一下通知可檢視全文，網路清單中有 VPN 按鈕。v0.8.7 起：拖曳視窗時預覽貼齊位置；沒有 Explorer 時也能用 Win+方向鍵；從任務檢視按鈕切換虛擬桌面；應用程式的跳躍清單；將檔案拖到應用程式按鈕上即可用該應用程式開啟；快速設定中的 VPN 磁貼和音量混音程式；按一下靈動島日期開啟日曆；鎖定、睡眠或關機前先確認；可選的資源回收筒按鈕和 GPU 小工具；通知區域圖示大小和間距。Win+Shift+S 開啟工具列：以截圖或影片方式擷取區域、視窗或全螢幕；Win+Shift+R 開始和結束錄製（含電腦音訊的 MP4，儲存在 `Videos\Screen Recordings`）。 | 隱藏 Windows 系統工作列。同時安裝 **reshell**（快速鍵：Win+Ctrl+1/2/3 和 Win+` 切換桌面（Win+1..9 開啟工作列上的應用程式按鈕）、Win+D 顯示桌面、Win+I 開啟設定、Win+E 開啟檔案管理員；工作列停止回應時，它會協助重新顯示 Windows 工作列）、**rs-du**，以及 PowerShell 設定檔中的一段設定（`zoxide`、`grep`=rg、`ll`=eza、`cat`=bat；未安裝時不執行任何動作）。齒輪（或工作列右鍵選單中的**工作列設定**）會開啟設定視窗，左側為分類：主題與色彩（樣式、工作列與 NovaWin 視窗的自訂色彩、工作列不透明度）、已儲存的外觀（儲存並切換自訂外觀）、位置與大小（底部／頂部／左側／右側、自動隱藏，以及工作列、圖示和文字的大小）、工作列按鈕（置中或如 Windows 10 般靠左、將開始按鈕放在最左側、選擇要顯示的按鈕）、視窗與通知（貼齊、平鋪、多螢幕工作列、Alt+Tab）、語言和重設；變更會立即生效，也可以用鍵盤操作（方向鍵、Enter、Tab、Esc）。應用程式按鈕可拖曳調整順序。另外：開始功能表會依其中的資料夾將應用程式分組（已釘選的應用程式在上方，其餘仍會列出）；啟用寬搜尋框後可直接輸入，結果會在其上方開啟；內建 CPU 和記憶體小工具；每個外接顯示器的工作列可以顯示各自選定的通知區域圖示；拖曳視窗時按一下滑鼠中鍵可將視窗移到下一個顯示器。 |
 | **rust-explorer** | 帶標籤頁的檔案管理員和桌面。左側窗格包含資源回收筒、WSL 和 OneDrive；可在終端機或 VS Code 中開啟；可選所有資料夾使用同一視窗；支援與手機互傳檔案。 F11 全螢幕、Ctrl+Y 重做、背景刪除到資源回收筒、`\\server` 共享清單、釘選網路資料夾、儲存與還原桌面圖示版面配置。 | 資料夾和磁碟機在它裡面開啟；**檔案總管不再是外殼**（topbar 出問題時它會自己回來）。全新安裝時，會在能備份原值的前提下調整 InventorySvc 和 DoSvc 的啟動設定，以及 svchost 分組閾值。它內建的複製引擎（SSD 上同時複製多個檔案、大檔案用無緩衝方式、進度顯示在狀態行）和右鍵選單的**壓縮為 ZIP**（用滿所有核心）/ **解壓到這裡**（ZIP 和 7z），都是我們自己的 ZIP 引擎；`.zip` 像資料夾一樣開啟（瀏覽、往外複製、直接開啟裡面的檔案）。其他程式裡的「在資料夾中顯示」會選中該檔案（對於常見資料夾：下載、文件、桌面、圖片、音樂、影片以及已釘選的資料夾，即使沒有開啟視窗也可以）；滑鼠上的「上一頁／下一頁」按鈕也可使用；在桌面空白處按一下滑鼠右鍵可以隱藏桌面圖示、調整圖示和文字的大小，或開啟顯示設定和個人化；桌面和資料夾的選單還能在該資料夾以系統管理員身分開啟命令提示字元或 PowerShell；手機和相機會顯示在「可攜式裝置」下（可瀏覽並開啟檔案）。需要 topbar |
-| **rust-explorer-app** | 僅 rust-explorer 檔案管理員，與常規 Windows 工作列一起使用（開始功能表中的「WinRust Explorer」）；不需要 topbar。位於「自己選擇」的「不更改 Windows 的程式」部分 | 除檔案和捷徑外不做任何更改 |
-| **wiztree** | 磁碟空間使用量圖（開始功能表中的「WinRust Disk」） | 除了一個檔案和一個捷徑，什麼都不改 |
+| **rust-explorer-app** | 僅 rust-explorer 檔案管理員，與常規 Windows 工作列一起使用（開始功能表中的「NovaWin Explorer」）；不需要 topbar。位於「自己選擇」的「不更改 Windows 的程式」部分 | 除檔案和捷徑外不做任何更改 |
+| **wiztree** | 磁碟空間使用量圖（開始功能表中的「NovaWin Disk」） | 除了一個檔案和一個捷徑，什麼都不改 |
 | **photoview** | 快速相片檢視器 | 把它加到「開啟方式」裡（不會成為預設程式） |
-| **wintools** | 內建的記事本、計算機、登錄檔編輯器、事件檢視器、裝置管理員、磁碟管理、播放器和通知快顯視窗。只能格式化、調整大小和刪除非系統磁碟區；只顯示 WinRust 自己的通知 | 跟隨所選的 WinRust 樣式。透過 IFEO 替換記事本、計算機、regedit、事件檢視器、裝置管理員、磁碟管理和 Windows Media Player；解除安裝後還原 |
+| **wintools** | 內建的記事本、計算機、登錄檔編輯器、事件檢視器、裝置管理員、磁碟管理、播放器和通知快顯視窗。只能格式化、調整大小和刪除非系統磁碟區；只顯示 NovaWin 自己的通知 | 跟隨所選的 NovaWin 樣式。透過 IFEO 替換記事本、計算機、regedit、事件檢視器、裝置管理員、磁碟管理和 Windows Media Player；解除安裝後還原 |
 | **rust-settings** | 以 Rust 撰寫的設定工具：顯示（解析度、更新頻率）、聲音（音量）、電源計畫和磁碟機空間、依應用程式調整音量並選擇裝置、夜間模式、拖曳排列顯示器、網路介面卡、各介面卡上的 Wi-Fi（密碼或 802.1X）、VPN 和代理伺服器、行動熱點（名稱、密碼）、藍牙、應用程式、Windows 更新、磁碟清理、主題、快速鍵概覽、關於。**右鍵選單** 頁面可以關閉各程式新增到右鍵選單的專案（可還原，檔案管理員重啟後生效）。藍牙檔案傳輸、各網路介面卡的收發流量、程式的大小和安裝日期。**安全**頁面顯示防毒軟體與防火牆狀態，可執行快速、完整或資料夾掃描、更新病毒定義，並顯示近期偵測紀錄以及 SmartScreen、記憶體完整性、安全開機和 TPM 的狀態；關閉保護會開啟 Windows 內建的視窗。 **動態桌布：**“個人化”頁面列出你在 Wallpaper Engine 訂閱的影片桌布，並在桌面圖示後方播放（可按顯示器分別設定，支援音量、速度、填充或適應、遊戲和全螢幕時暫停）；不支援場景和網頁桌布。也可以新增自己的影片（**「新增影片…」**）。 | 除了一個檔案和一個捷徑，什麼都不改。Win+I 和工作列上的選單會開啟這個視窗而不是 Windows 設定（只有少數罕見頁面仍然開啟系統內建的） |
-| **rust-shortcuts** | 快速鍵設定（開始功能表中的「WinRust Shortcuts」）：統一檢視與調整登錄檔中 6 個 WinRust 工具（`rust-search`、`topbar`、`rust-explorer`、`rtaskmgr-win32`、`photoview`、`wiztree`）的全域快速鍵和視窗內快速鍵，支援按鍵錄製、衝突檢測、即時套用變更與一鍵還原預設。刻意不包含在 `%APPDATA%\WinRust\shortcuts.txt` 中的內容：標準 Windows/對話方塊/系統外殼快速鍵（`Ctrl+C`/`X`/`V`/`A`、`Esc`、`Shift+Delete`、`Alt+Tab`、`Win+1..9` 等）、`wintools`、`rust-settings` 以及 `rust-search` 模組快速鍵。 | 除了一個檔案、一個捷徑和 `%APPDATA%\WinRust\shortcuts.txt`，什麼都不改。 |
+| **rust-shortcuts** | 快速鍵設定（開始功能表中的「NovaWin Shortcuts」）：統一檢視與調整登錄檔中 6 個 NovaWin 工具（`rust-search`、`topbar`、`rust-explorer`、`rtaskmgr-win32`、`photoview`、`wiztree`）的全域快速鍵和視窗內快速鍵，支援按鍵錄製、衝突檢測、即時套用變更與一鍵還原預設。刻意不包含在 `%APPDATA%\NovaWin\shortcuts.txt` 中的內容：標準 Windows/對話方塊/系統外殼快速鍵（`Ctrl+C`/`X`/`V`/`A`、`Esc`、`Shift+Delete`、`Alt+Tab`、`Win+1..9` 等）、`wintools`、`rust-settings` 以及 `rust-search` 模組快速鍵。 | 除了一個檔案、一個捷徑和 `%APPDATA%\NovaWin\shortcuts.txt`，什麼都不改。 |
 | **debloat** | 關閉遙測、診斷、Copilot、Recall、開始功能表廣告及背景執行的 Edge | 服務和登錄檔策略；舊值會被儲存，解除安裝時還原。**僅命令列：** `install debloat --yes` |
 | **purge** | 像 Tiny11 一樣移除預先安裝的軟體與不需要的元件：Clipchamp、新聞、天氣、Xbox 覆蓋層、Teams、Cortana、小工具、Skype 等等，外加遙測任務 | **不可逆，不可還原。** 應用程式會對所有使用者和映像一併移除；應用程式商店、設定、開始功能表和執行階段保留。先執行 `purge.exe`：它只會列出清單。**僅命令列：** `install purge --yes`（OneDrive 和 Edge：`purge.exe --apply --onedrive --edge`） |
 
-在 WinRust 桌面的空白處按一下滑鼠右鍵並啟用**圖示選單使用 WinRust 主題**，即可讓圖示右鍵選單的最上層選單與目前外觀一致。該選項預設關閉，下次開啟選單時生效。Shell 命令和擴充功能子選單保留原生行為；自繪選單項的擴充套件仍會自行繪製。
+在 NovaWin 桌面的空白處按一下滑鼠右鍵並啟用**圖示選單使用 NovaWin 主題**，即可讓圖示右鍵選單的最上層選單與目前外觀一致。該選項預設關閉，下次開啟選單時生效。Shell 命令和擴充功能子選單保留原生行為；自繪選單項的擴充套件仍會自行繪製。
 
 每一處改動都是可逆的：解除安裝會還原原始設定值。
 
@@ -182,13 +181,13 @@ Windows 搜尋是可選項：在精簡過的 Windows 上（例如已移除 Windo
 
 設定視窗還能設定工作列的位置（底部、頂部、左側或右側：側欄只顯示圖示，面板在旁邊彈出）、圖示大小和自動隱藏。按 Win+Alt+T 可平鋪開啟的視窗。
 
-所選外觀會儲存在 `%ProgramData%\WinRust\style.txt`。
+所選外觀會儲存在 `%ProgramData%\NovaWin\style.txt`。
 
-若要使用青綠色浮動 Dock，請將 [Mist Teal](assets/themes/mist-teal.txt) 中的兩行加入 `%ProgramData%\WinRust\themes.txt`（UTF-8），然後開啟**工作列設定 → 已儲存的外觀**並選擇 **Mist Teal Light** 或 **Mist Teal Dark**。
+若要使用青綠色浮動 Dock，請將 [Mist Teal](assets/themes/mist-teal.txt) 中的兩行加入 `%ProgramData%\NovaWin\themes.txt`（UTF-8），然後開啟**工作列設定 → 已儲存的外觀**並選擇 **Mist Teal Light** 或 **Mist Teal Dark**。
 
-讓外觀跟隨 Windows：**工作列設定 → 已儲存的外觀 → 跟隨 Windows**，分別為淺色（**Light**）和深色（**Dark**）選擇一個已儲存的外觀。WinRust 跟隨 Windows 的**應用程式**模式；選擇**使用固定外觀**或直接切換主題會退出自動切換。
+讓外觀跟隨 Windows：**工作列設定 → 已儲存的外觀 → 跟隨 Windows**，分別為淺色（**Light**）和深色（**Dark**）選擇一個已儲存的外觀。NovaWin 跟隨 Windows 的**應用程式**模式；選擇**使用固定外觀**或直接切換主題會退出自動切換。
 
-可選檔案 `%ProgramData%\WinRust\windows-looks.txt` 每行寫入 `light=<外觀名>` 和 `dark=<外觀名>`。配對不完整或外觀被刪除時會保持固定外觀。
+可選檔案 `%ProgramData%\NovaWin\windows-looks.txt` 每行寫入 `light=<外觀名>` 和 `dark=<外觀名>`。配對不完整或外觀被刪除時會保持固定外觀。
 
 在**工作列設定**的透明度部分開啟**視窗預覽使用透明背景**，Alt+Tab 和工作列視窗預覽的外緣會透出後面的內容，卡片、標題和即時縮圖仍保持實色。該選項預設關閉，獨立於**工作列不透明度**。
 
@@ -198,9 +197,9 @@ Windows 搜尋是可選項：在精簡過的 Windows 上（例如已移除 Windo
 
 在一部電腦上的單次測量（Windows 11 IoT Enterprise 10.0.26300、RTX 4060 Laptop、NTFS）。把它們視為量級估算，而不是實驗室資料。
 
-<p align="center"><img src="docs/screenshots/benchmark.zh.webp" alt="WinRust 基準測試圖表：檔案搜尋快 185×、ZIP 壓縮快 64×、外殼記憶體少 8×、資料夾視窗快 7×" width="100%"></p>
+<p align="center"><img src="docs/screenshots/benchmark.zh.webp" alt="NovaWin 基準測試圖表：檔案搜尋快 185×、ZIP 壓縮快 64×、外殼記憶體少 8×、資料夾視窗快 7×" width="100%"></p>
 
-| 專案 | Windows | WinRust | 差距 |
+| 專案 | Windows | NovaWin | 差距 |
 |---|---:|---:|---:|
 | 搜尋整個 C: 磁碟機 C:（`dir /s` 相比 rust-search） | 8,340 ms | 45 ms | **185×** |
 | 開啟資料夾視窗 | 420 ms | 60 ms | **7×** |
@@ -212,7 +211,7 @@ Windows 搜尋是可選項：在精簡過的 Windows 上（例如已移除 Windo
 <details>
 <summary><b>完整基準資料、說明與背景負載</b></summary>
 
-| 專案 | Windows | WinRust | 差別 |
+| 專案 | Windows | NovaWin | 差別 |
 |---|---|---|---|
 | 檔案搜尋（rust-search 搜遍整個 C: vs `dir /s` 搜一個資料夾） | 8,340 ms | 45 ms | **185×** · 快 99.5% |
 | 同上 vs `Get-ChildItem -Recurse` | 16,200 – 28,600 ms | 45 ms | **360–636×** · 快 99.7–99.8% |
@@ -226,7 +225,7 @@ Windows 搜尋是可選項：在精簡過的 Windows 上（例如已移除 Windo
 | 複製一個 1 GB 的檔案（同上） | 0.58 s | 0.60 s | 持平 |
 | 把同樣的 5,000 個檔案壓縮成 ZIP（`Compress-Archive` vs rust-explorer 的壓縮為 ZIP） | 48.4 s | 0.75 s | **64×** · 快 98% |
 
-一句話：**在大小／速度測試中，WinRust 速度快 61–99% 或體積小 61–80%；閒置 CPU 和單一大型檔案複製則與檔案總管相近。** 注意事項：rust-search 查詢已建立的 MFT 索引（因此多用 53 MB 記憶體），`dir` 和 PowerShell 則從頭走訪磁碟；測試時 explorer.exe 仍在執行且開著視窗，因此記憶體效益略被高估；測試沒有比較 Windows Search 或系統內建工作管理員。檔案複製和 ZIP 測試（`cargo test -p rust-explorer --release bench -- --ignored`）各跑一次，使用剛寫入的資料，兩邊都從記憶體快取讀取；我們的 ZIP 稍大（0.9 MB，系統工具為 0.7 MB），因為每個檔案都由不同核心各自壓縮。
+一句話：**在大小／速度測試中，NovaWin 速度快 61–99% 或體積小 61–80%；閒置 CPU 和單一大型檔案複製則與檔案總管相近。** 注意事項：rust-search 查詢已建立的 MFT 索引（因此多用 53 MB 記憶體），`dir` 和 PowerShell 則從頭走訪磁碟；測試時 explorer.exe 仍在執行且開著視窗，因此記憶體效益略被高估；測試沒有比較 Windows Search 或系統內建工作管理員。檔案複製和 ZIP 測試（`cargo test -p rust-explorer --release bench -- --ignored`）各跑一次，使用剛寫入的資料，兩邊都從記憶體快取讀取；我們的 ZIP 稍大（0.9 MB，系統工具為 0.7 MB），因為每個檔案都由不同核心各自壓縮。
 
 ### 背景負載
 
@@ -246,28 +245,28 @@ Windows 搜尋是可選項：在精簡過的 Windows 上（例如已移除 Windo
 ## 社群
 
 <p align="center">
-  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-WinRust%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" height="42"></a>
+  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-NovaWin%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" height="42"></a>
 </p>
 <p align="center">問題、想法或桌面設定：在 Discord 上用英文或俄文與其他使用者及開發者交流。</p>
 
 ## Star 趨勢
 
 <p align="center">
-  <a href="https://star-history.com/#HuhDept/WinRust&amp;Date">
+  <a href="https://star-history.com/#Gorgogito/NovaWin&amp;Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date&amp;theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date">
-      <img alt="HuhDept/WinRust 的 Star 趨勢圖表" src="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Gorgogito/NovaWin&amp;type=Date&amp;theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Gorgogito/NovaWin&amp;type=Date">
+      <img alt="Gorgogito/NovaWin 的 Star 趨勢圖表" src="https://api.star-history.com/svg?repos=Gorgogito/NovaWin&amp;type=Date" width="100%">
     </picture>
   </a>
 </p>
 
 ## 貢獻者
 
-<p align="center">感謝每一位參與建設 WinRust 的人。</p>
+<p align="center">感謝每一位參與建設 NovaWin 的人。</p>
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=HuhDept/WinRust" alt="WinRust 貢獻者">
+  <a href="https://github.com/Gorgogito/NovaWin/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=Gorgogito/NovaWin" alt="NovaWin 貢獻者">
   </a>
 </p>
 
@@ -277,7 +276,7 @@ Windows 搜尋是可選項：在精簡過的 Windows 上（例如已移除 Windo
 
 ```mermaid
 flowchart LR
-  installer["WinRust.exe<br/>plugin-launcher"]
+  installer["NovaWin.exe<br/>plugin-launcher"]
 
   subgraph shell["外殼"]
     topbar["topbar"]
@@ -320,7 +319,7 @@ src/            安裝程式（plugin-launcher.exe）
   main.rs         外掛清單 PLUGINS：名稱、文案、安裝/解除安裝函式對、圖示
   install/        每個外掛改了什麼、怎麼撤銷（一個外掛一個檔案）
   cli.rs, ui.rs   命令列與視窗；兩者呼叫同一批安裝函式
-common/         winrust-common：語言切換（t!/tf!: 13 種語言）、UI 樣式和配色、reg.exe 輸出解析、NTFS MFT 讀取
+common/         novawin-common：語言切換（t!/tf!: 13 種語言）、UI 樣式和配色、reg.exe 輸出解析、NTFS MFT 讀取
 plugins/        所有外掛的原始碼，每個都是獨立的 crate
 ReShell/        reshell（桌面快速鍵、topbar 的安全網），隨 topbar 一起裝
 payload.txt     內嵌進安裝程式的 exe，以及建置產物放哪裡
@@ -349,7 +348,7 @@ powershell -ExecutionPolicy Bypass -File scripts\build-all.ps1
 | `user-mode.ps1`、`dev-update.ps1` | 開發者模式：從 `%LOCALAPPDATA%` 在檔案總管之上執行 topbar、rust-explorer、rs-shell 和 reshell，不用管理員就能替換它們 |
 | `check.ps1` | 三個專案的 clippy 和測試；給程式設計代理的說明見 [AGENTS.md](AGENTS.md) |
 | `bench.ps1` | 搜尋和工作管理員的基準測試 |
-| `publish.ps1`、`release.ps1` | 提交併推送；帶 `WinRust.exe` 的 GitHub 釋出 |
+| `publish.ps1`、`release.ps1` | 提交併推送；帶 `NovaWin.exe` 的 GitHub 釋出 |
 
 ### 命令列
 
@@ -361,7 +360,7 @@ plugin-launcher update <plugin>|all        (在 cargo target\release 建置中�
 plugin-launcher uninstall <plugin>
 plugin-launcher rollback --yes           (全部移除)
 plugin-launcher try [分鐘]               (從臨時資料夾試用工作列 15 分鐘，之後一切還原原樣)
-plugin-launcher autoupdate               (立刻檢查一次更新：WinRust-update 任務跑的就是它)
+plugin-launcher autoupdate               (立刻檢查一次更新：NovaWin-update 任務跑的就是它)
 ```
 
 只預覽安裝內容而不做任何更改：`plugin-launcher install <plugin>...|all --dry-run --json`。
@@ -371,7 +370,7 @@ plugin-launcher autoupdate               (立刻檢查一次更新：WinRust-upd
 
 ### 原生桌面相容
 
-對於需要 Windows 檔案總管桌面的桌布引擎和桌面整理工具，覆蓋層提供可選的 [原生桌面模式](docs/native-desktop.md)。它會保留 WinRust 工作列和工具，同時由 Windows 管理桌面圖示與選單。
+對於需要 Windows 檔案總管桌面的桌布引擎和桌面整理工具，覆蓋層提供可選的 [原生桌面模式](docs/native-desktop.md)。它會保留 NovaWin 工作列和工具，同時由 Windows 管理桌面圖示與選單。
 
 ### 新增外掛
 
@@ -380,9 +379,9 @@ plugin-launcher autoupdate               (立刻檢查一次更新：WinRust-upd
 3. 寫 `src/install/<name>.rs`，裡面一對安裝/解除安裝函式（並在 `src/install/mod.rs` 中加入 `mod` 行）。改動任何東西之前先儲存原值，這樣解除安裝才能還原。
 4. 在 `PLUGINS`（`src/main.rs`）中加入一條。視窗、它的高度和命令列會自己帶上它。
 
-## WinRust Store
+## NovaWin Store
 
-WinRust 不會保留專案資料：每個專案都會附上自己的 `winrust.toml`、媒體檔案和下載項目；WinRust 只保留已核准專案的索引與檔案雜湊值。核准資料會綁定至特定 commit 和 SHA-256 雜湊（也包含圖片）。安裝僅套用到目前使用者，不需要系統管理員權限。完整規格請參閱 [`docs/store.md`](docs/store.md)，範例 manifest 請參閱 [`docs/examples/winrust.toml`](docs/examples/winrust.toml)。
+NovaWin 不會保留專案資料：每個專案都會附上自己的 `novawin.toml`、媒體檔案和下載項目；NovaWin 只保留已核准專案的索引與檔案雜湊值。核准資料會綁定至特定 commit 和 SHA-256 雜湊（也包含圖片）。安裝僅套用到目前使用者，不需要系統管理員權限。完整規格請參閱 [`docs/store.md`](docs/store.md)，範例 manifest 請參閱 [`docs/examples/novawin.toml`](docs/examples/novawin.toml)。
 
 ## 授權條款
 
@@ -392,5 +391,5 @@ WinRust 不會保留專案資料：每個專案都會附上自己的 `winrust.to
 
 <p align="center">
   <img src="assets/logo.svg" alt="" width="42"><br>
-  <sub>用 Rust 打造 · <a href="https://discord.gg/5H4r7kBsxP">Discord</a> · <a href="https://github.com/HuhDept/WinRust/issues/new">回報問題</a> · 如果 WinRust 對你有幫助，歡迎給我們一顆 Star</sub>
+  <sub>用 Rust 打造 · <a href="https://discord.gg/5H4r7kBsxP">Discord</a> · <a href="https://github.com/Gorgogito/NovaWin/issues/new">回報問題</a> · 如果 NovaWin 對你有幫助，歡迎給我們一顆 Star</sub>
 </p>

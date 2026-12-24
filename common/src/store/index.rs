@@ -154,7 +154,7 @@ pub fn issue_tool_body(kind: &str, description: &str, version: &str, win_build: 
     let _ = writeln!(s, "{description}");
     let _ = writeln!(s);
     let _ = writeln!(s, "---");
-    let _ = writeln!(s, "WinRust: {version}");
+    let _ = writeln!(s, "NovaWin: {version}");
     let _ = writeln!(s, "Windows build: {win_build}");
     if let Some(l) = logs {
         if !l.trim().is_empty() {

@@ -1,14 +1,13 @@
-<p align="center"><img src="assets/logo.svg" alt="WinRust" width="120"></p>
+<p align="center"><img src="assets/logo.svg" alt="NovaWin" width="120"></p>
 
-<h1 align="center">WinRust</h1>
+<h1 align="center">NovaWin</h1>
 
 <p align="center"><b>Gereksiz yüklerden arınmış Windows.</b><br>Görev çubuğu, Dosya Gezgini, dosya arama ve Görev Yöneticisi Rust ile yeniden yazıldı. Windows’ta doğrudan çalışan küçük ve hızlı araçlar.</p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/HuhDept/WinRust?style=for-the-badge&logo=github&label=sürüm&color=B7410E" alt="Son sürüm"></a>
-  <a href="https://github.com/HuhDept/WinRust/releases"><img src="https://img.shields.io/github/downloads/HuhDept/WinRust/total?style=for-the-badge&label=indirme&color=0078D4" alt="İndirmeler"></a>
-  <a href="https://trendshift.io/repositories/364300?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-364300"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust&amp;theme=dark"><img src="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust" alt="WinRust | Trendshift" width="127" height="28"></picture></a>
-  <a href="https://github.com/HuhDept/WinRust/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/HuhDept/WinRust/build.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=derleme" alt="Derleme"></a>
+  <a href="https://github.com/Gorgogito/NovaWin/releases/latest"><img src="https://img.shields.io/github/v/release/Gorgogito/NovaWin?style=for-the-badge&logo=github&label=sürüm&color=B7410E" alt="Son sürüm"></a>
+  <a href="https://github.com/Gorgogito/NovaWin/releases"><img src="https://img.shields.io/github/downloads/Gorgogito/NovaWin/total?style=for-the-badge&label=indirme&color=0078D4" alt="İndirmeler"></a>
+  <a href="https://github.com/Gorgogito/NovaWin/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/Gorgogito/NovaWin/build.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=derleme" alt="Derleme"></a>
   <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-katıl-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 <p align="center">
@@ -16,11 +15,11 @@
   <img src="https://img.shields.io/badge/dil-Rust-B7410E?style=flat-square&logo=rust&logoColor=white" alt="Rust">
   <img src="https://img.shields.io/badge/gerektirmez-.NET%20%C2%B7%20Electron-6E5494?style=flat-square" alt=".NET ve Electron gerektirmez">
   <img src="https://img.shields.io/badge/lisans-MIT%20%7C%20Apache--2.0-555?style=flat-square" alt="Lisans">
-  <a href="https://github.com/HuhDept/WinRust/stargazers"><img src="https://img.shields.io/github/stars/HuhDept/WinRust?style=flat-square&logo=github&color=E3B341" alt="Yıldızlar"></a>
+  <a href="https://github.com/Gorgogito/NovaWin/stargazers"><img src="https://img.shields.io/github/stars/Gorgogito/NovaWin?style=flat-square&logo=github&color=E3B341" alt="Yıldızlar"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><b>WinRust.exe dosyasını indir</b></a> ·
+  <a href="https://github.com/Gorgogito/NovaWin/releases/latest"><b>NovaWin.exe dosyasını indir</b></a> ·
   <a href="#kurulum">Kurulum</a> ·
   <a href="#hangi-bileşenler-kuruluyor">Bileşenler</a> ·
   <a href="#performans-ölçümleri">Performans ölçümleri</a> ·
@@ -29,14 +28,14 @@
   <a href="CODE_SIGNING.md">Kod imzalama politikası</a>
 </p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <b>Türkçe</b></p>
+<p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <b>Türkçe</b> · <a href="README.es.md">Español</a></p>
 
-<p align="center"><img src="docs/screenshots/taskbar.webp" alt="Normal temasında WinRust masaüstü. Üstteki koyu renkli çubukta uygulama simgeleri, işlemci ve bellek göstergeleri yer alıyor. Arka planda Windows 11 duvar kâğıdı var." width="100%"></p>
+<p align="center"><img src="docs/screenshots/taskbar.webp" alt="Normal temasında NovaWin masaüstü. Üstteki koyu renkli çubukta uygulama simgeleri, işlemci ve bellek göstergeleri yer alıyor. Arka planda Windows 11 duvar kâğıdı var." width="100%"></p>
 
 > [!WARNING]
-> **Başlamadan önce okuyun.** WinRust, Windows Search hizmetini devre dışı bırakır, görev çubuğunu gizler ve Explorer’ın Windows kabuğu olarak çalışmasını durdurabilir. Çalıştırılabilir dosyada kod imzası bulunmadığından SmartScreen uyarı verir. Kurulum programı önce bir geri yükleme noktası oluşturmaya çalışır. Windows bunu yalnızca Sistem Koruması açıksa ve 24 saatte en fazla bir kez yapar. Bu nedenle WinRust’ı önce yedek bir bilgisayarda veya sanal makinede deneyin.
+> **Başlamadan önce okuyun.** NovaWin, Windows Search hizmetini devre dışı bırakır, görev çubuğunu gizler ve Explorer’ın Windows kabuğu olarak çalışmasını durdurabilir. Çalıştırılabilir dosyada kod imzası bulunmadığından SmartScreen uyarı verir. Kurulum programı önce bir geri yükleme noktası oluşturmaya çalışır. Windows bunu yalnızca Sistem Koruması açıksa ve 24 saatte en fazla bir kez yapar. Bu nedenle NovaWin’ı önce yedek bir bilgisayarda veya sanal makinede deneyin.
 >
-> Yalnızca [GitHub sürümlerinden](https://github.com/HuhDept/WinRust/releases) indirin. `winrust.com` bize ait değil.
+> Yalnızca [GitHub sürümlerinden](https://github.com/Gorgogito/NovaWin/releases) indirin.
 
 > [!IMPORTANT]
 > **Yapay zekâ eğitimi hakkında.** Anthropic’in WinRust’ı veya ürettiğimiz herhangi bir içeriği model eğitiminde kullanmasına izin vermiyoruz. Bu kapsamda kod, belgeler, sorun kayıtları, çekme istekleri ve yorumlar da yer alır. [Açıklamanın tamamını okuyun](ANTHROPIC-AI-TRAINING-REFUSAL.md).
@@ -44,7 +43,7 @@
 <details>
 <summary><b>İçindekiler</b></summary>
 
-- [Neden WinRust?](#neden-winrust)
+- [Neden NovaWin?](#neden-novawin)
 - [Ekran görüntüleri](#ekran-görüntüleri)
 - [Kurulum](#kurulum)
 - [Antivirüs uyarıları](#antivirüs-uyarıları)
@@ -56,12 +55,12 @@
 - [Yıldız geçmişi](#yıldız-geçmişi)
 - [Katkıda bulunanlar](#katkıda-bulunanlar)
 - [Geliştiriciler için](#geliştiriciler-için)
-- [WinRust Mağazası](#winrust-mağazası)
+- [NovaWin Mağazası](#novawin-mağazası)
 - [Lisans](#lisans)
 
 </details>
 
-## Neden WinRust?
+## Neden NovaWin?
 
 **185 kat** daha hızlı arama · Kabuk için **46 MB** bellek · **9** stil · **13** dil
 
@@ -74,9 +73,9 @@
 
 ## Ekran görüntüleri
 
-![Rust Explorer — Sekmeler, Hızlı Erişim, sürücüler ve WinRustDemo proje klasörü](docs/screenshots/explorer.webp)
+![Rust Explorer — Sekmeler, Hızlı Erişim, sürücüler ve NovaWinDemo proje klasörü](docs/screenshots/explorer.webp)
 
-*Rust Explorer — Sekmeler, Hızlı Erişim, sürücüler ve WinRustDemo proje klasörü (Normal teması)*
+*Rust Explorer — Sekmeler, Hızlı Erişim, sürücüler ve NovaWinDemo proje klasörü (Normal teması)*
 
 ![Görev Yöneticisi — Performans sayfasında işlemci grafiği, bellek, diskler, Ethernet ve GPU](docs/screenshots/task-manager.webp)
 
@@ -86,15 +85,15 @@
 
 *Ayarlar — Ekran, ses, güç, depolama ve ağ seçenekleri (Normal teması)*
 
-![Not Defteri — WinRust temasına uyum sağlayan sekmeli metin düzenleyicisi ve örnek notlar](docs/screenshots/notepad.webp)
+![Not Defteri — NovaWin temasına uyum sağlayan sekmeli metin düzenleyicisi ve örnek notlar](docs/screenshots/notepad.webp)
 
-*Not Defteri — WinRust temasına uyum sağlayan sekmeli metin düzenleyicisi ve örnek notlar (Normal teması)*
+*Not Defteri — NovaWin temasına uyum sağlayan sekmeli metin düzenleyicisi ve örnek notlar (Normal teması)*
 
 ## Kurulum
 
-1. [En son sürümden](https://github.com/HuhDept/WinRust/releases/latest) `WinRust.exe` dosyasını indirin (Windows 10 veya 11, x64).
+1. [En son sürümden](https://github.com/Gorgogito/NovaWin/releases/latest) `NovaWin.exe` dosyasını indirin (Windows 10 veya 11, x64).
 2. Dosyayı yönetici olarak çalıştırın.
-3. Kurulum penceresi küçük bir masaüstüne benzer. Her pencere ve görev çubuğu birer bileşeni temsil eder. İstediklerinizi seçip **Yükle (Install)** düğmesine basın. WinRust kurulu değilse disk analizi, fotoğraf görüntüleyici ve Ayarlar önceden seçilidir. Bunlar Windows’ta hiçbir şeyi değiştirmez veya kaldırmaz. Kurulu bir bileşeni kaldırmak için üzerine tıklayın. Kurulum programı Windows’ta bir öğeyi değiştirmeden veya kaldırmadan önce ne yapacağını açıklayıp onay ister. Bileşenler bağımlılık sırasına göre kurulur. Bir bileşenin atlanması veya kurulamaması diğerlerini etkilemez. İşlem sonunda her pencere kendi sonucunu gösterir.
+3. Kurulum penceresi küçük bir masaüstüne benzer. Her pencere ve görev çubuğu birer bileşeni temsil eder. İstediklerinizi seçip **Yükle (Install)** düğmesine basın. NovaWin kurulu değilse disk analizi, fotoğraf görüntüleyici ve Ayarlar önceden seçilidir. Bunlar Windows’ta hiçbir şeyi değiştirmez veya kaldırmaz. Kurulu bir bileşeni kaldırmak için üzerine tıklayın. Kurulum programı Windows’ta bir öğeyi değiştirmeden veya kaldırmadan önce ne yapacağını açıklayıp onay ister. Bileşenler bağımlılık sırasına göre kurulur. Bir bileşenin atlanması veya kurulamaması diğerlerini etkilemez. İşlem sonunda her pencere kendi sonucunu gösterir.
 
 **Önce denemek için** henüz hiçbir bileşen kurulmamışken **Yüklemeden 15 dakika dene** seçeneğini kullanın. Çubuk, Başlat ve hızlı ayarlar geçici bir klasörden çalışır. Süre dolunca kapanır ve Windows görev çubuğu geri gelir. Hiçbir şey kurulmaz.
 
@@ -105,34 +104,34 @@ Windows Search isteğe bağlıdır. Bu hizmetin çıkarıldığı sadeleştirilm
 
 Kullanıcı Hesabı Denetimi (UAC) **başka bir yöneticinin** parolasını isterse kullanıcıya özel ayarlar yine oturum açmış kullanıcıya uygulanır. Bunlara başlangıç girdileri, zamanlanmış görevler, PowerShell profili ve arama izinleri dahildir. Kurulum programı oturum açan kullanıcıyı belirleyemezse hiçbir değişiklik yapmadan durur.
 
-**Otomatik güncellemeler.** İlk kurulumdan sonra `WinRust-update` adlı zamanlanmış görev, SYSTEM hesabıyla UAC istemi göstermeden sistem açılışında ve günde bir kez son sürümü denetler. Yeni `WinRust.exe` dosyasını ve sürümle ayrıca dağıtılan programları indirir. Her dosyayı proje anahtarıyla imzalanmış dosya listesine göre doğrular. Değiştirilmiş veya imzasız sürümleri reddeder. Yeni `WinRust.exe` yalnızca önceden kurulmuş ve pakettekinden farklı olan dosyaları değiştirir. Açık programlar bir sonraki çalıştırmada, örneğin oturum açıldığında veya bilgisayar yeniden başlatıldığında yeni sürüme geçer. Günlük için `%ProgramData%\plugin-launcher\install.log` dosyasındaki `autoupdate:` satırlarına bakın. Otomatik güncellemeleri kapatmak için Görev Zamanlayıcı’da `WinRust-update` görevini devre dışı bırakın. **WinRust’ı kaldır** seçeneği bu görevi siler.
+**Otomatik güncellemeler.** İlk kurulumdan sonra `NovaWin-update` adlı zamanlanmış görev, SYSTEM hesabıyla UAC istemi göstermeden sistem açılışında ve günde bir kez son sürümü denetler. Yeni `NovaWin.exe` dosyasını ve sürümle ayrıca dağıtılan programları indirir. Her dosyayı proje anahtarıyla imzalanmış dosya listesine göre doğrular. Değiştirilmiş veya imzasız sürümleri reddeder. Yeni `NovaWin.exe` yalnızca önceden kurulmuş ve pakettekinden farklı olan dosyaları değiştirir. Açık programlar bir sonraki çalıştırmada, örneğin oturum açıldığında veya bilgisayar yeniden başlatıldığında yeni sürüme geçer. Günlük için `%ProgramData%\plugin-launcher\install.log` dosyasındaki `autoupdate:` satırlarına bakın. Otomatik güncellemeleri kapatmak için Görev Zamanlayıcı’da `NovaWin-update` görevini devre dışı bırakın. **NovaWin’ı kaldır** seçeneği bu görevi siler.
 
-**Elle güncelleme.** Sürümler sayfasından yeni `WinRust.exe` dosyasını indirin, yönetici olarak çalıştırın ve ilk sayfada **Güncelle… (Update…)** düğmesine basın. Düğme, kurulu bileşenlerden en az biri pakettekinden farklıysa görünür. Farklı bileşenler işaretlidir. Değişmesini istemediklerinizin işaretini kaldırıp **Güncelle** düğmesine basın. Ayarlarınız ve Windows’un kaydedilmiş ilk değerleri korunur.
+**Elle güncelleme.** Sürümler sayfasından yeni `NovaWin.exe` dosyasını indirin, yönetici olarak çalıştırın ve ilk sayfada **Güncelle… (Update…)** düğmesine basın. Düğme, kurulu bileşenlerden en az biri pakettekinden farklıysa görünür. Farklı bileşenler işaretlidir. Değişmesini istemediklerinizin işaretini kaldırıp **Güncelle** düğmesine basın. Ayarlarınız ve Windows’un kaydedilmiş ilk değerleri korunur.
 
 **Dil seçimi.** Kurulum programı İngilizce açılır. Pencerenin köşesindeki açılır menüden **Türkçe** seçebilirsiniz. Desteklenen diller İngilizce, Rusça, Japonca, Brezilya Portekizcesi, Basitleştirilmiş Çince, Çekçe, İspanyolca, Almanca, Fransızca, Türkçe, Geleneksel Çince (Tayvan), Korece ve Ukraynacadır. Çevirisi eksik metinler İngilizce görünür. Aynı listeye çubuktaki dişli simgesinden **Bar settings → Language** (Çubuk ayarları → Dil) veya rust-settings uygulamasında **Kişiselleştirme → Arayüz dili** üzerinden ulaşabilirsiniz.
 
-Seçim `%ProgramData%\WinRust\lang.txt` dosyasına kaydedilir (`en`, `ru`, `ja`, `pt`, `zh`, `cs`, `es`, `de`, `fr`, `tr`, `zh-TW`, `ko`, `uk`). Çalışan tüm WinRust programları bir saniye içinde yeni dile geçer. Yeniden başlatmak gerekmez. Pencere açılırken oluşturulan menüler ve sütun başlıkları gibi metinler pencereyi yeniden açtığınızda güncellenir.
+Seçim `%ProgramData%\NovaWin\lang.txt` dosyasına kaydedilir (`en`, `ru`, `ja`, `pt`, `zh`, `cs`, `es`, `de`, `fr`, `tr`, `zh-TW`, `ko`, `uk`). Çalışan tüm NovaWin programları bir saniye içinde yeni dile geçer. Yeniden başlatmak gerekmez. Pencere açılırken oluşturulan menüler ve sütun başlıkları gibi metinler pencereyi yeniden açtığınızda güncellenir.
 
 </details>
 
 ## Antivirüs uyarıları
 
-Bazı antivirüsler (Kaspersky, ESET ve VirusTotal’daki bazı tarama motorları) `WinRust.exe` dosyasını şüpheli olarak işaretleyebilir veya paketten çıkan programlardan birini silebilir. Proje ekibine göre bu uyarılar bilinen bir zararlı yazılım imzasından ziyade sezgisel tespitlere dayanıyor. Ekibin sıraladığı olası nedenler şunlar.
+Bazı antivirüsler (Kaspersky, ESET ve VirusTotal’daki bazı tarama motorları) `NovaWin.exe` dosyasını şüpheli olarak işaretleyebilir veya paketten çıkan programlardan birini silebilir. Proje ekibine göre bu uyarılar bilinen bir zararlı yazılım imzasından ziyade sezgisel tespitlere dayanıyor. Ekibin sıraladığı olası nedenler şunlar.
 
 - Çalıştırılabilir dosyanın henüz kod imzası yok.
 - Tüm programlar tek dosyada taşınıyor ve kurulum sırasında çıkarılıyor.
-- WinRust, Windows kabuğunun görevlerini üstleniyor. Oturum açıldığında programlarını zamanlanmış görevlerle başlatıyor, Windows tuşuyla kullanılan kısayolları dinliyor, Explorer ve Windows Search’ü durduruyor.
+- NovaWin, Windows kabuğunun görevlerini üstleniyor. Oturum açıldığında programlarını zamanlanmış görevlerle başlatıyor, Windows tuşuyla kullanılan kısayolları dinliyor, Explorer ve Windows Search’ü durduruyor.
 
-İndirdiğiniz dosyayı kontrol etmek için `Get-FileHash WinRust.exe` çıktısını aynı sürümün `manifest.txt` dosyasındaki özet değeriyle karşılaştırın. Değerler eşleşmelidir. Projenin anahtarıyla imzalanan bu listeyi otomatik güncelleyici de denetler. Kaynak kodun tamamı bu depoda bulunur. Sürekli entegrasyon sistemi (CI) gönderilen her değişikliği derleyip test eder.
+İndirdiğiniz dosyayı kontrol etmek için `Get-FileHash NovaWin.exe` çıktısını aynı sürümün `manifest.txt` dosyasındaki özet değeriyle karşılaştırın. Değerler eşleşmelidir. Projenin anahtarıyla imzalanan bu listeyi otomatik güncelleyici de denetler. Kaynak kodun tamamı bu depoda bulunur. Sürekli entegrasyon sistemi (CI) gönderilen her değişikliği derleyip test eder.
 
 Kurulum programı bir dosyanın kaldırıldığını bildirirse proje ekibi antivirüs karantinasını kontrol etmenizi, yanlış alarm olduğunu doğruladığınız dosyayı geri yüklemenizi ve durumu antivirüs üreticisine bildirmenizi öneriyor. Çoğu üreticinin bunun için bir web formu var.
 
 ## Kaldırma
 
-- Kurulum programının ilk sayfasındaki **WinRust’ı kaldır (Remove WinRust)** seçeneği Windows Search’ü, görev çubuğunu, Explorer’ı ve hizmetleri eski hâline getirir.
-- Kurulum programı yoksa (örneğin antivirüs sildiyse) **Ayarlar → Uygulamalar → Yüklü uygulamalar → WinRust → Kaldır** yolunu izleyin.
+- Kurulum programının ilk sayfasındaki **NovaWin’ı kaldır (Remove NovaWin)** seçeneği Windows Search’ü, görev çubuğunu, Explorer’ı ve hizmetleri eski hâline getirir.
+- Kurulum programı yoksa (örneğin antivirüs sildiyse) **Ayarlar → Uygulamalar → Yüklü uygulamalar → NovaWin → Kaldır** yolunu izleyin.
 - Tek bir eklentiyi kaldırmak için `plugin-launcher uninstall <plugin>` komutunu kullanın. [Komut satırı bölümüne bakın](#komut-satırı).
-- **Görev çubuğu veya masaüstü kaybolursa** Ctrl+Alt+Del → Görev Yöneticisi → Yeni görevi çalıştır yolunu izleyip `explorer.exe` yazın. Ardından kurulum programını açıp **WinRust’ı kaldır** düğmesine basın.
+- **Görev çubuğu veya masaüstü kaybolursa** Ctrl+Alt+Del → Görev Yöneticisi → Yeni görevi çalıştır yolunu izleyip `explorer.exe` yazın. Ardından kurulum programını açıp **NovaWin’ı kaldır** düğmesine basın.
 
 Kaldırma sırasında `rust-explorer`, hizmetlerin başlangıç ayarlarını ve svchost gruplama eşiğini kurulumdan önce kaydedilen değerlere döndürür. Başlangıç ayarları değişen hizmetler de önceki çalışma durumuna göre başlatılır veya durdurulur. Eski sürümler yalnızca kaydettikleri değerleri geri yükleyebilir.
 
@@ -149,9 +148,9 @@ Alt+Boşluk ile tüm NTFS sürücülerinde dosya arayın. topbar kuruluysa Win+R
 
 Dosya sonuçlarının üzerinde hesap makinesi (`2+2*2` yazın, Enter ile sonucu kopyalayın), ada göre Windows araçları ve ayarları, program sonlandırma (`kill <name>`) ve mod komutları görünür.
 
-**Mod mağazası** Başlat’ın üst kısmına sabitlenmiştir. `mods` yazarak da açabilirsiniz. Topluluğun WinRust mod dilinde hazırladığı modlar kısayollar, arama komutları, zamanlayıcılar, pencere, pil veya pano değişikliklerine verilen tepkiler, çubuk araçları ve metin kısaltmalarını genişletme işlevleri sunar. Modlar yalıtılmış ortamda çalışır. İzinler kurulumdan önce gösterilir. İncelenip imzalanan modlar **✓ Moderatör tarafından kontrol edildi** etiketi taşır. [Kendi modunuzu oluşturun](mods/README.md).
+**Mod mağazası** Başlat’ın üst kısmına sabitlenmiştir. `mods` yazarak da açabilirsiniz. Topluluğun NovaWin mod dilinde hazırladığı modlar kısayollar, arama komutları, zamanlayıcılar, pencere, pil veya pano değişikliklerine verilen tepkiler, çubuk araçları ve metin kısaltmalarını genişletme işlevleri sunar. Modlar yalıtılmış ortamda çalışır. İzinler kurulumdan önce gösterilir. İncelenip imzalanan modlar **✓ Moderatör tarafından kontrol edildi** etiketi taşır. [Kendi modunuzu oluşturun](mods/README.md).
 
-- Sonuçlardan çıkarmak istediğiniz konumları `%APPDATA%\WinRust\search-exclude.txt` dosyasına satır başına bir tane yazın. `D:\Builds` klasörü ve içeriğini, `W:` tüm sürücüyü, `node_modules` ise her konumda bu adı taşıyan dosya ve klasörleri dışlar. Değişiklik bir sonraki aramada geçerlidir.
+- Sonuçlardan çıkarmak istediğiniz konumları `%APPDATA%\NovaWin\search-exclude.txt` dosyasına satır başına bir tane yazın. `D:\Builds` klasörü ve içeriğini, `W:` tüm sürücüyü, `node_modules` ise her konumda bu adı taşıyan dosya ve klasörleri dışlar. Değişiklik bir sonraki aramada geçerlidir.
 - Bir sürücünün dizine eklenmesini durdurmak için Görev Zamanlayıcı’yı yönetici olarak açıp `rs-search-<letter>` görevini devre dışı bırakın. Güncelleme ve yeniden kurulum bu tercihi korur.
 - Dosya içeriğinde aramak için `text:phrase *.rs C:\folder` kullanın. Uzantı ve klasör isteğe bağlıdır. Varsayılan konum kullanıcı profilinizdir. Düz metin, PDF ve Office belgeleri en son değiştirilenlerden başlanarak okunur. Arka planda içerik dizini oluşturulmaz. İlk arama dosyaları okuduğundan ve antivirüs her dosyayı açılırken taradığından dakikalar sürebilir. Sonrakiler saniyeler sürer. Veriler `%LOCALAPPDATA%\rs-search\content.bin` dosyasında saklanır. Yüz binlerce dosya için birkaç yüz MB gerekebilir.
 
@@ -210,18 +209,18 @@ Sekmeli dosya yöneticisini ve masaüstünü sağlar. Sol bölmede Geri Dönüş
 **topbar gerektirir.** Klasör ve sürücüler rust-explorer ile açılır. **Explorer artık Windows kabuğu olarak çalışmaz.** topbar çalışmayı durdurursa Explorer kendiliğinden geri gelir. Yeni kurulumlarda özgün değerler yedeklenebiliyorsa InventorySvc ve DoSvc hizmetlerinin başlangıç ayarlarıyla svchost gruplama eşiği değiştirilir.
 
 - Yerleşik kopyalama aracı SSD’lerde birden çok dosyayı eş zamanlı, büyük dosyaları arabelleksiz kopyalar. İlerleme durum çubuğunda görünür.
-- Sağ tıklama menüsünden **ZIP olarak sıkıştır** (tüm çekirdekler) veya **Buraya çıkar** (ZIP ve 7z) seçilebilir. WinRust kendi ZIP motorunu kullanır. `.zip` dosyalarını klasör gibi gezebilir, içlerinden dosya kopyalayabilir veya açabilirsiniz.
+- Sağ tıklama menüsünden **ZIP olarak sıkıştır** (tüm çekirdekler) veya **Buraya çıkar** (ZIP ve 7z) seçilebilir. NovaWin kendi ZIP motorunu kullanır. `.zip` dosyalarını klasör gibi gezebilir, içlerinden dosya kopyalayabilir veya açabilirsiniz.
 - Diğer programlardaki **Klasörde göster** komutu dosyayı seçer. İndirilenler, Belgeler, Masaüstü, Resimler, Müzik, Videolar ve sabitlenmiş klasörlerde açık pencere yokken de çalışır. Farenin geri ve ileri düğmeleri desteklenir.
 - Masaüstüne sağ tıklayarak simge ve metinleri gizleyebilir veya boyutlandırabilir, Görüntü ayarları ve Kişiselleştir seçeneklerine ulaşabilirsiniz. Masaüstü ve klasör menülerinden o konumda cmd veya PowerShell’i yönetici olarak açabilirsiniz.
 - Telefonlar ve kameralar Taşınabilir cihazlar altında görünür. İçeriklerine göz atabilir ve dosyaları açabilirsiniz.
 
 ### rust-explorer-app
 
-Yalnızca rust-explorer dosya yöneticisini standart Windows görev çubuğuyla kullanmanızı sağlar. Başlat’ta **WinRust Explorer** adıyla görünür. topbar gerektirmez. Sadece program dosyası ve kısayol ekler.
+Yalnızca rust-explorer dosya yöneticisini standart Windows görev çubuğuyla kullanmanızı sağlar. Başlat’ta **NovaWin Explorer** adıyla görünür. topbar gerektirmez. Sadece program dosyası ve kısayol ekler.
 
 ### wiztree
 
-Disk kullanımını harita üzerinde gösterir. Başlat’ta **WinRust Disk** adıyla görünür. Sadece program dosyası ve kısayol ekler.
+Disk kullanımını harita üzerinde gösterir. Başlat’ta **NovaWin Disk** adıyla görünür. Sadece program dosyası ve kısayol ekler.
 
 ### photoview
 
@@ -229,7 +228,7 @@ Hızlı bir fotoğraf görüntüleyicisidir. **Birlikte aç** menüsüne eklenir
 
 ### wintools
 
-WinRust temasına uyan Not Defteri, Hesap Makinesi, Kayıt Defteri Düzenleyicisi, Olay Görüntüleyicisi, Aygıt Yöneticisi, Disk Yönetimi, medya oynatıcı ve açılır bildirimler sunar. Disk Yönetimi yalnızca sistem dışı birimleri biçimlendirir, yeniden boyutlandırır, oluşturur veya siler. Yalnızca kendi bildirimlerini gösterir.
+NovaWin temasına uyan Not Defteri, Hesap Makinesi, Kayıt Defteri Düzenleyicisi, Olay Görüntüleyicisi, Aygıt Yöneticisi, Disk Yönetimi, medya oynatıcı ve açılır bildirimler sunar. Disk Yönetimi yalnızca sistem dışı birimleri biçimlendirir, yeniden boyutlandırır, oluşturur veya siler. Yalnızca kendi bildirimlerini gösterir.
 
 IFEO üzerinden Not Defteri, Hesap Makinesi, regedit, Olay Görüntüleyicisi, Aygıt Yöneticisi, Disk Yönetimi ve Windows Media Player çağrıları bu araçlara yönlendirilir. Kaldırıldığında özgün uygulamalar geri gelir.
 
@@ -244,13 +243,13 @@ Rust ile yazılmış Ayarlar uygulaması şu seçenekleri sunar.
 - **Güvenlik** sayfasında antivirüs, güvenlik duvarı, SmartScreen, bellek bütünlüğü, Güvenli Önyükleme ve TPM durumuyla son tespitler görünür. Hızlı, tam veya klasöre özel tarama yapabilir ve virüs tanımlarını güncelleyebilirsiniz. Korumayı kapatma seçeneği Windows’un kendi penceresini açar.
 - **Canlı duvar kâğıtları.** Kişiselleştirme sayfası Wallpaper Engine’de abone olduğunuz videoları listeler. Seçtiğiniz video masaüstü simgelerinin arkasında oynar. Her ekran için ses düzeyi, hız, doldurma veya sığdırma ve oyunlarda ya da tam ekranda duraklatma ayarları yapılabilir. Sahne ve web türündeki duvar kâğıtları desteklenmez. **Video ekle…** ile kendi videolarınızı da kullanabilirsiniz.
 
-Yalnızca dosya ve kısayol eklenir. Win+I ve çubuk menüleri WinRust Ayarları’nı açar. Az kullanılan birkaç sayfa için Windows Ayarları açılmaya devam eder.
+Yalnızca dosya ve kısayol eklenir. Win+I ve çubuk menüleri NovaWin Ayarları’nı açar. Az kullanılan birkaç sayfa için Windows Ayarları açılmaya devam eder.
 
 ### rust-shortcuts
 
-Başlat menüsündeki **WinRust Shortcuts** ile kayıtlı altı aracın (`rust-search`, `topbar`, `rust-explorer`, `rtaskmgr-win32`, `photoview`, `wiztree`) genel ve pencere içi kısayollarını görüntüleyip değiştirebilirsiniz. Tuş birleşimlerini kaydetme, çakışma denetimi, değişiklikleri anında uygulama ve varsayılanlara dönme desteklenir.
+Başlat menüsündeki **NovaWin Shortcuts** ile kayıtlı altı aracın (`rust-search`, `topbar`, `rust-explorer`, `rtaskmgr-win32`, `photoview`, `wiztree`) genel ve pencere içi kısayollarını görüntüleyip değiştirebilirsiniz. Tuş birleşimlerini kaydetme, çakışma denetimi, değişiklikleri anında uygulama ve varsayılanlara dönme desteklenir.
 
-Program dosyası, kısayol ve `%APPDATA%\WinRust\shortcuts.txt` eklenir. Standart Windows, iletişim kutusu ve kabuk kısayolları (`Ctrl+C`, `Ctrl+X`, `Ctrl+V`, `Ctrl+A`, `Esc`, `Shift+Delete`, `Alt+Tab`, `Win+1..9` vb.), `wintools`, `rust-settings` ve `rust-search` mod kısayolları bilinçli olarak bu dosyanın dışında tutulur.
+Program dosyası, kısayol ve `%APPDATA%\NovaWin\shortcuts.txt` eklenir. Standart Windows, iletişim kutusu ve kabuk kısayolları (`Ctrl+C`, `Ctrl+X`, `Ctrl+V`, `Ctrl+A`, `Esc`, `Shift+Delete`, `Alt+Tab`, `Win+1..9` vb.), `wintools`, `rust-settings` ve `rust-search` mod kısayolları bilinçli olarak bu dosyanın dışında tutulur.
 
 ### debloat
 
@@ -264,7 +263,7 @@ Tiny11 gibi Clipchamp, Haberler, Hava Durumu, Xbox ekran katmanları, Teams, Cor
 
 ### Masaüstü menüleri
 
-WinRust masaüstünde boş bir alana sağ tıklayıp **Simge menülerinde WinRust temasını kullan** seçeneğini etkinleştirin. Simge bağlam menülerinin üst düzeyi geçerli görünüme uyar. Varsayılan olarak kapalı olan bu seçenek menüyü bir sonraki açışınızda uygulanır. Kabuk komutları ve uzantı alt menüleri normal işleyişini korur. Kendi öğelerini çizen uzantılar bunu sürdürür.
+NovaWin masaüstünde boş bir alana sağ tıklayıp **Simge menülerinde NovaWin temasını kullan** seçeneğini etkinleştirin. Simge bağlam menülerinin üst düzeyi geçerli görünüme uyar. Varsayılan olarak kapalı olan bu seçenek menüyü bir sonraki açışınızda uygulanır. Kabuk komutları ve uzantı alt menüleri normal işleyişini korur. Kendi öğelerini çizen uzantılar bunu sürdürür.
 
 Kaldırma işlemi değişikliklerden önce kaydedilen ayarları geri yükler. `purge` işlemi bunun dışındadır.
 
@@ -291,13 +290,13 @@ Kaldırma işlemi değişikliklerden önce kaydedilen ayarları geri yükler. `p
 
 Ayarlar penceresinden çubuğun konumunu (alt, üst, sol veya sağ), simge boyutunu ve otomatik gizlemeyi ayarlayabilirsiniz. Yan kenardaki çubukta yalnızca simgeler görünür ve paneller çubuğun yanında açılır. Win+Alt+T açık pencereleri döşer.
 
-Görünümün Windows ile birlikte değişmesi için **Kayıtlı görünümler → Windows’u izle** bölümünde **Açık** ve **Koyu** modların her biri için bir görünüm seçin. Windows’ta uygulama ve sistem modları farklıysa WinRust **uygulama** modunu izler. **Sabit görünümü kullan** daha önce elle yapılandırdığınız ayarları geri getirir. Doğrudan tema seçmeniz veya görünüm uygulamanız da otomatik geçişi kapatır.
+Görünümün Windows ile birlikte değişmesi için **Kayıtlı görünümler → Windows’u izle** bölümünde **Açık** ve **Koyu** modların her biri için bir görünüm seçin. Windows’ta uygulama ve sistem modları farklıysa NovaWin **uygulama** modunu izler. **Sabit görünümü kullan** daha önce elle yapılandırdığınız ayarları geri getirir. Doğrudan tema seçmeniz veya görünüm uygulamanız da otomatik geçişi kapatır.
 
-İsteğe bağlı `%ProgramData%\WinRust\windows-looks.txt` dosyası ayrı satırlarda `light=<kayıtlı görünüm adı>` ve `dark=<kayıtlı görünüm adı>` girdilerini içerir. Girdilerden biri eksikse veya bir görünüm silindiyse sabit görünüm kullanılır. Windows modunu değiştirmek kayıtlı görünümleri veya elle ayarlanan görünüm dosyalarını değiştirmez.
+İsteğe bağlı `%ProgramData%\NovaWin\windows-looks.txt` dosyası ayrı satırlarda `light=<kayıtlı görünüm adı>` ve `dark=<kayıtlı görünüm adı>` girdilerini içerir. Girdilerden biri eksikse veya bir görünüm silindiyse sabit görünüm kullanılır. Windows modunu değiştirmek kayıtlı görünümleri veya elle ayarlanan görünüm dosyalarını değiştirmez.
 
-Stil seçimi `%ProgramData%\WinRust\style.txt` dosyasına kaydedilir.
+Stil seçimi `%ProgramData%\NovaWin\style.txt` dosyasına kaydedilir.
 
-Turkuaz tonlarında yüzen bir çubuk için [Mist Teal](assets/themes/mist-teal.txt) dosyasındaki iki satırı UTF-8 biçimindeki `%ProgramData%\WinRust\themes.txt` dosyasının sonuna ekleyin. **Çubuk ayarları → Kayıtlı görünümler** bölümünden **Mist Teal Light** veya **Mist Teal Dark** seçin.
+Turkuaz tonlarında yüzen bir çubuk için [Mist Teal](assets/themes/mist-teal.txt) dosyasındaki iki satırı UTF-8 biçimindeki `%ProgramData%\NovaWin\themes.txt` dosyasının sonuna ekleyin. **Çubuk ayarları → Kayıtlı görünümler** bölümünden **Mist Teal Light** veya **Mist Teal Dark** seçin.
 
 Alt+Tab ve görev çubuğu pencere önizlemelerinin kenarlarını yarı saydam yapmak için çubuk ayarlarının saydamlık bölümünde **Saydam önizleme arka planı** seçeneğini açın. Pencere kartları, başlıklar ve canlı küçük resimler opak kalır. Bu seçenek varsayılan olarak kapalıdır ve **Çubuk opaklığı** ayarından bağımsızdır.
 
@@ -309,7 +308,7 @@ Alt+Tab ve görev çubuğu pencere önizlemelerinin kenarlarını yarı saydam y
 
 ![Projenin karşılaştırma grafiği. Dosya aramada 185 kat, ZIP oluşturmada 64 kat, klasör açmada 7 kat hız ve yaklaşık sekizde bir kabuk belleği kullanımı.](docs/screenshots/benchmark.webp)
 
-| Ölçüm | Windows | WinRust | Fark |
+| Ölçüm | Windows | NovaWin | Fark |
 |---|---:|---:|---:|
 | C: sürücüsünün tamamında dosya arama (`dir /s` ve rust-search) | 8.340 ms | 45 ms | **185×** |
 | Klasör penceresi açma | 420 ms | 60 ms | **7×** |
@@ -323,7 +322,7 @@ Proje ekibinin özetine göre hız ve boyut testlerinde %61–99 iyileşme gör�
 <details>
 <summary><b>Tüm ölçümler, testlerin sınırlamaları ve arka plan yükü</b></summary>
 
-| Ölçüm | Windows | WinRust | Fark |
+| Ölçüm | Windows | NovaWin | Fark |
 |---|---|---|---|
 | Dosya arama (tek klasörde `dir /s`, tüm C: sürücüsünde rust-search) | 8.340 ms | 45 ms | **185×** · %99,5 daha hızlı |
 | Aynı arama, `Get-ChildItem -Recurse` ile karşılaştırma | 16.200 – 28.600 ms | 45 ms | **360–636×** · %99,7–99,8 daha hızlı |
@@ -339,7 +338,7 @@ Proje ekibinin özetine göre hız ve boyut testlerinde %61–99 iyileşme gör�
 
 **Testlerin sınırları.** rs, bellekte 53 MB yer kaplayan hazır bir MFT dizininde arama yapar. `dir` ve PowerShell diski baştan tarar. Test sırasında explorer.exe pencereleriyle birlikte açık kaldığından bellek kazancı biraz yüksek görünür. Windows Search ve Windows’un kendi Görev Yöneticisi ile doğrudan karşılaştırma yapılmadı.
 
-Kopyalama ve ZIP testleri (`cargo test -p rust-explorer --release bench -- --ignored`) yeni yazılmış verilerle birer kez çalıştırıldı. Her iki taraf da verileri bellek önbelleğinden okudu. WinRust her dosyayı ayrı bir çekirdekte sıkıştırdığından ZIP dosyası biraz daha büyük oldu (0,7 MB’a karşı 0,9 MB).
+Kopyalama ve ZIP testleri (`cargo test -p rust-explorer --release bench -- --ignored`) yeni yazılmış verilerle birer kez çalıştırıldı. Her iki taraf da verileri bellek önbelleğinden okudu. NovaWin her dosyayı ayrı bir çekirdekte sıkıştırdığından ZIP dosyası biraz daha büyük oldu (0,7 MB’a karşı 0,9 MB).
 
 ### Arka plan yükü
 
@@ -360,28 +359,28 @@ Aynı bilgisayarda sürekli çalışan programlar, v0.5.7’de olay tabanlı iş
 
 [Discord topluluğunda](https://discord.gg/5H4r7kBsxP) diğer kullanıcılarla ve geliştiriciyle İngilizce veya Rusça sohbet edebilir, yardım alabilir, fikirlerinizi ve masaüstü düzeninizi paylaşabilirsiniz.
 
-- **Hata mı buldunuz veya bir özellik mi istiyorsunuz?** [Yeni bir kayıt açın](https://github.com/HuhDept/WinRust/issues/new). Windows sürümünüzü ve kurulu eklentileri belirtin. Sorun kurulumla ilgiliyse `%ProgramData%\plugin-launcher\install.log` dosyasının son kısmını ekleyin. İngilizce veya Rusça yazabilirsiniz.
+- **Hata mı buldunuz veya bir özellik mi istiyorsunuz?** [Yeni bir kayıt açın](https://github.com/Gorgogito/NovaWin/issues/new). Windows sürümünüzü ve kurulu eklentileri belirtin. Sorun kurulumla ilgiliyse `%ProgramData%\plugin-launcher\install.log` dosyasının son kısmını ekleyin. İngilizce veya Rusça yazabilirsiniz.
 - **Çekme isteklerinizi bekliyoruz.** Her çekme isteği (PR) tek bir düzeltme veya özellik içermelidir. Kodu derleyip test edin (`cargo test --workspace`). Çok sayıda farklı değişikliği birleştiren büyük PR’lar incelemesi zor olduğundan kapatılır.
 - **Çeviriler** kaynak kodda, `common/` içindeki `t!` ve `tf!` makrolarında yer alır. Yeni bir dili hem burada hem de her metinde tanımlamanız gerekir.
 
 ## Yıldız geçmişi
 
 <p align="center">
-  <a href="https://star-history.com/#HuhDept/WinRust&amp;Date">
+  <a href="https://star-history.com/#Gorgogito/NovaWin&amp;Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date&amp;theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date">
-      <img alt="HuhDept/WinRust yıldız geçmişi" src="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Gorgogito/NovaWin&amp;type=Date&amp;theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Gorgogito/NovaWin&amp;type=Date">
+      <img alt="Gorgogito/NovaWin yıldız geçmişi" src="https://api.star-history.com/svg?repos=Gorgogito/NovaWin&amp;type=Date" width="100%">
     </picture>
   </a>
 </p>
 
 ## Katkıda bulunanlar
 
-<p align="center">WinRust’ın geliştirilmesine katkıda bulunan herkese teşekkürler.</p>
+<p align="center">NovaWin’ın geliştirilmesine katkıda bulunan herkese teşekkürler.</p>
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=HuhDept/WinRust" alt="WinRust’a katkıda bulunanlar">
+  <a href="https://github.com/Gorgogito/NovaWin/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=Gorgogito/NovaWin" alt="NovaWin’a katkıda bulunanlar">
   </a>
 </p>
 
@@ -391,7 +390,7 @@ Aynı bilgisayarda sürekli çalışan programlar, v0.5.7’de olay tabanlı iş
 
 ```mermaid
 flowchart LR
-  installer["WinRust.exe<br/>plugin-launcher"]
+  installer["NovaWin.exe<br/>plugin-launcher"]
 
   subgraph shell["Kabuk"]
     topbar["topbar"]
@@ -434,7 +433,7 @@ src/            Kurulum programı (plugin-launcher.exe)
   main.rs         PLUGINS tablosu. Ad, metinler, kurma ve kaldırma işlevleri, simge
   install/        Her eklentinin yaptığı değişiklikler ve geri alma işlemleri (eklenti başına bir dosya)
   cli.rs, ui.rs   Komut satırı ve pencere. İkisi de aynı kurulum işlevlerini çağırır.
-common/         winrust-common. Dil seçimi (t!/tf!, 13 dil), arayüz stilleri ve paletleri,
+common/         novawin-common. Dil seçimi (t!/tf!, 13 dil), arayüz stilleri ve paletleri,
                 reg.exe çıktı ayrıştırıcısı ve NTFS MFT okuyucusu
 plugins/        Her eklentinin kaynak kodu ayrı bir Rust paketinde (crate)
 ReShell/        topbar ile gelen reshell (masaüstü kısayolları ve topbar için kurtarma işlevi)
@@ -467,7 +466,7 @@ Tüm eklentileri içeren `target\release\plugin-launcher.exe` oluşturulur. Test
 | `user-mode.ps1`, `dev-update.ps1` | Geliştirici modunda topbar, rust-explorer, rs-shell ve reshell’i Explorer açıkken `%LOCALAPPDATA%` üzerinden çalıştırır. Yönetici yetkisi olmadan değiştirmenizi sağlar. |
 | `check.ps1` | Üç projenin de Clippy denetimlerini ve testlerini çalıştırır. Kodlama ajanlarına yönelik notlar [AGENTS.md](AGENTS.md) dosyasındadır. |
 | `bench.ps1` | Arama ve Görev Yöneticisi performansını ölçer. |
-| `publish.ps1`, `release.ps1` | Değişiklikleri kaydedip uzak depoya gönderir ve `WinRust.exe` içeren GitHub sürümünü yayımlar. |
+| `publish.ps1`, `release.ps1` | Değişiklikleri kaydedip uzak depoya gönderir ve `NovaWin.exe` içeren GitHub sürümünü yayımlar. |
 
 ### Komut satırı
 
@@ -488,7 +487,7 @@ plugin-launcher autoupdate
 - `update`, Cargo ile oluşturulan `target\release` derlemesinde `payload\` dizininden yeniden kurulum yapar.
 - `rollback --yes` bütün bileşenleri kaldırır.
 - `try` çubuğu geçici klasörden varsayılan olarak 15 dakika çalıştırıp eski düzene döner.
-- `autoupdate`, `WinRust-update` görevinin yaptığı güncelleme denetimini hemen bir kez çalıştırır.
+- `autoupdate`, `NovaWin-update` görevinin yaptığı güncelleme denetimini hemen bir kez çalıştırır.
 
 Kurulumdan önce `plugin-launcher install rust-explorer topbar --dry-run --json` komutunu çalıştırın. Standart çıktıya `components` dizisi içeren tek bir JSON nesnesi yazılır. Her girdide 1’den başlayan sıra numarası (`order`), ad (`name`) ve uyarı (`warning`) bulunur. Örneğin `topbar` komutta ikinci sırada olsa bile listede `rust-explorer` bileşeninden önce görünür. `install` seçilen bileşenleri bu sırayla işler. Gerçek kurulumda zaten kurulu olanlar atlanır. Önizleme, kurulum programının dili dâhil hiçbir ayarı veya dosyayı değiştirmez. `--dry-run` ve `--json` seçeneklerini birlikte kullanın. Bu komuta `--yes` veya `--lang` eklemeyin.
 
@@ -498,7 +497,7 @@ Aynı komutta verilen eklentiler tablo sırasıyla kurulur (önce topbar, sonra 
 
 ### Windows masaüstüyle uyumluluk
 
-Windows Gezgini’nin masaüstüne ihtiyaç duyan duvar kâğıdı uygulamaları ve masaüstü düzenleyicileri için [Windows masaüstü modu](docs/native-desktop.md) isteğe bağlı olarak açılabilir. WinRust görev çubuğu ve araçları çalışmaya devam ederken masaüstü simgelerini ve menülerini Windows yönetir.
+Windows Gezgini’nin masaüstüne ihtiyaç duyan duvar kâğıdı uygulamaları ve masaüstü düzenleyicileri için [Windows masaüstü modu](docs/native-desktop.md) isteğe bağlı olarak açılabilir. NovaWin görev çubuğu ve araçları çalışmaya devam ederken masaüstü simgelerini ve menülerini Windows yönetir.
 
 ### Eklenti ekleme
 
@@ -507,9 +506,9 @@ Windows Gezgini’nin masaüstüne ihtiyaç duyan duvar kâğıdı uygulamaları
 3. Kurma ve kaldırma işlevlerini `src/install/<name>.rs` içinde tanımlayın. `src/install/mod.rs` dosyasına bir `mod` satırı ekleyin. Kaldırma sırasında geri yükleyebilmek için herhangi bir değişiklikten önce özgün değerleri kaydedin.
 4. `src/main.rs` içindeki `PLUGINS` tablosuna bir girdi ekleyin. Pencere, pencere yüksekliği ve komut satırı otomatik olarak güncellenir.
 
-## WinRust Mağazası
+## NovaWin Mağazası
 
-WinRust proje verilerini saklamaz. Her proje kendi `winrust.toml` dosyasını, medya içeriklerini ve indirilebilir dosyalarını sağlar. WinRust yalnızca onaylanmış projelerin dizinini ve dosya özetlerini tutar. Onaylar belirli bir Git kaydına (commit) ve görselleri de kapsayan SHA-256 özetine bağlanır. Kurulum her zaman kullanıcı hesabı düzeyinde, yönetici yetkisi olmadan yapılır. [Teknik belirtime](docs/store.md) ve [örnek bildirim dosyasına](docs/examples/winrust.toml) bakabilirsiniz.
+NovaWin proje verilerini saklamaz. Her proje kendi `novawin.toml` dosyasını, medya içeriklerini ve indirilebilir dosyalarını sağlar. NovaWin yalnızca onaylanmış projelerin dizinini ve dosya özetlerini tutar. Onaylar belirli bir Git kaydına (commit) ve görselleri de kapsayan SHA-256 özetine bağlanır. Kurulum her zaman kullanıcı hesabı düzeyinde, yönetici yetkisi olmadan yapılır. [Teknik belirtime](docs/store.md) ve [örnek bildirim dosyasına](docs/examples/novawin.toml) bakabilirsiniz.
 
 ## Lisans
 
@@ -517,6 +516,6 @@ Seçiminize göre [MIT](LICENSE-MIT) veya [Apache-2.0](LICENSE-APACHE) lisansı 
 
 ---
 
-Rust ile geliştirildi · [Discord](https://discord.gg/5H4r7kBsxP) · [Hata bildir](https://github.com/HuhDept/WinRust/issues/new) · WinRust işinize yaradıysa depoya yıldız verebilirsiniz.
+Rust ile geliştirildi · [Discord](https://discord.gg/5H4r7kBsxP) · [Hata bildir](https://github.com/Gorgogito/NovaWin/issues/new) · NovaWin işinize yaradıysa depoya yıldız verebilirsiniz.
 
 [İngilizce kaynak metin](README.md)

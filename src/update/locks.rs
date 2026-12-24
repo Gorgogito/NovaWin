@@ -7,7 +7,7 @@ pub(super) struct UpdateLock(HANDLE);
 impl UpdateLock {
     pub(super) fn acquire() -> Option<Self> {
         use windows_sys::Win32::System::Threading::{CreateMutexW, WaitForSingleObject};
-        let name = wide(r"Global\WinRust-AutoUpdate");
+        let name = wide(r"Global\NovaWin-AutoUpdate");
         let handle = unsafe { CreateMutexW(null(), 0, name.as_ptr()) };
         if handle.is_null() {
             return None;

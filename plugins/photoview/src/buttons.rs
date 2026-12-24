@@ -7,7 +7,7 @@ use windows_sys::Win32::{
     Graphics::Gdi::*,
     UI::{Input::KeyboardAndMouse::*, WindowsAndMessaging::*},
 };
-use winrust_common::{shortcuts::{self, Action}, style::{icon_face, mix, pal, style}, t};
+use novawin_common::{shortcuts::{self, Action}, style::{icon_face, mix, pal, style}, t};
 
 const WM_MOUSELEAVE: u32 = 0x02A3;
 const TIMER_HIDE: usize = 2;

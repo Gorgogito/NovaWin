@@ -72,7 +72,7 @@ pub(crate) fn refresh_status() {
         thread_local!(static SHELL: Cell<usize> = const { Cell::new(usize::MAX) });
         let shell = GetShellWindow() as usize;
         if SHELL.replace(shell) != shell {
-            SHELL_EXPLORER.store(winrust_common::settings::explorer_shell(), Relaxed);
+            SHELL_EXPLORER.store(novawin_common::settings::explorer_shell(), Relaxed);
         }
         if EXPLORER_UP.swap(up, Relaxed) && !up {
             place(BAR.load(Relaxed) as HWND); // Explorer (started for Settings) is gone and took the reserved strip with it

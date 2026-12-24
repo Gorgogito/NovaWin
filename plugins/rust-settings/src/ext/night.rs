@@ -4,8 +4,8 @@ use crate::sys::{self, wide};
 use std::{ptr::null, time::Duration};
 use windows_sys::Win32::{Foundation::*, System::Registry::HKEY_CURRENT_USER};
 
-pub const NIGHT: &str = r"Software\WinRust\NightLight";
-use winrust_common::startup::RUN_KEY as RUN;
+pub const NIGHT: &str = r"Software\NovaWin\NightLight";
+use novawin_common::startup::RUN_KEY as RUN;
 
 /// The strengths on offer: Kelvin (0 = off).
 pub const NIGHT_STEPS: [u32; 6] = [0, 5500, 4800, 4200, 3600, 2500];
@@ -28,12 +28,12 @@ pub fn set_night(k: u32) {
         // the strength chosen last: the bar's Night light tile turns the filter back on at it, not at a fixed 4800 K
         sys::set_hkcu_dword(NIGHT, "LastKelvin", k);
         if let Ok(exe) = std::env::current_exe() {
-            sys::set_hkcu_string(RUN, "WinRustNightLight", &format!("\"{}\" --nightlight", exe.display()));
+            sys::set_hkcu_string(RUN, "NovaWinNightLight", &format!("\"{}\" --nightlight", exe.display()));
             use std::os::windows::process::CommandExt;
             let _ = std::process::Command::new(exe).arg("--nightlight").creation_flags(0x0800_0000).spawn();
         }
     } else {
-        sys::set_hkcu_string(RUN, "WinRustNightLight", "");
+        sys::set_hkcu_string(RUN, "NovaWinNightLight", "");
     }
 }
 
@@ -83,7 +83,7 @@ const BASE_ENTRY: usize = 32 + 3 * 256; // u16s
 
 impl Base {
     fn file() -> Option<std::path::PathBuf> {
-        Some(std::path::PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join(r"WinRust\gamma-base.bin"))
+        Some(std::path::PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join(r"NovaWin\gamma-base.bin"))
     }
 
     fn load() -> Base {
@@ -214,7 +214,7 @@ fn confirmed_ramp(before: Option<GammaRamp>, after: Option<GammaRamp>, requested
 pub fn night_helper() {
     use windows_sys::Win32::System::Threading::CreateMutexW;
     unsafe {
-        let m = CreateMutexW(null(), 0, wide("WinRustNightLight").as_ptr());
+        let m = CreateMutexW(null(), 0, wide("NovaWinNightLight").as_ptr());
         if m.is_null() || GetLastError() == ERROR_ALREADY_EXISTS {
             return;
         }

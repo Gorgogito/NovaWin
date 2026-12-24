@@ -347,7 +347,7 @@ mod tip_tests {
     /// otherwise a fix for one theme (e.g. forcing white for dark mode) would break the light ones.
     #[test]
     fn tooltip_label_contrasts_with_its_background_in_every_theme() {
-        use winrust_common::style::{PALS, MAC_LIGHT};
+        use novawin_common::style::{PALS, MAC_LIGHT};
         let mut palettes: Vec<(String, u32, u32)> = PALS.iter().enumerate()
             .map(|(i, p)| (format!("PALS[{i}]"), p.bg, p.text)).collect();
         palettes.push(("MAC_LIGHT".into(), MAC_LIGHT.bg, MAC_LIGHT.text));

@@ -187,7 +187,7 @@ pub(super) fn set_firewall_profile(profile: u8, on: bool) -> bool {
 
 /// Turning it back on restores the level it had: "RequireAdmin" or "Block" are stricter than "Warn".
 pub(super) fn set_smartscreen(on: bool) -> bool {
-    const SAVED: &str = r"SOFTWARE\WinRust\rust-settings";
+    const SAVED: &str = r"SOFTWARE\NovaWin\rust-settings";
     let level = if on {
         sys::string(HKEY_LOCAL_MACHINE, SAVED, "SmartScreenBefore").filter(|v| !v.is_empty() && v != "Off").unwrap_or_else(|| "Warn".into())
     } else {

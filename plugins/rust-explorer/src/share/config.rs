@@ -8,7 +8,7 @@ use windows_sys::Win32::{
     Foundation::HWND,
     UI::{Shell::ShellExecuteW, WindowsAndMessaging::SW_SHOWNORMAL},
 };
-use winrust_common::reg;
+use novawin_common::reg;
 use crate::w;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -26,7 +26,7 @@ pub struct ShareConfig {
 
 
 pub fn config_path() -> Option<PathBuf> {
-    env::var_os("APPDATA").map(|a| PathBuf::from(a).join(r"WinRust\share.txt"))
+    env::var_os("APPDATA").map(|a| PathBuf::from(a).join(r"NovaWin\share.txt"))
 }
 
 pub fn parse_config(text: &str) -> ShareConfig {

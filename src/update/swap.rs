@@ -115,7 +115,7 @@ mod tests {
         fn drop(&mut self) { let _ = fs::remove_dir_all(&self.0); }
     }
     fn dir(n: &str) -> Dir {
-        let d = std::env::temp_dir().join(format!("winrust-swap-{n}-{}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("novawin-swap-{n}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&d);
         fs::create_dir_all(&d).unwrap();
         Dir(d)

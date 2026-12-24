@@ -2,7 +2,7 @@
 use super::*;
 use std::path::Path;
 use windows_sys::Win32::{UI::Input::KeyboardAndMouse::{GetFocus}};
-use winrust_common::{lang, Lang, t, tf};
+use novawin_common::{lang, Lang, t, tf};
 
 /// Today's and yesterday's local date texts, the days `friendly_date_in` names. Made once for a batch of rows, so a
 /// batch converts each row's time once instead of three times.
@@ -120,7 +120,7 @@ pub unsafe fn list_draw(lp: LPARAM) -> LRESULT {
             }
             if n == 0 {
                 // an empty folder says so instead of showing a blank list
-                let (f_big, f_txt) = (font(40, 400, winrust_common::style::icon_face()) as HFONT, font(14, 400, ui_face()) as HFONT);
+                let (f_big, f_txt) = (font(40, 400, novawin_common::style::icon_face()) as HFONT, font(14, 400, ui_face()) as HFONT);
                 SetBkMode(dc, TRANSPARENT as i32);
                 let mid = cr.bottom / 3;
                 let of = SelectObject(dc, f_big);

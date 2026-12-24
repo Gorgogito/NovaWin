@@ -15,11 +15,11 @@ pub(crate) unsafe fn icon_path(p: &str, run: bool) -> String {
     let ext = if e.as_bytes().last_chunk::<4>().is_some_and(|s| s.eq_ignore_ascii_case(b".exe")) { "" } else { ".exe" };
     for root in ["HKCU", "HKLM"] {
         let key = format!(r"{root}\Software\Microsoft\Windows\CurrentVersion\App Paths\{e}{ext}");
-        if let Some(path) = winrust_common::reg::get_text(&key, "") {
+        if let Some(path) = novawin_common::reg::get_text(&key, "") {
             return run::expand(path.trim_matches('"'));
         }
     }
-    run::app_row(p, &winrust_common::apps::catalog()).unwrap_or(e)
+    run::app_row(p, &novawin_common::apps::catalog()).unwrap_or(e)
 }
 
 // Icons load on a worker thread: SHGetFileInfoW can hang for minutes on a cloud-only file or an offline drive,
@@ -132,7 +132,7 @@ pub(crate) unsafe fn ensure_icons(h: HWND) {
         for p in need {
             let path = icon_path(&p, run);
             let mut fi: SHFILEINFOW = zeroed();
-            if winrust_common::apps::id_of(&path).is_some() {
+            if novawin_common::apps::id_of(&path).is_some() {
                 fi.hIcon = shell_item_icon(&path) as _;
             } else if run {
                 fi.hIcon = run::alias_row(&path).map_or(0, |row| shell_item_icon(&row)) as _;

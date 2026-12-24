@@ -65,7 +65,7 @@ impl Snap {
             out: audio::default_name(false),
             secure: security::all_good(),
             shortcuts: {
-                use winrust_common::shortcuts as sc;
+                use novawin_common::shortcuts as sc;
                 let tools: Vec<_> = sc::TOOLS.into_iter().filter(|t| t.is_installed()).collect();
                 sc::ALL.iter().filter(|a| tools.contains(&a.tool()) && !sc::get(**a).is_none()).count()
             },

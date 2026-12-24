@@ -11,16 +11,16 @@ pub(crate) unsafe fn open(h: HWND, reveal: bool) {
     if let Some((.., act)) = quick::split(&p) {
         return quick_act(h, act);
     }
-    if !reveal && let Some(name) = winrust_common::apps::usage_name(&p, winrust_common::apps::name_of) {
+    if !reveal && let Some(name) = novawin_common::apps::usage_name(&p, novawin_common::apps::name_of) {
         // an app started from here counts like one started from Start: both rank by it
-        std::thread::spawn(move || winrust_common::usage::bump(&name));
+        std::thread::spawn(move || novawin_common::usage::bump(&name));
     }
-    if winrust_common::apps::id_of(&p).is_some() {
+    if novawin_common::apps::id_of(&p).is_some() {
         return open_path(p); // no file: nothing to show in a folder, nothing for the recent files
     }
     recent::remember(&p); // history of opened files, shown while the search box is empty
     if reveal {
-        winrust_common::reveal(&p);
+        novawin_common::reveal(&p);
     } else {
         open_path(p);
     }
@@ -34,12 +34,12 @@ pub(crate) fn open_path(p: String) {
 
 pub(crate) fn launch_row(mut p: String) -> bool {
     use windows_sys::Win32::{System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx}, UI::Shell::{SEE_MASK_NOASYNC, SHELLEXECUTEINFOW, ShellExecuteExW}};
-    if let Some(id) = winrust_common::apps::id_of(&p) {
-        if winrust_common::apps::activate(id) { return true; }
-        p = winrust_common::apps::program_path(id).unwrap_or(p);
+    if let Some(id) = novawin_common::apps::id_of(&p) {
+        if novawin_common::apps::activate(id) { return true; }
+        p = novawin_common::apps::program_path(id).unwrap_or(p);
     }
     unsafe {
-        if let Some(rx) = winrust_common::file_manager().filter(|_| std::path::Path::new(&p).is_dir())
+        if let Some(rx) = novawin_common::file_manager().filter(|_| std::path::Path::new(&p).is_dir())
             && std::process::Command::new(rx).arg(&p).spawn().is_ok()
         {
             return true;
@@ -74,13 +74,13 @@ pub(crate) fn command_parts(line: &str) -> (String, String) {
 /// Only interactive Run supplies a line to try as an app name if the shell cannot find the command.
 pub(crate) unsafe fn start_cmd(file: String, args: String, admin: bool, line: Option<&str>) -> bool {
     use windows_sys::Win32::UI::Shell::{SEE_MASK_FLAG_NO_UI, SHELLEXECUTEINFOW, ShellExecuteExW};
-    if !admin && args.is_empty() && winrust_common::open_this_pc(&file) {
+    if !admin && args.is_empty() && novawin_common::open_this_pc(&file) {
         return true;
     }
     let (file, args) = run::control_applet(file, args);
     let file = run::past_alias(&file);
-    if !admin && let Some(rx) = winrust_common::replacement_file_manager() {
-        use winrust_common::files::{Target, windows_explorer};
+    if !admin && let Some(rx) = novawin_common::replacement_file_manager() {
+        use novawin_common::files::{Target, windows_explorer};
         // A bare Explorer command is still available for starting the Windows shell.
         let target = if windows_explorer(&file) && !args.is_empty() { Target::explorer_args(&args) }
             else if args.is_empty() { Target::directory(&file) }
@@ -108,7 +108,7 @@ pub(crate) unsafe fn start_cmd(file: String, args: String, admin: bool, line: Op
         if let Some(line) = line.filter(|_| error == ERROR_FILE_NOT_FOUND) {
             let line = line.to_string();
             std::thread::spawn(move || {
-                if run::app_row(&line, &winrust_common::apps::catalog()).is_some_and(launch_row) {
+                if run::app_row(&line, &novawin_common::apps::catalog()).is_some_and(launch_row) {
                     run::remember(&line);
                 } else {
                     not_found(&file);
@@ -122,7 +122,7 @@ pub(crate) unsafe fn start_cmd(file: String, args: String, admin: bool, line: Op
 }
 
 pub(crate) fn not_found(file: &str) {
-    note(&winrust_common::tf!("Не удалось найти «{}». Проверьте имя и попробуйте ещё раз.", "Windows cannot find '{}'. Make sure you typed the name correctly, and then try again.", ja: "Windows が '{}' を見つけられません。名前が正しいか確認して、もう一度お試しください。", pt: "O Windows não encontrou '{}'. Verifique se digitou o nome corretamente e tente novamente.", zh: "Windows 找不到“{}”。请检查名称拼写是否正确，然后重试。", es: "Windows no encuentra «{}». Asegúrate de que escribiste bien el nombre y vuelve a intentarlo.", de: "Windows kann „{}“ nicht finden. Stellen Sie sicher, dass Sie den Namen richtig eingegeben haben, und versuchen Sie es erneut.", fr: "Windows ne trouve pas « {} ». Vérifiez que le nom est correct, puis réessayez.", tr: "Windows '{}' öğesini bulamıyor. Adı doğru yazdığından emin olup tekrar dene.", tw: "Windows 找不到「{}」。請確定您輸入的名稱正確，然後再試一次。", uk: "Не вдалося знайти «{}». Перевірте ім'я та спробуйте ще раз.", file), MB_ICONERROR);
+    note(&novawin_common::tf!("Не удалось найти «{}». Проверьте имя и попробуйте ещё раз.", "Windows cannot find '{}'. Make sure you typed the name correctly, and then try again.", ja: "Windows が '{}' を見つけられません。名前が正しいか確認して、もう一度お試しください。", pt: "O Windows não encontrou '{}'. Verifique se digitou o nome corretamente e tente novamente.", zh: "Windows 找不到“{}”。请检查名称拼写是否正确，然后重试。", es: "Windows no encuentra «{}». Asegúrate de que escribiste bien el nombre y vuelve a intentarlo.", de: "Windows kann „{}“ nicht finden. Stellen Sie sicher, dass Sie den Namen richtig eingegeben haben, und versuchen Sie es erneut.", fr: "Windows ne trouve pas « {} ». Vérifiez que le nom est correct, puis réessayez.", tr: "Windows '{}' öğesini bulamıyor. Adı doğru yazdığından emin olup tekrar dene.", tw: "Windows 找不到「{}」。請確定您輸入的名稱正確，然後再試一次。", uk: "Не вдалося знайти «{}». Перевірте ім'я та спробуйте ще раз.", file), MB_ICONERROR);
 }
 
 // What the moderator signed: file → SHA-256 of the checked copy (filled by store_catalog, read when installing).

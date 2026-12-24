@@ -116,7 +116,7 @@ mod tests {
         let exe = std::env::current_exe().unwrap().to_string_lossy().into_owned();
         let icon = expand_env(r"%windir%\regedit.exe");
         let args = r#"--profile-directory="Profile 2" --app-id=AbC"#;
-        let file = std::env::temp_dir().join(format!("winrust-webapp-pin-{}.lnk", std::process::id()));
+        let file = std::env::temp_dir().join(format!("novawin-webapp-pin-{}.lnk", std::process::id()));
         unsafe {
             CoInitializeEx(None, COINIT_APARTMENTTHREADED).ok().unwrap();
             let w = CreateWindowExW(0, wide("STATIC").as_ptr(), null(), 0, 0, 0, 0, 0, null_mut(), null_mut(), null_mut(), null());

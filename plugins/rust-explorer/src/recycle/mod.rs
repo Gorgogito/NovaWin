@@ -9,7 +9,7 @@ mod window;
 
 pub use ui::run;
 use super::w;
-use winrust_common::t;
+use novawin_common::t;
 use std::{cell::{Cell, RefCell}, collections::HashMap, fs, io, path::{Path, PathBuf}, ptr, sync::atomic::{AtomicU8, AtomicUsize, Ordering::Relaxed}};
 use windows_sys::Win32::{Foundation::*, UI::WindowsAndMessaging::WM_APP};
 

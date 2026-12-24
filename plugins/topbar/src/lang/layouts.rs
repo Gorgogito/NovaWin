@@ -109,7 +109,7 @@ fn klid_by_layout_id(layout_id: u16) -> Option<String> {
                 break None;
             }
             let sub = String::from_utf16_lossy(&name[..nl as usize]);
-            let lid = winrust_common::reg::get_text(&klid_path(&sub), "Layout Id").and_then(|s| u16::from_str_radix(s.trim(), 16).ok());
+            let lid = novawin_common::reg::get_text(&klid_path(&sub), "Layout Id").and_then(|s| u16::from_str_radix(s.trim(), 16).ok());
             if lid == Some(layout_id) {
                 break Some(sub.to_ascii_uppercase());
             }
@@ -130,7 +130,7 @@ pub(super) fn klid_of(hkl: u32) -> Option<String> {
 /// Localized keyboard name: `Layout Display Name` via SHLoadIndirectString, else English `Layout Text`.
 fn layout_label(klid: &str) -> Option<String> {
     let path = klid_path(klid);
-    if let Some(indirect) = winrust_common::reg::get_text(&path, "Layout Display Name").filter(|s| !s.is_empty()) {
+    if let Some(indirect) = novawin_common::reg::get_text(&path, "Layout Display Name").filter(|s| !s.is_empty()) {
         let mut buf = [0u16; 256];
         let src = wide(&indirect);
         if unsafe { SHLoadIndirectString(src.as_ptr(), buf.as_mut_ptr(), buf.len() as u32, null()) } >= 0 {
@@ -141,7 +141,7 @@ fn layout_label(klid: &str) -> Option<String> {
             }
         }
     }
-    winrust_common::reg::get_text(&path, "Layout Text").filter(|s| !s.is_empty())
+    novawin_common::reg::get_text(&path, "Layout Text").filter(|s| !s.is_empty())
 }
 
 /// Short tag for the menu/bar: language abbrev for the default layout, else from the layout DLL
@@ -156,7 +156,7 @@ pub(crate) fn layout_short(klid: &str, lang_short: &str) -> String {
 
 /// A keyboard's short tag from its layout DLL: `KBDUK` → `UK`, `KBDROPR` → `ROP`.
 pub(super) fn keyboard_tag(klid: &str) -> Option<String> {
-    let file = winrust_common::reg::get_text(&klid_path(klid), "Layout File").unwrap_or_default();
+    let file = novawin_common::reg::get_text(&klid_path(klid), "Layout File").unwrap_or_default();
     let stem = file.rsplit(['\\', '/']).next().unwrap_or(&file);
     let stem = stem.strip_suffix(".dll").or_else(|| stem.strip_suffix(".DLL")).unwrap_or(stem);
     let body = stem.strip_prefix("KBD").or_else(|| stem.strip_prefix("kbd")).unwrap_or(stem);
@@ -174,7 +174,7 @@ pub(super) fn lang_short_of(lang: u32) -> String {
 /// The language's name as Windows' own switcher says it: by the tag it has in the user's language list, where a language
 /// chosen without a region ("ja") is not named after one ("Japanese", not "Japanese (Japan)").
 pub(super) fn language_name(lang: u16) -> String {
-    let listed = winrust_common::reg::get_multi(r"HKCU\Control Panel\International\User Profile", "Languages");
+    let listed = novawin_common::reg::get_multi(r"HKCU\Control Panel\International\User Profile", "Languages");
     let tag = listed.into_iter().map(|t| wide(&t)).find(|t| unsafe { LocaleNameToLCID(t.as_ptr(), 0) } as u16 == lang);
     let mut b = [0u16; 128];
     let n = unsafe {

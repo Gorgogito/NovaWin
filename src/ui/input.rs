@@ -39,7 +39,7 @@ pub(crate) unsafe fn hit(hwnd: HWND, lp: isize) -> Option<usize> {
             if !upd && n_inst && inside(rollback_box()) {
                 return Some(ID_ROLLBACK);
             }
-            if !upd && n_inst && winrust_common::shortcuts::tool_exe().is_some() && inside(shortcuts_box()) {
+            if !upd && n_inst && novawin_common::shortcuts::tool_exe().is_some() && inside(shortcuts_box()) {
                 return Some(ID_SHORTCUTS);
             }
             if !upd && !n_inst && inside(wide_link_box()) {
@@ -98,10 +98,10 @@ pub(crate) unsafe fn click(hwnd: HWND, id: usize) {
             repaint();
         }
         (_, ID_UPDATE) => {
-            let _ = Command::new(winrust_common::launch::system_program("explorer.exe")).arg(format!("{}/latest", update::BASE)).spawn();
+            let _ = Command::new(novawin_common::launch::system_program("explorer.exe")).arg(format!("{}/latest", update::BASE)).spawn();
         }
         (_, ID_SHORTCUTS) => {
-            let _ = winrust_common::shortcuts::open_tool(None);
+            let _ = novawin_common::shortcuts::open_tool(None);
         }
         (0, ID_UPD_PAGE) => {
             open_update_page();
@@ -120,7 +120,7 @@ pub(crate) unsafe fn click(hwnd: HWND, id: usize) {
             repaint();
         }
         (0, ID_ROLLBACK) => ask(hwnd, Dialog {
-            title: t!("Удалить WinRust?", "Remove WinRust?", ja: "WinRust を削除しますか?", pt: "Remover a WinRust?", zh: "移除 WinRust？", es: "¿Quitar WinRust?", de: "WinRust entfernen?", fr: "Désinstaller WinRust ?", tr: "WinRust kaldırılsın mı?", tw: "要移除 WinRust 嗎？", uk: "Видалити WinRust?").into(),
+            title: t!("Удалить NovaWin?", "Remove NovaWin?", ja: "NovaWin を削除しますか?", pt: "Remover a NovaWin?", zh: "移除 NovaWin？", es: "¿Quitar NovaWin?", de: "NovaWin entfernen?", fr: "Désinstaller NovaWin ?", tr: "NovaWin kaldırılsın mı?", tw: "要移除 NovaWin 嗎？", uk: "Видалити NovaWin?").into(),
             text: t!("Все компоненты будут удалены. Вернутся поиск Windows, стандартный диспетчер задач, панель задач и обычный Проводник.", "All components will be removed. Windows Search, the stock Task Manager, the taskbar and regular Explorer come back.", ja: "すべてのコンポーネントが削除されます。Windows 検索、標準のタスク マネージャー、タスクバー、通常のエクスプローラーが元に戻ります。", pt: "Todos os componentes serão removidos. A Pesquisa do Windows, o Gerenciador de Tarefas padrão, a barra de tarefas e o Explorer comum voltam.", zh: "所有组件都将被移除。Windows 搜索、系统自带的任务管理器、任务栏和常规资源管理器都会恢复。", es: "Se quitarán todos los componentes. Vuelven la Búsqueda de Windows, el Administrador de tareas original, la barra de tareas y el Explorador normal.", de: "Alle Komponenten werden entfernt. Die Windows-Suche, der Standard-Task-Manager, die Taskleiste und der normale Explorer kommen zurück.", fr: "Tous les composants seront supprimés. La recherche Windows, le Gestionnaire des tâches, la barre des tâches et l’Explorateur seront restaurés.", tr: "Tüm bileşenler kaldırılacak. Windows Arama, yerleşik Görev Yöneticisi, görev çubuğu ve normal Explorer geri gelecek.", tw: "所有元件都將被移除。Windows Search、系統內建的工作管理員、工作列與標準檔案總管將會還原。", uk: "Усі компоненти буде видалено. Повернуться пошук Windows, стандартний диспетчер завдань, панель завдань і звичайний Провідник.").into(),
             ok: t!("Удалить всё", "Remove all", ja: "すべて削除", pt: "Remover tudo", zh: "全部移除", es: "Quitar todo", de: "Alles entfernen", fr: "Tout supprimer", tr: "Hepsini kaldır", tw: "全部移除", uk: "Видалити все").into(),
             danger: true,
@@ -209,8 +209,8 @@ pub(crate) unsafe fn click(hwnd: HWND, id: usize) {
         (3, ID_DEFAULT_APPS) => {
             // the installer runs elevated: explorer.exe opens Settings as the desktop user; one click there sets the default
             // RegisteredApplications keeps the English name in every UI language
-            let uri = winrust_common::settings::default_apps_uri("WinRust Notepad");
-            let _ = Command::new(winrust_common::launch::system_program("explorer.exe")).arg(uri).spawn();
+            let uri = novawin_common::settings::default_apps_uri("NovaWin Notepad");
+            let _ = Command::new(novawin_common::launch::system_program("explorer.exe")).arg(uri).spawn();
         }
         (3, ID_BACK) => {
             reset_selection();

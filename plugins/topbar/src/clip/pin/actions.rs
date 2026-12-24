@@ -179,7 +179,7 @@ pub(super) unsafe fn command(h: HWND, id: usize) {
             let copy = CopyImage((*(GetWindowLongPtrW(h, GWLP_USERDATA) as *const PinState)).bmp, IMAGE_BITMAP, 0, 0, LR_CREATEDIBSECTION);
             if !copy.is_null() && crate::copy_bitmap(copy) { crate::shot::success(""); }
         }
-        2 => if let Some(path) = crate::settings::pick_file(h, true, "PNG (*.png)\0*.png\0", "png", "WinRust.png") {
+        2 => if let Some(path) = crate::settings::pick_file(h, true, "PNG (*.png)\0*.png\0", "png", "NovaWin.png") {
             let ptr = GetWindowLongPtrW(h, GWLP_USERDATA) as *const PinState;
             if !ptr.is_null() && crate::shot::encode((*ptr).bmp, std::path::Path::new(&path), "png") { crate::shot::success(&path); }
         },

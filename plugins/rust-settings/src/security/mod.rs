@@ -310,11 +310,11 @@ mod tests {
                 unsafe {
                     RegDeleteTreeW(HKEY_CURRENT_USER, sys::wide(&self.0).as_ptr());
                     // Remove the parent only if empty (fails harmlessly when other subkeys exist).
-                    RegDeleteKeyW(HKEY_CURRENT_USER, sys::wide(r"Software\WinRust").as_ptr());
+                    RegDeleteKeyW(HKEY_CURRENT_USER, sys::wide(r"Software\NovaWin").as_ptr());
                 }
             }
         }
-        let key = format!(r"Software\WinRust\test-edge-smartscreen-{}", std::process::id());
+        let key = format!(r"Software\NovaWin\test-edge-smartscreen-{}", std::process::id());
         let _guard = KeyGuard(key.clone());
         assert_eq!(sys::dword(HKEY_CURRENT_USER, &key, ""), None);
         assert!(sys::set_hkcu_dword(&key, "", 0));

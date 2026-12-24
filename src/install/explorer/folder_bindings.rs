@@ -141,7 +141,7 @@ pub(super) fn clear_user_switches(sid: &str) {
     let run_key = i18n::reg::for_user(RUN_KEY, sid);
     let _ = run("reg", &["delete", &run_key, "/v", "rs-overlay", "/f"]);
     // Only undo the installer-owned switch. NativeDesktop is a user preference that must survive a reinstall.
-    let _ = winrust_common::reg::delete_value(&i18n::reg::for_user(RX_SWITCH, sid), "ReplaceExplorer");
+    let _ = novawin_common::reg::delete_value(&i18n::reg::for_user(RX_SWITCH, sid), "ReplaceExplorer");
 }
 
 pub(super) fn ensure_user_hive_loaded(sid: &str) -> Result<(), String> {
@@ -167,8 +167,8 @@ pub(super) fn restore_folder_bindings(sid: &str) -> Result<(), String> {
 
 pub(super) fn clear_remaining_our_bindings(skip_sids: &[String]) -> Result<(), String> {
     let mut errors = Vec::new();
-    for sid in winrust_common::reg::subkeys("HKU") {
-        if !winrust_common::reg::valid_sid(&sid)
+    for sid in novawin_common::reg::subkeys("HKU") {
+        if !novawin_common::reg::valid_sid(&sid)
             || matches!(sid.as_str(), "S-1-5-18" | "S-1-5-19" | "S-1-5-20")
             || skip_sids.iter().any(|s| s.eq_ignore_ascii_case(&sid))
         {

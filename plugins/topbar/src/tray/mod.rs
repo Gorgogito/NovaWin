@@ -78,7 +78,7 @@ pub(super) unsafe fn explorer_gone(bar: HWND) {
     }
     DestroyWindow(host); // and its TrayNotifyWnd child
     NOTIFY.set(null_mut());
-    if !winrust_common::settings::explorer_comes() {
+    if !novawin_common::settings::explorer_comes() {
         create_host();
         announce();
         return;
@@ -95,7 +95,7 @@ pub(super) unsafe fn host_back(bar: HWND) {
         return;
     }
     let (due, was) = HOST_WAIT.get();
-    let ready = winrust_common::settings::explorer_ready();
+    let ready = novawin_common::settings::explorer_ready();
     HOST_WAIT.set((due, ready));
     if !(ready && was) && now_ms() < due {
         return;

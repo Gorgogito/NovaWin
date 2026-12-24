@@ -1,6 +1,6 @@
 //! Temporary files and Recycle Bin measurement and cleanup.
 
-use winrust_common::files::{TEMP_AGE, clean_dir, dir_bytes};
+use novawin_common::files::{TEMP_AGE, clean_dir, dir_bytes};
 use std::{
     ptr::null,
     sync::atomic::{AtomicU64, Ordering::Relaxed},

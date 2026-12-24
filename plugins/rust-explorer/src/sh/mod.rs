@@ -17,7 +17,7 @@ mod drop_util;
 mod drop;
 mod tab_drop;
 
-pub use portable::{PORTABLE, is_portable, paste_target, portable_devices, portable_rows, open_portable};
+pub use portable::{PORTABLE, is_portable, portable_label, paste_target, portable_devices, portable_rows, open_portable};
 use portable::name_of;
 
 pub use fileop::{paste_items, fileop, move_as, copy_as, delete_recycle, rename};

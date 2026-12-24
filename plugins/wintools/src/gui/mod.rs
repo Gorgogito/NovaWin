@@ -44,7 +44,7 @@ pub fn set_text(h: HWND, s: &str) {
 }
 
 pub fn msg_box(owner: HWND, s: &str, flags: u32) -> i32 {
-    unsafe { MessageBoxW(owner, w(s).as_ptr(), w("WinRust").as_ptr(), flags) }
+    unsafe { MessageBoxW(owner, w(s).as_ptr(), w("NovaWin").as_ptr(), flags) }
 }
 
 pub fn info(owner: HWND, s: &str) {
@@ -81,7 +81,7 @@ pub fn window(class: &str, title: &str, width: i32, height: i32, proc: Proc, sty
             ..std::mem::zeroed()
         };
         RegisterClassW(&wc);
-        let p = winrust_common::place::centered(px(width), px(height));
+        let p = novawin_common::place::centered(px(width), px(height));
         let h = CreateWindowExW(ex, class.as_ptr(), w(title).as_ptr(), style, p.x, p.y, p.w, p.h, null_mut(), null_mut(), wc.hInstance, null());
         assert!(!h.is_null(), "window was not created");
         apply_icon(h);
@@ -91,14 +91,14 @@ pub fn window(class: &str, title: &str, width: i32, height: i32, proc: Proc, sty
 
 /// (tool, Russian name, English name); the position + 1 is the icon resource id (app.rc).
 const TOOLS: [(&str, &str, &str); 8] = [
-    ("notepad", "Блокнот WinRust", "WinRust Notepad"),
-    ("calc", "Калькулятор WinRust", "WinRust Calculator"),
-    ("regedit", "Редактор реестра WinRust", "WinRust Registry Editor"),
-    ("events", "Просмотр событий WinRust", "WinRust Event Viewer"),
-    ("devices", "Диспетчер устройств WinRust", "WinRust Device Manager"),
-    ("disks", "Управление дисками WinRust", "WinRust Disk Management"),
-    ("player", "Плеер WinRust", "WinRust Player"),
-    ("notify", "Уведомления WinRust", "WinRust Notifications"),
+    ("notepad", "Блокнот NovaWin", "NovaWin Notepad"),
+    ("calc", "Калькулятор NovaWin", "NovaWin Calculator"),
+    ("regedit", "Редактор реестра NovaWin", "NovaWin Registry Editor"),
+    ("events", "Просмотр событий NovaWin", "NovaWin Event Viewer"),
+    ("devices", "Диспетчер устройств NovaWin", "NovaWin Device Manager"),
+    ("disks", "Управление дисками NovaWin", "NovaWin Disk Management"),
+    ("player", "Плеер NovaWin", "NovaWin Player"),
+    ("notify", "Уведомления NovaWin", "NovaWin Notifications"),
 ];
 
 /// Sets a text property of a window's property store (PKEY_AppUserModel_* ids: 3 icon, 4 name, 5 app id).
@@ -117,10 +117,10 @@ fn store(h: HWND) -> Option<windows::Win32::UI::Shell::PropertiesSystem::IProper
 fn set_identity(h: HWND) {
     let id = ICON.load(std::sync::atomic::Ordering::Relaxed);
     let Some(&(tool, ru, en)) = TOOLS.get(id.wrapping_sub(1)) else { return };
-    let name = winrust_common::tables::extra(en, winrust_common::t!(ru, en));
+    let name = novawin_common::tables::extra(en, novawin_common::t!(ru, en));
     if let Some(s) = store(h) {
         unsafe {
-            set_prop(&s, 5, &format!("WinRust.{tool}"));
+            set_prop(&s, 5, &format!("NovaWin.{tool}"));
             set_prop(&s, 4, name);
             let _ = s.Commit();
         }
@@ -132,7 +132,7 @@ fn set_relaunch_icon(h: HWND, id: u16) {
     let Some(exe) = std::env::current_exe().ok() else { return };
     if let Some(s) = store(h) {
         unsafe {
-            set_prop(&s, 3, &format!("{},-{}", exe.display(), winrust_common::icons::resource(id)));
+            set_prop(&s, 3, &format!("{},-{}", exe.display(), novawin_common::icons::resource(id)));
             let _ = s.Commit();
         }
     }
@@ -141,7 +141,7 @@ fn set_relaunch_icon(h: HWND, id: u16) {
 /// The tool's icon in the current style (at creation and on a style change).
 pub fn apply_icon(h: HWND) {
     let id = ICON.load(std::sync::atomic::Ordering::Relaxed) as u16;
-    winrust_common::icons::apply(h, id);
+    novawin_common::icons::apply(h, id);
     set_relaunch_icon(h, id);
 }
 
@@ -153,7 +153,7 @@ pub fn run(main: HWND, keys: &[(bool, u16, usize)]) {
     unsafe {
         ShowWindow(main, SW_SHOW);
         let mut m: MSG = std::mem::zeroed();
-        while winrust_common::msg::next(&mut m) {
+        while novawin_common::msg::next(&mut m) {
             let ctrl = GetKeyState(VK_CONTROL as i32) < 0 && GetKeyState(VK_MENU as i32) >= 0; // AltGr is Ctrl+Alt: it types letters
             if m.message == WM_KEYDOWN && GetAncestor(m.hwnd, GA_ROOT) == main {
                 if let Some(k) = keys.iter().find(|k| k.0 == ctrl && k.1 as usize == m.wParam) {

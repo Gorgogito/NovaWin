@@ -5,7 +5,7 @@ Date: 2026-12-23
 
 ## Context
 
-Several crates in WinRust have accumulated large monolithic files (for example, `plugins/topbar/src/fly.rs` at ~2,900 lines, `plugins/topbar/src/settings.rs` at ~2,500 lines, and `plugins/topbar/src/main.rs` at ~2,400 lines) alongside dozens of flat sibling modules in `plugins/topbar/src/`. Mixing Win32 window procedures, rendering, state management, persistence, and feature logic in single large files makes changes hard to reason about, review, test, and bisect.
+Several crates in NovaWin have accumulated large monolithic files (for example, `plugins/topbar/src/fly.rs` at ~2,900 lines, `plugins/topbar/src/settings.rs` at ~2,500 lines, and `plugins/topbar/src/main.rs` at ~2,400 lines) alongside dozens of flat sibling modules in `plugins/topbar/src/`. Mixing Win32 window procedures, rendering, state management, persistence, and feature logic in single large files makes changes hard to reason about, review, test, and bisect.
 
 ## Decision
 

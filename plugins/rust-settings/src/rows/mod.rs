@@ -7,8 +7,8 @@ use super::*;
 mod devices;
 mod pages;
 mod system;
-mod winrust_apply;
-mod winrust_updates;
+mod novawin_apply;
+mod novawin_updates;
 
 pub(super) use devices::{
     bars, bt_rows, display_rows, network_rows, power_rows, sound_rows, toggle_row,
@@ -17,11 +17,11 @@ pub(super) use pages::{drive_used_text, pages};
 #[cfg(test)]
 pub(super) use system::apps_rows;
 pub(super) use system::{dynamic, filter_apps, menu_rows, shortcuts_rows, wu_rows, wu_status};
-pub(super) use winrust_apply::{run_winrust, run_winrust_apply, run_winrust_restart};
-pub(super) use winrust_updates::{
-    check_winrust_unelevated, maybe_auto_check_winrust, set_winrust_autoupdate,
-    set_winrust_notify_only, winrust_autoupdate_on, winrust_notify_only_on, winrust_update_rows,
-    winrust_version,
+pub(super) use novawin_apply::{run_novawin, run_novawin_apply, run_novawin_restart};
+pub(super) use novawin_updates::{
+    check_novawin_unelevated, maybe_auto_check_novawin, set_novawin_autoupdate,
+    set_novawin_notify_only, novawin_autoupdate_on, novawin_notify_only_on, novawin_update_rows,
+    novawin_version,
 };
 
 #[cfg(test)]

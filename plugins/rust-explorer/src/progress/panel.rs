@@ -77,7 +77,7 @@ impl Panel {
             ui::text(dc, s, RECT { left: pad, top: ui::sc(y), right, bottom: ui::sc(y + 22) }, color, DT_LEFT);
         };
         let right = rc.right - pad;
-        ui::fill(dc, RECT { left: pad, top: ui::sc(146), right, bottom: ui::sc(147) }, winrust_common::style::mix(p.bg, p.text, 0.15), 0);
+        ui::fill(dc, RECT { left: pad, top: ui::sc(146), right, bottom: ui::sc(147) }, novawin_common::style::mix(p.bg, p.text, 0.15), 0);
         let path = &self.notice.path;
         line(154, right, &path.file_name().unwrap_or(path.as_os_str()).to_string_lossy(), p.text);
         if let Some(owner) = self.owners().get(self.index) {
@@ -94,7 +94,7 @@ impl Panel {
                     line(217, right, t!("Проверка приложения…", "Checking that this app still uses the file…", ja: "アプリがまだファイルを使用中か確認しています…", pt: "Verificando se o app ainda usa o arquivo…", zh: "正在核对程序是否仍占用此文件…", cs: "Ověřuje se, zda aplikace soubor stále používá…", es: "Comprobando si la aplicación aún usa el archivo…", de: "Prüfe, ob die App die Datei noch verwendet…", fr: "Vérification de l’utilisation du fichier par l’application…", tr: "Uygulamanın dosyayı hâlâ kullanıp kullanmadığı denetleniyor…", tw: "正在核對程式是否仍佔用此檔案…", ko: "앱이 아직 파일을 사용 중인지 확인하는 중…", uk: "Перевірка програми…"), p.dim);
                 }
                 Mode::Requested => {
-                    line(217, right, t!("Запрос отправлен. После закрытия нажмите «Повторить».", "Close requested. Once the app closes, choose Retry.", ja: "終了を要求しました。アプリが閉じたら「再試行」を選んでください。", pt: "Fechamento solicitado. Quando o app fechar, clique em “Tentar de novo”.", zh: "已请求关闭。请处理程序的保存提示，关闭后点「重试」。", cs: "Požádáno o zavření. Po zavření aplikace zvolte Opakovat.", es: "Se solicitó el cierre. Cuando se cierre, pulsa «Reintentar».", de: "Schließen angefordert. Danach „Wiederholen“ wählen.", fr: "Fermeture demandée. Une fois l’application fermée, cliquez sur « Réessayer ».", tr: "Kapatma isteği gönderildi. Uygulama kapanınca “Yeniden dene”yi seçin.", tw: "已請求關閉。請處理儲存提示，關閉後點「重試」。", ko: "종료를 요청했습니다. 앱이 닫히면 ‘다시 시도’를 선택하세요.", uk: "Запит надіслано. Коли програма закриється, натисніть «Повторити»."), p.dim);
+                    line(217, right, t!("Запрос отправлен. После закрытия нажмите «Повторить».", "Close requested. Once the app closes, choose Retry.", ja: "終了を要求しました。アプリが閉じたら「再試行」を選んでください。", pt: "Fechamento solicitado. Quando o app fechar, clique em “Tentar de novo”.", zh: "已请求关闭。请处理程序的保存提示，关闭后点「重试」。", cs: "Požádáno o zavření. Po zavření aplikace zvolte Opakovat.", es: "Se solicitó el cierre. Cuando se cierre, presiona «Reintentar».", de: "Schließen angefordert. Danach „Wiederholen“ wählen.", fr: "Fermeture demandée. Une fois l’application fermée, cliquez sur « Réessayer ».", tr: "Kapatma isteği gönderildi. Uygulama kapanınca “Yeniden dene”yi seçin.", tw: "已請求關閉。請處理儲存提示，關閉後點「重試」。", ko: "종료를 요청했습니다. 앱이 닫히면 ‘다시 시도’를 선택하세요.", uk: "Запит надіслано. Коли програма закриється, натисніть «Повторити»."), p.dim);
                 }
                 Mode::Choose if owner.can_close => {}
                 _ => {

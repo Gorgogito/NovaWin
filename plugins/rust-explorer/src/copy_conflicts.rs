@@ -54,7 +54,7 @@ fn ask(h: HWND, source: &Path, target: &Path) -> Result<Option<(bool, bool)>, St
     let verify = t!("Применить ко всем оставшимся конфликтам", "Apply to all remaining conflicts", ja: "残りの競合すべてに適用", pt: "Aplicar a todos os conflitos restantes", zh: "应用于所有剩余冲突", cs: "Použít pro všechny zbývající konflikty", es: "Aplicar a todos los conflictos restantes", de: "Auf alle verbleibenden Konflikte anwenden", fr: "Appliquer à tous les conflits restants", tr: "Kalan tüm çakışmalara uygula", tw: "套用至所有剩餘衝突", ko: "남은 모든 충돌에 적용", uk: "Застосувати до всіх решти конфліктів");
     let title = t!("Файл уже существует", "File already exists", ja: "ファイルは既に存在します", pt: "O arquivo já existe", zh: "文件已存在", cs: "Soubor již existuje", es: "El archivo ya existe", de: "Datei ist bereits vorhanden", fr: "Le fichier existe déjà", tr: "Dosya zaten var", tw: "檔案已存在", ko: "파일이 이미 있습니다", uk: "Файл уже існує");
     let info = format!("{}\n→ {}", source.display(), target.display());
-    let (id, all) = task_dialog::choose(h, "WinRust Explorer", title, &info, &labels, Some(verify), None)?;
+    let (id, all) = task_dialog::choose(h, "NovaWin Explorer", title, &info, &labels, Some(verify), None)?;
     Ok((id - task_dialog::FIRST_ID).try_into().ok().and_then(|i: usize| [false, true].get(i).copied()).map(|copy| (copy, all)))
 }
 
@@ -65,7 +65,7 @@ mod tests {
     #[test]
     fn collect_every_decision_before_copying_any_file() {
         // The same flat fixture through the filesystem and Shell folder paths. No global clipboard or explorer window.
-        let base = env::temp_dir().join(format!("winrust-copy-conflicts-{}", std::process::id()));
+        let base = env::temp_dir().join(format!("novawin-copy-conflicts-{}", std::process::id()));
         fs::create_dir(&base).unwrap(); // never reuse or clear a directory from a prior run
         let dest = base.join("Destination");
         fs::create_dir(&dest).unwrap();

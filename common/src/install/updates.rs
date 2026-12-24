@@ -4,7 +4,7 @@ use crate::t;
 use std::path::PathBuf;
 
 /// Official signed releases base URL.
-pub const RELEASE_BASE: &str = "https://github.com/HuhDept/WinRust/releases";
+pub const RELEASE_BASE: &str = "https://github.com/Gorgogito/NovaWin/releases";
 
 /// Releases carry x64 exes only. A build for another CPU must not take them: the updater would replace its native programs
 /// with emulated ones. Such a build is updated by building a newer one and running it.
@@ -23,14 +23,14 @@ pub fn parse_ver(s: &str) -> Option<Vec<u64>> {
     parts.filter(|v| !v.is_empty())
 }
 
-/// Strictly parses `winrust-update://apply/v0.8.8` and returns `Some("v0.8.8")` only for valid version strings.
+/// Strictly parses `novawin-update://apply/v0.8.8` and returns `Some("v0.8.8")` only for valid version strings.
 pub fn parse_apply_uri(uri: &str) -> Option<String> {
     let raw = uri.trim().trim_matches('"');
     let rest = raw
-        .strip_prefix("winrust-update://apply/")
+        .strip_prefix("novawin-update://apply/")
         .or_else(|| {
             let (scheme, tail) = raw.split_once("://apply/")?;
-            scheme.eq_ignore_ascii_case("winrust-update").then_some(tail)
+            scheme.eq_ignore_ascii_case("novawin-update").then_some(tail)
         })?;
     let ver = rest.trim_end_matches('/');
     parse_ver(ver)?;
@@ -42,7 +42,7 @@ pub fn parse_apply_uri(uri: &str) -> Option<String> {
 }
 
 /// Extracts the release version string (e.g. `v0.8.7`) from a `manifest.txt` body.
-/// Handles `winrust-manifest 1` + `version v0.8.7`, `version=v0.8.7`, and a bare `v0.8.7` line.
+/// Handles `novawin-manifest 1` + `version v0.8.7`, `version=v0.8.7`, and a bare `v0.8.7` line.
 pub fn parse_manifest_version(text: &str) -> Option<String> {
     let norm = |s: &str| match s.strip_prefix(['v', 'V']) {
         Some(rest) => format!("v{rest}"),
@@ -50,7 +50,7 @@ pub fn parse_manifest_version(text: &str) -> Option<String> {
     };
     for line in text.lines() {
         let l = line.trim();
-        if l.is_empty() || l.starts_with('#') || l.starts_with("winrust-manifest") {
+        if l.is_empty() || l.starts_with('#') || l.starts_with("novawin-manifest") {
             continue;
         }
         if let Some(v) = l.strip_prefix("version=").or_else(|| l.strip_prefix("version ")) {
@@ -241,17 +241,17 @@ pub fn check_latest_unelevated(installed_ver: &str) -> Result<Option<String>, St
     };
     let Some(cur) = parse_ver(installed_ver) else {
         return Err(t!(
-            "Версия установленного WinRust не найдена.",
-            "Installed WinRust version not found.",
-            ja: "インストール済み WinRust のバージョンが見つかりません。",
-            pt: "Versão instalada do WinRust não encontrada.",
-            zh: "未找到已安装的 WinRust 版本。",
-            es: "No se encontró la versión instalada de WinRust.",
-            de: "Installierte WinRust-Version nicht gefunden.",
-            fr: "Version installée de WinRust introuvable.",
-            tr: "Kurulu WinRust sürümü bulunamadı.",
-            tw: "找不到已安裝的 WinRust 版本。",
-            ko: "설치된 WinRust 버전을 찾을 수 없습니다.", uk: "Версію встановленого WinRust не знайдено."
+            "Версия установленного NovaWin не найдена.",
+            "Installed NovaWin version not found.",
+            ja: "インストール済み NovaWin のバージョンが見つかりません。",
+            pt: "Versão instalada do NovaWin não encontrada.",
+            zh: "未找到已安装的 NovaWin 版本。",
+            es: "No se encontró la versión instalada de NovaWin.",
+            de: "Installierte NovaWin-Version nicht gefunden.",
+            fr: "Version installée de NovaWin introuvable.",
+            tr: "Kurulu NovaWin sürümü bulunamadı.",
+            tw: "找不到已安裝的 NovaWin 版本。",
+            ko: "설치된 NovaWin 버전을 찾을 수 없습니다.", uk: "Версію встановленого NovaWin не знайдено."
         ).into());
     };
     let new_v = parse_ver(&latest).ok_or_else(|| format!("Invalid version: {latest}"))?;

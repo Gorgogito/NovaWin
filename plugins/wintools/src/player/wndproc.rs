@@ -8,7 +8,7 @@ use windows_sys::Win32::{
     System::LibraryLoader::GetModuleHandleW,
     UI::Shell::{DragAcceptFiles, DragFinish, DragQueryFileW, HDROP},
 };
-use winrust_common::t;
+use novawin_common::t;
 
 pub(super) unsafe extern "system" fn screen_proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
     match msg {

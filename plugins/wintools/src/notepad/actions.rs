@@ -12,7 +12,7 @@ use windows_sys::Win32::{
         Shell::{DragAcceptFiles, DragFinish, DragQueryFileW, HDROP},
     },
 };
-use winrust_common::{t, tf};
+use novawin_common::{t, tf};
 
 pub(super) fn find_next() -> bool {
     let needle = w(&FIND.with_borrow(|f| f.0.clone()));
@@ -208,7 +208,7 @@ pub(super) unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPA
         }
         WM_COMMAND => command(wp & 0xffff),
         WM_COPYDATA => return open_request(h, lp),
-        WM_SHOW_ME => winrust_common::fg::force_restore(h),
+        WM_SHOW_ME => novawin_common::fg::force_restore(h),
         WM_SESSION_SYNC => on_session_sync(wp != 0),
         WM_DROPFILES => {
             let mut b = vec![0u16; 32768];

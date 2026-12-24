@@ -3,7 +3,7 @@ use super::adapters::{adapter_name, merge};
 
 unsafe fn for_each_wlan(mut f: impl FnMut(HANDLE, &windows_sys::core::GUID)) {
     let (mut h, mut ver) = (null_mut(), 0u32);
-    if !winrust_common::wlan_api() || WlanOpenHandle(2, null(), &mut ver, &mut h) != 0 {
+    if !novawin_common::wlan_api() || WlanOpenHandle(2, null(), &mut ver, &mut h) != 0 {
         return;
     }
     let mut list: *mut WLAN_INTERFACE_INFO_LIST = null_mut();
@@ -20,7 +20,7 @@ unsafe fn for_each_wlan(mut f: impl FnMut(HANDLE, &windows_sys::core::GUID)) {
 /// Runs `f` with an open WLAN handle for the adapter `g`.
 pub(in crate::fly) unsafe fn with_iface<T>(g: &windows_sys::core::GUID, f: impl FnOnce(HANDLE, &windows_sys::core::GUID) -> T) -> Option<T> {
     let (mut h, mut ver) = (null_mut(), 0u32);
-    if !winrust_common::wlan_api() || WlanOpenHandle(2, null(), &mut ver, &mut h) != 0 {
+    if !novawin_common::wlan_api() || WlanOpenHandle(2, null(), &mut ver, &mut h) != 0 {
         return None;
     }
     let r = f(h, g);

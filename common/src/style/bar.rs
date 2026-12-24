@@ -143,7 +143,7 @@ fn saved_side(text: Option<&str>) -> u8 {
     text.map(|s| (Side::parse(s), s.trim())).filter(|(side, s)| side.name().eq_ignore_ascii_case(s)).map_or(0, |(side, _)| side_code(side))
 }
 
-/// The bar's edge (bottom unless %ProgramData%\WinRust\side.txt names another edge). Re-read once a second.
+/// The bar's edge (bottom unless %ProgramData%\NovaWin\side.txt names another edge). Re-read once a second.
 pub fn side() -> Side {
     match SIDE.get(|s| saved_side(s.as_deref())) {
         1 => Side::Left,

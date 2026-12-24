@@ -4,7 +4,7 @@ use super::playlist::clock;
 use super::state::*;
 use crate::{draw, gui::*, theme};
 use windows_sys::Win32::Graphics::Gdi::*;
-use winrust_common::{
+use novawin_common::{
     style::{self, card, mix, pal},
     t,
 };

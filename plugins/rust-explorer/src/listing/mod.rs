@@ -28,7 +28,7 @@ pub(super) use rows::{
 };
 pub(super) use select::{apply_selection, list_view, reload, select_paths, selected, set_selection};
 pub(crate) use select::small_columns;
-pub(super) use winrust_common::files::name_key;
+pub(super) use novawin_common::files::name_key;
 
 /// Sorts by a key made once per item; equal ones keep their order, both ways.
 pub(super) fn sort_by<T, K: Ord>(v: &mut [T], asc: bool, key: impl Fn(&T) -> K) {
