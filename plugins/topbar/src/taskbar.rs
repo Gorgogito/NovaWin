@@ -110,6 +110,7 @@ pub(super) unsafe fn remember_taskbar_state() -> usize {
 }
 
 pub(super) unsafe fn show_taskbar(state: usize) {
+    novawin_common::settings::save_taskbar_autohide(state & ABS_AUTOHIDE as usize != 0); // for the next Explorer
     let tb = tray()[0];
     if tb.is_null() {
         // No explorer taskbar (rs-shell): start explorer to bring back the native taskbar (#302).
@@ -119,6 +120,12 @@ pub(super) unsafe fn show_taskbar(state: usize) {
     for t in tray().into_iter().filter(|t| !t.is_null()) {
         give_back(t, state);
     }
+}
+
+/// `--restore`: the taskbar in the mode a killed bar saved.
+pub(super) unsafe fn show_saved_taskbar() {
+    show_taskbar(saved_taskbar_state().unwrap_or(ABS_ALWAYSONTOP as usize));
+    forget_taskbar_state();
 }
 
 // explorer re-shows its taskbar on hover / restart; hide it again

@@ -163,9 +163,49 @@ pub fn ensure_on_screen(hwnd: HWND) {
     }
 }
 
+/// The place of a window inside the work area, or `None` when it stays as it is: a window larger than the work area always
+/// moves, one that only sticks out does when nobody placed it (`first`: the default position of a first run).
+fn fitted(w: &RECT, work: &RECT, first: bool) -> Option<[i32; 4]> {
+    let (ww, wh) = (work.right - work.left, work.bottom - work.top);
+    let (cx, cy) = (w.right - w.left, w.bottom - w.top);
+    let out = w.right > work.right || w.bottom > work.bottom;
+    if cx <= ww && cy <= wh && !(first && out) {
+        return None;
+    }
+    let (nx, ny) = (cx.min(ww), cy.min(wh));
+    Some([w.left.min(work.right - nx).max(work.left), w.top.min(work.bottom - ny).max(work.top), nx, ny])
+}
+
+/// On a small screen (1024x768) the default size does not fit: the bottom of the window was under the taskbar.
+pub fn fit_to_screen(hwnd: HWND, first: bool) {
+    unsafe {
+        let mut r = mem::zeroed();
+        let mut mi: MONITORINFO = mem::zeroed();
+        mi.cbSize = mem::size_of::<MONITORINFO>() as u32;
+        if IsIconic(hwnd) != 0 || IsZoomed(hwnd) != 0 || GetWindowRect(hwnd, &mut r) == 0
+            || GetMonitorInfoW(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST), &mut mi) == 0 {
+            return;
+        }
+        if let Some([x, y, w, h]) = fitted(&r, &mi.rcWork, first) {
+            SetWindowPos(hwnd, ptr::null_mut(), x, y, w, h, SWP_NOACTIVATE | SWP_NOZORDER);
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_window_larger_than_the_work_area_is_fitted() {
+        let work = RECT { left: 0, top: 0, right: 1024, bottom: 720 };
+        let win = |x: i32, y: i32, w: i32, h: i32| RECT { left: x, top: y, right: x + w, bottom: y + h };
+        assert_eq!(fitted(&win(150, 60, 1016, 779), &work, false), Some([8, 0, 1016, 720]));
+        assert_eq!(fitted(&win(150, 60, 860, 600), &work, true), None);
+        assert_eq!(fitted(&win(200, 200, 860, 600), &work, true), Some([164, 120, 860, 600]));
+        assert_eq!(fitted(&win(200, 200, 860, 600), &work, false), None, "the user put it there");
+        assert_eq!(fitted(&win(-300, 10, 860, 600), &work, false), None);
+    }
 
     #[test]
     fn a_saved_position_needs_a_title_bar_to_grab() {

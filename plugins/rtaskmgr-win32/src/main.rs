@@ -187,6 +187,7 @@ fn main() {
     if let Some(h) = win.handle.hwnd() {
         single::mark_window(h);
         single::ensure_on_screen(h);
+        single::fit_to_screen(h, cfg.pos == store::Settings::default().pos);
     }
     let mut search = nwg::TextInput::default();
     nwg::TextInput::builder()

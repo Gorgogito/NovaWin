@@ -11,7 +11,7 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "FileDescription", "Task Manager (Rust)"
+      VALUE "FileDescription", "NovaWin Administrador de tareas"
       VALUE "ProductName", "RTaskMgr"
       VALUE "FileVersion", "1.0.0"
       VALUE "ProductVersion", "1.0.0"
