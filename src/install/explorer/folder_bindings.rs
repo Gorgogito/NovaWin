@@ -74,6 +74,15 @@ fn clear_folder_binding(sid: &str, verb: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// `...\Classes\Drive\shell` and `...\Classes\Drive`, which the binding created, when nothing else is in them.
+pub(super) fn clear_empty_parents(sid: &str) {
+    for verb in RX_FOLDERS {
+        let shell = i18n::reg::for_user(verb.trim_end_matches(r"\open"), sid);
+        i18n::reg::delete_empty_key(&shell);
+        i18n::reg::delete_empty_key(shell.trim_end_matches(r"\shell"));
+    }
+}
+
 fn staged_folder_backup(backup: &Path) -> Result<PathBuf, String> {
     let timestamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)
         .map_err(|e| e.to_string())?.as_nanos();

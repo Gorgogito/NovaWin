@@ -1,6 +1,6 @@
-use crate::catalog::{BLOCK, DEF_PROCS, Group, HOSTS_BEGIN, UPD_TASKS, WINGET_TASK, regs, services, upd_services};
+use crate::catalog::{BLOCK, DEF_PROCS, Group, HOSTS_BEGIN, UPD_TASKS, WINGET_TASK, services, upd_services};
 use crate::probe::{
-    Val, defender_exclusions, defender_paths, has_winget, hosts_block, hosts_path, ps, psq,
+    Val, base_regs, say_spotlight_kept, defender_exclusions, defender_paths, has_winget, hosts_block, hosts_path, ps, psq,
     read_hosts, reg_set, reg_val, run, start_mode, task_enabled, undo_path,
     tasks, write_hosts,
 };
@@ -17,7 +17,11 @@ use novawin_common::{
 pub(crate) fn plan(g: Group) {
     println!("{}", t!("Пробный запуск: ничего не изменяется. Добавьте --apply (нужны права администратора), чтобы применить, или --undo, чтобы откатить.\n", "Dry run: nothing is changed. Add --apply (admin) to do it, --undo to revert.\n", ja: "ドライ ラン: 何も変更されません。--apply (管理者) で適用、--undo で元に戻します。\n", pt: "Simulação: nada é alterado. Adicione --apply (admin) para aplicar ou --undo para reverter.\n", zh: "试运行：不会更改任何内容。加上 --apply（管理员）即可应用，--undo 则回滚。\n", es: "Simulación: no se cambia nada. Agrega --apply (administrador) para hacerlo, --undo para revertirlo.\n", de: "Testlauf: Es wird nichts geändert. Mit --apply (Administrator) ausführen, mit --undo zurücksetzen.\n", fr: "Simulation : aucune modification. Ajoutez --apply (administrateur) pour appliquer, --undo pour annuler.\n", tr: "Deneme: hiçbir şey değişmez. Uygulamak için --apply (yönetici), geri almak için --undo ekle.\n", tw: "模擬執行：不會變更任何項目。請加上 --apply（系統管理員）以套用，或加上 --undo 以還原。\n", uk: "Пробний запуск: нічого не змінюється. Додайте --apply (адміністратор), щоб застосувати, або --undo, щоб скасувати.\n"));
     let (svcs, regs): (Vec<(&str, &str)>, Vec<(&str, &str, u32, &str)>) = match g {
-        Group::Base => (services(), regs()),
+        Group::Base => {
+            let (regs, kept) = base_regs();
+            if kept { say_spotlight_kept(); }
+            (services(), regs)
+        }
         Group::Updaters => (upd_services(), vec![]),
         Group::Ntfs => (vec![], ntfs_regs()),
         Group::Background => (vec![], bg_regs()),
@@ -246,7 +250,9 @@ pub(crate) fn apply(g: Group) -> Result<(), String> {
     let mut log = Log(f);
     let result = (|| Ok::<u32, String>(match g {
         Group::Base => {
-            let failed = apply_services(&services(), &mut log)? + apply_regs(&regs(), &mut log)?;
+            let (regs, kept) = base_regs();
+            if kept { say_spotlight_kept(); }
+            let failed = apply_services(&services(), &mut log)? + apply_regs(&regs, &mut log)?;
             apply_tasks(TELEMETRY_TASKS, &mut log)?; // a task this Windows refuses to disable is printed, but must not fail the install
             failed
         }

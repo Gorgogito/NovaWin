@@ -345,6 +345,7 @@ plugin-launcher install <plugin>... --yes (一个或多个名字，或者 `all` 
 plugin-launcher update <plugin>|all        (在 cargo target\release 构建中从 payload\ 重装)
 plugin-launcher uninstall <plugin>
 plugin-launcher rollback --yes           (全部移除)
+plugin-launcher rollback --yes --delete-settings   (全部移除，包括设置)
 plugin-launcher try [分钟]               (从临时文件夹试用任务栏 15 分钟，之后一切恢复原样)
 plugin-launcher autoupdate               (立刻检查一次更新：NovaWin-update 任务跑的就是它)
 ```

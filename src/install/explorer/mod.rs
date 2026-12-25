@@ -47,7 +47,7 @@ mod folder_bindings;
 mod service_trim;
 
 pub(crate) use folder_bindings::rx_folders_bak;
-use folder_bindings::{clear_remaining_our_bindings, clear_user_switches, ensure_user_hive_loaded, export_folder_binding, export_sids, folder_verb_exists, our_folder_binding, restore_folder_bindings};
+use folder_bindings::{clear_empty_parents, clear_remaining_our_bindings, clear_user_switches, ensure_user_hive_loaded, export_folder_binding, export_sids, folder_verb_exists, our_folder_binding, restore_folder_bindings};
 use service_trim::{
     apply_service_trim, give_back_services, restore_service_trim, trim_read, trim_registry_error, trim_subkey,
     trim_write,
@@ -273,6 +273,9 @@ pub(crate) fn rx_uninstall() -> Result<(), String> {
     folder_restore?;
     if let Some(sid) = session_sid.filter(|s| target_sid.as_deref() != Some(*s)) {
         clear_user_switches(sid);
+    }
+    if let Some(sid) = target_sid.as_deref().or(session_sid) {
+        clear_empty_parents(sid);
     }
     let _ = fs::remove_file(rx_lnk());
     // Complete the shell hand-off even if a service failed to return to its saved state.

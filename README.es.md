@@ -20,6 +20,7 @@ NovaWin es una adaptación de **uso libre y personal** de [WinRust](https://gith
 ## Quitar
 
 - **Todo:** botón **Quitar NovaWin** del instalador, o Configuración → Aplicaciones instaladas → NovaWin.
+- **Todo, con tus ajustes:** `plugin-launcher rollback --yes --delete-settings`. Sin esa opción, tus ajustes se conservan para una próxima instalación.
 - **Un componente:** `plugin-launcher uninstall <plugin>`.
 - **Si te quedas sin barra ni escritorio:** Ctrl+Alt+Supr → Administrador de tareas → Ejecutar nueva tarea → `explorer.exe`; luego quita NovaWin.
 

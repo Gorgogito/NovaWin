@@ -358,6 +358,7 @@ plugin-launcher install <plugin>... --yes (um ou mais nomes, ou `all` para os co
 plugin-launcher update <plugin>|all        (reinstala a partir de payload\ em uma compilação cargo target\release)
 plugin-launcher uninstall <plugin>
 plugin-launcher rollback --yes           (remove tudo)
+plugin-launcher rollback --yes --delete-settings   (remove tudo, inclusive as configurações)
 plugin-launcher try [minutos]            (a barra por 15 min a partir de uma pasta temporária, depois tudo como antes)
 plugin-launcher autoupdate               (uma verificação de atualização agora: o que a tarefa NovaWin-update executa)
 ```

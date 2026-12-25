@@ -16,6 +16,19 @@ pub(in crate::fly) fn group_of(path: &str) -> Option<&str> {
     path.split_once(r"\Start Menu\Programs\")?.1.split_once('\\').map(|p| p.0)
 }
 
+/// The name Windows shows for a Start menu folder: its desktop.ini gives "Accessibility" the user's language. The folder's own
+/// name when it has none, or when `folder` is no folder at all (the Windows Tools row).
+pub(super) fn folder_title(folder: &str) -> String {
+    use windows_sys::Win32::UI::Shell::{SHFILEINFOW, SHGFI_DISPLAYNAME, SHGetFileInfoW};
+    let _com = Apartment::new();
+    ["APPDATA", "ProgramData"].iter().filter_map(std::env::var_os).find_map(|base| {
+        let dir = PathBuf::from(base).join(r"Microsoft\Windows\Start Menu\Programs").join(folder);
+        let mut info: SHFILEINFOW = unsafe { zeroed() };
+        let ok = dir.is_dir() && unsafe { SHGetFileInfoW(wide(&dir.to_string_lossy()).as_ptr(), 0, &mut info, size_of::<SHFILEINFOW>() as u32, SHGFI_DISPLAYNAME) } != 0;
+        ok.then(|| wstr(&info.szDisplayName)).filter(|n| !n.is_empty() && n != folder)
+    }).unwrap_or_else(|| folder.to_string())
+}
+
 /// What Windows' own Start does with an entry of the list.
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub(in crate::fly) enum Shown {

@@ -19,8 +19,10 @@ pub(crate) fn services() -> Vec<(&'static str, &'static str)> {
     ]
 }
 
+pub(crate) type Reg = (&'static str, &'static str, u32, &'static str);
+
 // (key, value, DWORD data, what it does). A function, not a `const`: `t!` needs the language at run time.
-pub(crate) fn regs() -> Vec<(&'static str, &'static str, u32, &'static str)> {
+pub(crate) fn regs() -> Vec<Reg> {
     vec![
         (r"HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection", "AllowTelemetry", 0, t!("телеметрия на минимуме", "telemetry to the minimum", ja: "テレメトリを最小限に", pt: "telemetria no mínimo", zh: "遥测降到最低", es: "telemetría al mínimo", de: "Telemetrie auf das Minimum", fr: "Télémétrie réduite au minimum", tr: "telemetri en aza insin", tw: "遙測降至最低", uk: "телеметрія на мінімумі")),
         (r"HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection", "DoNotShowFeedbackNotifications", 1, t!("без всплывающих запросов отзывов", "no feedback pop-ups", ja: "フィードバックのポップアップなし", pt: "sem pop-ups de comentários", zh: "不弹出反馈请求", es: "sin ventanas de comentarios", de: "keine Feedback-Popups", fr: "Aucune fenêtre contextuelle de commentaires", tr: "geri bildirim pencereleri açılmasın", tw: "不顯示意見反應彈出視窗", uk: "без спливних запитів відгуків")),

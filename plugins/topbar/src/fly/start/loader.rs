@@ -1,7 +1,7 @@
 //! Background Start menu shortcut and UWP app discovery.
 
 use super::*;
-use super::catalog::{Shown, replaced_by_wintools, shown_like_windows, windows_tools};
+use super::catalog::{Shown, replaced_by_wintools, folder_title, shown_like_windows, windows_tools};
 use super::layout::has_exe_suffix;
 use super::catalog::catalog;
 use super::layout::BORN;
@@ -177,7 +177,7 @@ pub fn load_apps() {
     // a row for every Start menu folder with several apps in it (#273): "group:<folder>" opens and closes it
     let mut count = std::collections::BTreeMap::<String, u32>::new();
     v.iter().filter_map(|a| a.group.clone()).for_each(|g| *count.entry(g).or_default() += 1);
-    v.extend(count.into_iter().filter(|c| c.1 > 1).map(|(g, _)| { let id = wide(&format!("{GROUP}{g}")); AppEntry::new(g, id, false) }));
+    v.extend(count.into_iter().filter(|c| c.1 > 1).map(|(g, _)| { let id = wide(&format!("{GROUP}{g}")); AppEntry::new(folder_title(&g), id, false) }));
     v.sort_unstable_by(|a, b| a.lower.cmp(&b.lower));
     // Pre-warm every app icon so opening Start and scrolling down shows icons at once: warming only the first
     // screenful left the rows below it iconless until the worker caught up (a screenshot taken right after

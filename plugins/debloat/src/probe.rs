@@ -1,4 +1,4 @@
-use crate::catalog::{BLOCK, Group, HOSTS_BEGIN, HOSTS_END};
+use crate::catalog::{BLOCK, Group, HOSTS_BEGIN, HOSTS_END, Reg, regs};
 use std::{
     env,
     fs,
@@ -6,7 +6,7 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
 };
-use novawin_common::{reg, t};
+use novawin_common::{reg, t, tf};
 
 pub(crate) fn run(prog: &str, args: &[&str]) -> (bool, String) {
     match Command::new(prog).args(args).output() {
@@ -58,6 +58,31 @@ pub(crate) fn undo_path(g: Group) -> PathBuf {
 
 pub(crate) fn hosts_path() -> PathBuf {
     PathBuf::from(env::var("SystemRoot").unwrap_or_else(|_| r"C:\Windows".into())).join(r"System32\drivers\etc\hosts")
+}
+
+/// The policy that turns desktop Spotlight off for good: Windows deletes the picture's icon at the next sign-in and does not
+/// bring it back when the policy is gone, so undo could not keep its word.
+const NO_CLOUD_CONTENT: &str = "DisableCloudOptimizedContent";
+
+/// Whether the desktop picture is Windows Spotlight.
+fn spotlight() -> bool {
+    reg::get_dword(r"HKCU\Software\Microsoft\Windows\CurrentVersion\DesktopSpotlight\Settings", "EnabledState") == Some(1)
+}
+
+/// The policies of the base group for this PC, and whether one was left out for Spotlight.
+pub(crate) fn base_regs() -> (Vec<Reg>, bool) {
+    without_cloud_policy(regs(), spotlight())
+}
+
+pub(crate) fn without_cloud_policy(mut all: Vec<Reg>, spotlight: bool) -> (Vec<Reg>, bool) {
+    if spotlight {
+        all.retain(|r| r.1 != NO_CLOUD_CONTENT);
+    }
+    (all, spotlight)
+}
+
+pub(crate) fn say_spotlight_kept() {
+    println!("{}", tf!("пропуск {NO_CLOUD_CONTENT}: на рабочем столе Windows: интересное", "skip   {NO_CLOUD_CONTENT}: the desktop shows Windows Spotlight", ja: "スキップ {NO_CLOUD_CONTENT}: デスクトップに Windows スポットライトを表示中", pt: "ignorar {NO_CLOUD_CONTENT}: a área de trabalho usa o Destaque do Windows", zh: "跳过   {NO_CLOUD_CONTENT}：桌面正在使用 Windows 聚焦", es: "omite  {NO_CLOUD_CONTENT}: el escritorio usa Contenido destacado de Windows", de: "übersprungen {NO_CLOUD_CONTENT}: der Desktop zeigt Windows-Blickpunkt", fr: "ignoré {NO_CLOUD_CONTENT} : le bureau affiche Windows à la une", tr: "atla   {NO_CLOUD_CONTENT}: masaüstünde Windows Spotlight var", tw: "略過   {NO_CLOUD_CONTENT}：桌面正在使用 Windows 焦點", uk: "пропуск {NO_CLOUD_CONTENT}: на робочому столі Windows: цікаве"));
 }
 
 /// Task paths (`\Folder\Name`) from `schtasks /query /fo csv /nh`: the first column, quoted.

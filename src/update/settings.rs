@@ -77,6 +77,7 @@ pub(crate) fn updater_sync() {
         if !own {
             soft("NovaWin", r);
         }
+        clean_user_data(Clean::Caches);
     }
 }
 

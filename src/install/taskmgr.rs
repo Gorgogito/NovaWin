@@ -53,6 +53,7 @@ pub(crate) fn tm_uninstall() -> Result<(), String> {
         None if tm_installed() => run("reg", &["delete", TM_KEY, "/v", "Debugger", "/f"])?,
         None => {}
     }
+    i18n::reg::delete_empty_key(TM_KEY);
     let _ = run("reg", &["delete", TM_STATE, "/f"]);
     let _ = run("taskkill", &["/f", "/im", "rtaskmgr-win32.exe"]);
     let _ = fs::remove_file(tm_dir().join("rtaskmgr-win32.exe"));

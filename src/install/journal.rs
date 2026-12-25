@@ -103,7 +103,11 @@ impl Journal {
 fn restore(e: &Entry) -> Result<(), String> {
     match e {
         // the change itself may have failed: a value that is not there is already restored
-        Entry::Reg { key, name, old: None } => run("reg", &["delete", key, "/v", name, "/f"]).or_else(|e| if matches!(reg_get(key, name), Ok(None)) { Ok(()) } else { Err(e) }),
+        Entry::Reg { key, name, old: None } => {
+            run("reg", &["delete", key, "/v", name, "/f"]).or_else(|e| if matches!(reg_get(key, name), Ok(None)) { Ok(()) } else { Err(e) })?;
+            i18n::reg::delete_empty_key(key); // the key our value created
+            Ok(())
+        }
         Entry::Reg { key, name, old: Some((ty, d)) } => run("reg", &["add", key, "/v", name, "/t", ty, "/d", d, "/f"]).or_else(|e| {
             // UCPD denies this cosmetic value: never block uninstall (#299)
             if name != "SearchboxTaskbarMode" { return Err(e); }

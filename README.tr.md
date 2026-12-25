@@ -485,6 +485,7 @@ plugin-launcher autoupdate
 - `install` bir veya daha fazla eklenti adı alır. Varsayılan bileşenler için `all` kullanın. Normal kurulumda `--yes` olmadan yalnızca uyarılar yazdırılır.
 - `update`, Cargo ile oluşturulan `target\release` derlemesinde `payload\` dizininden yeniden kurulum yapar.
 - `rollback --yes` bütün bileşenleri kaldırır.
+- `rollback --yes --delete-settings` bütün bileşenleri ayarlarınızla birlikte kaldırır.
 - `try` çubuğu geçici klasörden varsayılan olarak 15 dakika çalıştırıp eski düzene döner.
 - `autoupdate`, `NovaWin-update` görevinin yaptığı güncelleme denetimini hemen bir kez çalıştırır.
 

@@ -180,7 +180,20 @@ pub fn sort_paths(paths: &mut [String], q: &str) {
     let terms: Vec<String> = q.split_whitespace().map(|t| t.to_lowercase()).collect();
     let full_q = terms.join(" ");
     let first = terms.first().map(String::as_str).unwrap_or("");
-    paths.sort_by_cached_key(|p| rank_key(p, &full_q, first));
+    sort_ranked(paths, &full_q, first, |p| Path::new(p).is_file());
+}
+
+/// A file named exactly what was typed ("hosts") stands with the programs, before those that only contain the word. A folder
+/// of that name does not: only the disk tells them apart, so `is_file` is asked, for the exact names alone.
+fn sort_ranked(paths: &mut [String], full_q: &str, first: &str, is_file: impl Fn(&str) -> bool) {
+    paths.sort_by_cached_key(|p| {
+        let mut key = rank_key(p, full_q, first);
+        let name = p.rsplit('\\').next().unwrap_or(p).to_lowercase();
+        if key.0 == 3 && !full_q.is_empty() && name == full_q && is_file(p) {
+            key.0 = 2;
+        }
+        key
+    });
 }
 
 mod rules;
@@ -275,6 +288,22 @@ mod tests {
         ];
         sort_paths(&mut edge_paths, "edge");
         assert_eq!(edge_paths[0], r"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Microsoft Edge.lnk");
+    }
+
+    #[test]
+    fn a_file_named_exactly_so_comes_before_partial_programs() {
+        let mut paths = vec![
+            r"C:\Tools\hostsedit.exe".to_string(),
+            r"C:\Windows\WinSxS\x\hosts".to_string(),
+            r"D:\hosts".to_string(),
+            r"C:\Windows\System32\drivers\etc\hosts".to_string(),
+            r"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Hosts Editor.lnk".to_string(),
+        ];
+        sort_ranked(&mut paths, "hosts", "hosts", |p| p != r"D:\hosts"); // that one is a folder
+        assert_eq!(paths, [
+            r"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Hosts Editor.lnk", r"C:\Windows\System32\drivers\etc\hosts",
+            r"C:\Tools\hostsedit.exe", r"C:\Windows\WinSxS\x\hosts", r"D:\hosts",
+        ]);
     }
 
     #[test]

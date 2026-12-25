@@ -43,6 +43,7 @@ fn wt_restore() -> Result<(), String> {
             run("reg", &["add", &key, "/v", "UseFilter", "/t", "REG_DWORD", "/d", "1", "/f"])?;
             run("reg", &["delete", &key, "/v", "NovaWinUseFilter", "/f"])?;
         }
+        i18n::reg::delete_empty_key(&key);
     }
     Ok(())
 }

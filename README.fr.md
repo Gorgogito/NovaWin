@@ -363,6 +363,7 @@ plugin-launcher install <plugin>...|all --dry-run --json
 plugin-launcher update <plugin>|all        (réinstalle depuis payload\ dans une compilation cargo target\release)
 plugin-launcher uninstall <plugin>
 plugin-launcher rollback --yes           (tout supprimer)
+plugin-launcher rollback --yes --delete-settings   (tout supprimer, réglages compris)
 plugin-launcher try [minutes]            (barre pendant 15 min depuis un dossier temporaire, puis retour à l’état initial)
 plugin-launcher autoupdate               (vérification immédiate : commande exécutée par la tâche NovaWin-update)
 ```

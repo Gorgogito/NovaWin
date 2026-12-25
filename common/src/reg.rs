@@ -92,6 +92,26 @@ pub fn delete_value(path: &str, name: &str) -> bool {
     rc == 0 || rc == ERROR_FILE_NOT_FOUND || rc == ERROR_PATH_NOT_FOUND
 }
 
+/// Deletes a key that holds nothing: no value, no default value, no subkey. A key that says something, or is not there, stays
+/// as it is. true when it was deleted. For the keys a write created and the undo of that write left empty.
+pub fn delete_empty_key(path: &str) -> bool {
+    use windows_sys::Win32::System::Registry::*;
+    let Some((root, sub)) = split(path) else { return false };
+    if sub.len() <= 1 {
+        return false; // a root
+    }
+    unsafe {
+        let mut k = std::ptr::null_mut();
+        if RegOpenKeyExW(root, sub.as_ptr(), 0, KEY_READ, &mut k) != 0 {
+            return false;
+        }
+        let (mut keys, mut values, null) = (1u32, 1u32, std::ptr::null_mut());
+        let rc = RegQueryInfoKeyW(k, null, null.cast(), null.cast(), &mut keys, null.cast(), null.cast(), &mut values, null.cast(), null.cast(), null.cast(), null.cast());
+        RegCloseKey(k);
+        rc == 0 && keys == 0 && values == 0 && RegDeleteKeyExW(root, sub.as_ptr(), 0, 0) == 0 // fails on a key that got subkeys meanwhile
+    }
+}
+
 /// Every value of a key as (name, type, data); empty when the key is missing.
 pub fn values(path: &str) -> Vec<(String, u32, Vec<u8>)> {
     use windows_sys::Win32::{Foundation::ERROR_MORE_DATA, System::Registry::*};
@@ -225,6 +245,18 @@ pub fn user_args(args: &[&str]) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_an_empty_key_is_deleted() {
+        let root = format!(r"HKCU\Software\novawin-empty-key-test-{}", std::process::id());
+        let key = format!(r"{root}\child");
+        assert!(set_dword(&key, "v", 1));
+        assert!(!delete_empty_key(&key) && !delete_empty_key(&root), "a value and a subkey keep their keys");
+        assert!(delete_value(&key, "v") && delete_empty_key(&key) && !exists(&key, None));
+        assert!(set_text(&root, "", "default") && !delete_empty_key(&root), "a default value counts");
+        assert!(delete_value(&root, "") && delete_empty_key(&root));
+        assert!(!delete_empty_key(&root) && !delete_empty_key("HKCU"));
+    }
 
     #[test]
     fn splits_a_multi_string() {

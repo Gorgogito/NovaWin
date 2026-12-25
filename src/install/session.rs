@@ -161,6 +161,24 @@ pub(crate) fn init_soft() {
     }
 }
 
+/// Removes what the programs left in the signed-in user's folders (see user_data.rs). Under another administrator's account
+/// the user's own folders are asked for; not knowing them, nothing is removed.
+pub(crate) fn clean_user_data(what: Clean) {
+    let folder = |name: &str| {
+        let other = env::var(i18n::reg::SID_ENV).is_ok_and(|s| i18n::reg::valid_sid(&s));
+        let path = if other { i18n::reg::get_text(r"HKCU\Volatile Environment", name).map(PathBuf::from) } else { env::var_os(name).map(PathBuf::from) };
+        path.filter(|p| p.is_absolute())
+    };
+    if let (Some(roaming), Some(local)) = (folder("APPDATA"), folder("LOCALAPPDATA")) {
+        clean(&Places { roaming, local, data: program_data() }, what);
+    }
+    if what == Clean::Settings {
+        for key in [r"HKCU\Software\rs-shell", r"HKCU\Software\NovaWin"] {
+            let _ = run("reg", &["delete", key, "/f"]);
+        }
+    }
+}
+
 /// The SID scheduled tasks are registered for: the desktop user's (NOVAWIN_SID), else this process's own.
 pub(crate) fn task_sid() -> String {
     env::var(i18n::reg::SID_ENV).ok().filter(|s| i18n::reg::valid_sid(s)).or_else(|| process_sid(std::process::id())).unwrap_or_default()

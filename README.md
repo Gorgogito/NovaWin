@@ -366,6 +366,7 @@ plugin-launcher install <plugin>...|all --dry-run --json
 plugin-launcher update <plugin>|all        (reinstall from payload\ in a cargo target\release build)
 plugin-launcher uninstall <plugin>
 plugin-launcher rollback --yes           (remove everything)
+plugin-launcher rollback --yes --delete-settings   (remove everything, your settings too)
 plugin-launcher try [minutes]            (the bar for 15 min from a temporary folder, then everything as it was)
 plugin-launcher autoupdate               (one update check now: what the NovaWin-update task runs)
 ```

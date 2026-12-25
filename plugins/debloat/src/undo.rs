@@ -64,7 +64,12 @@ fn delete_saved_value(key: &str, value: &str) -> bool {
             return false;
         }
     }
-    reg::delete_value(&target, value)
+    let ok = reg::delete_value(&target, value);
+    // most of these policy keys exist only because apply wrote into them; these two come with Windows, empty
+    if ![r"\DataCollection", r"\System"].iter().any(|k| key.ends_with(k)) {
+        reg::delete_empty_key(&target);
+    }
+    ok
 }
 
 pub(crate) fn powershell_confirms_absence((ok, output): (bool, String)) -> bool {

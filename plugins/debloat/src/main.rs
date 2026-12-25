@@ -204,6 +204,16 @@ mod tests {
     }
 
     #[test]
+    fn spotlight_on_the_desktop_leaves_one_policy_out() {
+        let all = regs().len();
+        let (left, kept) = without_cloud_policy(regs(), true);
+        assert!(kept && left.len() == all - 1 && !left.iter().any(|r| r.1 == "DisableCloudOptimizedContent"));
+        assert_eq!(without_cloud_policy(regs(), false).0.len(), all);
+        // an undo file from before still puts it back
+        assert!(known(&parse_undo_line(r"reg|HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent|DisableCloudOptimizedContent|-").unwrap()));
+    }
+
+    #[test]
     fn task_names_from_schtasks_csv() {
         let csv = "\r\n\"\\Adobe Acrobat Update Task\",\"21.11.2026 10:00:00\",\"Готово\"\r\n\"\\Mozilla\\Firefox Background Update 308046B0AF4A39CB\",\"N/A\",\"Ready\"\r\n\"\\Mozilla\\Firefox Background Update 308046B0AF4A39CB\",\"N/A\",\"Ready\"\r\nINFO: x\r\n";
         assert_eq!(parse_task_names(csv), vec![r"\Adobe Acrobat Update Task", r"\Mozilla\Firefox Background Update 308046B0AF4A39CB"]);
