@@ -16,17 +16,11 @@ pub(crate) fn work([l, t, r, b]: [i32; 4], strip: i32, top: bool) -> [i32; 4] {
     if top { [l, t + strip, r, b] } else { [l, t, r, b - strip] }
 }
 
-/// True when a monitor's work area is not what the bar reserves: its strip was lost (a fullscreen app or a display
-/// change can reset it).
-pub(crate) fn work_area_lost(monitor: [i32; 4], work_area: [i32; 4], strip: i32, top: bool) -> bool {
-    work_area != work(monitor, strip, top)
-}
-
-/// True when the bar has to place itself again: the main bar monitor's reserved area changed, or another monitor lost
-/// its strip. `primary` is (reserved, current) on the main bar's monitor, `None` when it could not be read.
-/// Each entry in `others` is (monitor, current work area, reserved strip height for that monitor's DPI).
-pub(crate) fn drifted(primary: Option<([i32; 4], [i32; 4])>, others: &[([i32; 4], [i32; 4], i32)], top: bool) -> bool {
-    primary.is_some_and(|(want, now)| want != now) || others.iter().any(|&(monitor, work_area, strip)| work_area_lost(monitor, work_area, strip, top))
+/// True when the bar has to place itself again: a monitor's work area is not what the bars reserve, its strip was lost (a
+/// fullscreen app or a display change can reset it). `primary` is (reserved, current) on the main bar's monitor, `None` when
+/// it could not be read; `others` are the same pairs for the other monitors.
+pub(crate) fn drifted(primary: Option<([i32; 4], [i32; 4])>, others: &[([i32; 4], [i32; 4])]) -> bool {
+    primary.iter().chain(others).any(|(want, now)| want != now)
 }
 
 /// A monitor with no NovaWin bar and no visible Explorer taskbar: nothing reserves a strip there, so its work area must
@@ -42,6 +36,11 @@ mod tests {
 
     const MAIN: [i32; 4] = [0, 0, 1920, 1200];
     const SIDE: [i32; 4] = [1920, 0, 3840, 1280];
+
+    /// `others`: (monitor, current work area, strip)
+    fn lost(primary: Option<([i32; 4], [i32; 4])>, others: &[([i32; 4], [i32; 4], i32)], top: bool) -> bool {
+        drifted(primary, &others.iter().map(|&(m, now, strip)| (work(m, strip, top), now)).collect::<Vec<_>>())
+    }
 
     #[test]
     fn bar_and_work_follow_the_edge() {
@@ -62,7 +61,7 @@ mod tests {
     fn nothing_drifts_when_every_monitor_keeps_its_strip() {
         let primary = Some(([0, 40, 1920, 1200], [0, 40, 1920, 1200]));
         let others = [(SIDE, [1920, 40, 3840, 1280], 40)];
-        assert!(!drifted(primary, &others, true));
+        assert!(!lost(primary, &others, true));
     }
 
     #[test]
@@ -70,29 +69,29 @@ mod tests {
         // the primary is exactly as reserved; the second monitor maximizes under the bar again (#601)
         let primary = Some(([0, 40, 1920, 1200], [0, 40, 1920, 1200]));
         let others = [(SIDE, [1920, 0, 3840, 1280], 40)];
-        assert!(drifted(primary, &others, true));
+        assert!(lost(primary, &others, true));
     }
 
     #[test]
     fn a_bottom_bar_reserves_the_bottom_of_each_monitor() {
         // the second monitor's strip is gone: its work area is the whole monitor again
         let others = [(SIDE, [1920, 0, 3840, 1280], 40)];
-        assert!(drifted(None, &others, false));
-        assert!(!drifted(None, &[(SIDE, [1920, 0, 3840, 1240], 40)], false));
+        assert!(lost(None, &others, false));
+        assert!(!lost(None, &[(SIDE, [1920, 0, 3840, 1240], 40)], false));
     }
 
     #[test]
     fn auto_hide_reserves_nothing() {
         let others = [(SIDE, [1920, 0, 3840, 1280], 0)];
-        assert!(!drifted(None, &others, true));
+        assert!(!lost(None, &others, true));
     }
 
     #[test]
     fn mixed_dpi_monitors_check_their_own_strip_height() {
         let primary = Some(([0, 0, 1920, 1140], [0, 0, 1920, 1140]));
         let others = [(SIDE, [1920, 0, 3840, 1210], 70)];
-        assert!(!drifted(primary, &others, false));
-        assert!(drifted(primary, &[(SIDE, [1920, 0, 3840, 1240], 70)], false));
+        assert!(!lost(primary, &others, false));
+        assert!(lost(primary, &[(SIDE, [1920, 0, 3840, 1240], 70)], false));
     }
 
     #[test]
@@ -111,7 +110,7 @@ mod tests {
     fn a_stale_area_on_a_monitor_without_a_bar_counts_as_drift() {
         // main bar on the second monitor; the primary has no bar and no taskbar, so it must keep its whole area
         let main = Some(([718, -1080, 2638, -48], [718, -1080, 2638, -48]));
-        assert!(!drifted(main, &[([0, 0, 3440, 1440], [0, 0, 3440, 1440], 0)], false));
-        assert!(drifted(main, &[([0, 0, 3440, 1440], [0, 0, 1920, 1080], 0)], false));
+        assert!(!lost(main, &[([0, 0, 3440, 1440], [0, 0, 3440, 1440], 0)], false));
+        assert!(lost(main, &[([0, 0, 3440, 1440], [0, 0, 1920, 1080], 0)], false));
     }
 }

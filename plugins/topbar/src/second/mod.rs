@@ -116,7 +116,7 @@ pub(super) fn is_bar(w: HWND) -> bool {
     BARS.with_borrow(|b| b.iter().any(|&(h, _)| h == w))
 }
 
-pub(super) fn rect([left, top, right, bottom]: [i32; 4]) -> RECT {
+pub(crate) fn rect([left, top, right, bottom]: [i32; 4]) -> RECT {
     RECT { left, top, right, bottom }
 }
 
@@ -200,4 +200,4 @@ mod second_tests;
 
 pub use monitors::others;
 pub(crate) use layout::{button_at_cursor, tray_icon_rects};
-pub(crate) use monitors::{drifted, invalidate, release, repair_work_areas, reserved_work_area, restore_work_areas, sync, update};
+pub(crate) use monitors::{drifted, invalidate, own_work_area, release, repair_work_areas, reserved_work_area, restore_work_areas, sync, update};

@@ -19,7 +19,7 @@ pub(super) unsafe fn place(hwnd: HWND) {
     // the bar has left another monitor: that monitor gets its whole work area back before the new one is reserved
     let old = BAR_SCREEN.get();
     if old[2] > old[0] && old != [mx, my, mr, mb] {
-        set_work_area(RECT { left: old[0], top: old[1], right: old[2], bottom: old[3] });
+        set_work_area(second::rect(appbars::leave(old, old)));
     }
     let mut ab: APPBARDATA = zeroed();
     ab.cbSize = size_of::<APPBARDATA>() as u32;
@@ -52,8 +52,10 @@ pub(super) unsafe fn place(hwnd: HWND) {
         ab.rc.top = ab.rc.bottom - strip;
     }
     let ab_key = (ab.uEdge, ab.rc.left, ab.rc.top, ab.rc.right, ab.rc.bottom);
+    let mut moved = false;
     if LAST_APPBAR.replace(ab_key) != ab_key {
         SHAppBarMessage(ABM_SETPOS, &mut ab);
+        moved = true;
     }
     // No explorer (rs-shell / rust-explorer): nobody handles appbars, so set the work area ourselves. Without it maximized
     // windows slide under the bar and, covering the whole monitor, count as "fullscreen" and hide the bar.
@@ -61,7 +63,12 @@ pub(super) unsafe fn place(hwnd: HWND) {
     let work = if vert() { if ab.uEdge == ABE_LEFT { RECT { left: ab.rc.right, top: my, right: mx + cx, bottom: my + cy } } else { RECT { left: mx, top: my, right: ab.rc.left, bottom: my + cy } } } else if at_top() { RECT { left: mx, top: ab.rc.bottom, right: mx + cx, bottom: my + cy } } else { RECT { left: mx, top: my, right: mx + cx, bottom: ab.rc.top } };
     BAR_SCREEN.set([mx, my, mr, mb]);
     BAR_WORK.set((work.left, work.top, work.right, work.bottom));
-    set_work_area(work);
+    if let Some(work) = main_work() {
+        set_work_area(work);
+    }
+    if moved {
+        appbars::moved(hwnd as isize);
+    }
     let (x, w) = bar_x_w();
     // the dock has rounded corners, the other styles are a plain strip. DWM smooths them; a window region is a 1-bit mask
     // and left a staircase (#349), so the pill is only for Windows 10, which has no DWM rounding.
@@ -136,6 +143,20 @@ pub(super) unsafe fn set_work_area(mut want: RECT) {
     }
 }
 
+/// The work area of the bar's monitor: what our bar leaves, less the other programs' docked bars.
+pub(super) fn main_work() -> Option<RECT> {
+    let w = cached_work(BAR_WORK.get())?;
+    Some(second::rect(appbars::leave(BAR_SCREEN.get(), [w.left, w.top, w.right, w.bottom])))
+}
+
+/// What our own bar leaves of the monitor `m`.
+pub(crate) unsafe fn own_work(m: [i32; 4]) -> [i32; 4] {
+    match cached_work(BAR_WORK.get()) {
+        Some(w) if m == BAR_SCREEN.get() => [w.left, w.top, w.right, w.bottom],
+        _ => second::own_work_area(m).unwrap_or(m),
+    }
+}
+
 fn cached_work((left, top, right, bottom): (i32, i32, i32, i32)) -> Option<RECT> {
     (left < right && top < bottom).then_some(RECT { left, top, right, bottom })
 }
@@ -148,7 +169,7 @@ pub(super) unsafe fn fix_work_area_drift(hwnd: HWND) {
         place(hwnd);
         return;
     }
-    if let Some(want) = cached_work(BAR_WORK.get()) {
+    if let Some(want) = main_work() {
         set_work_area(want);
     }
     // the other monitors too: after a restart Explorer's hidden secondary taskbars gave their strips back after our bars
@@ -158,7 +179,7 @@ pub(super) unsafe fn fix_work_area_drift(hwnd: HWND) {
 
 /// Explorer and display changes can reset the work area after the bar has already claimed its edge.
 pub(super) unsafe fn work_area_drifted() -> bool {
-    let Some(want) = cached_work(BAR_WORK.get()) else { return false };
+    let Some(want) = main_work() else { return false };
     let mut mi: MONITORINFO = zeroed();
     mi.cbSize = size_of::<MONITORINFO>() as u32;
     let hmon = MonitorFromRect(&want, MONITOR_DEFAULTTONEAREST);

@@ -77,6 +77,7 @@ pub(super) unsafe fn on_create(h: HWND) -> LRESULT {
             watch_desktop(h as isize);
             slideshow::start();
             SetTimer(h, 7, 2000, None); // live wallpaper on / off (desk::check_live)
+            desk::sink::start(h);
         } else {
             SetTimer(h, 11, 1500, None); // refresh_if_changed
             let (thumbs, size) = folders::default_view();

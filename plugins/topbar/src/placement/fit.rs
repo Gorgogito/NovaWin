@@ -58,8 +58,8 @@ pub(crate) unsafe fn keep_maximized_clear_of_bar(w: HWND) {
         let rect = |r: RECT| [r.left, r.top, r.right, r.bottom];
         let screen = rect(mi.rcMonitor);
         let work = if screen == BAR_SCREEN.get() {
-            let (l, t, r, b) = BAR_WORK.get();
-            [l, t, r, b]
+            let w = main_work()?;
+            [w.left, w.top, w.right, w.bottom]
         } else {
             second::reserved_work_area(screen)?
         };

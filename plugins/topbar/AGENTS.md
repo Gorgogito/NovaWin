@@ -8,6 +8,7 @@ The taskbar replacement. `main.rs` declares modules, Win+X tables, and `main`, w
 | `alt_order.rs` | Alt+Tab order for the switcher |
 | `anim.rs` | easing, hover and press animation, the bar sliding in and out. |
 | `edge.rs` | the pointer at the screen's edge: when the hidden dock comes back or leaves. |
+| `appbars.rs` | The space other programs' docked bars (7 Sidebar) reserve with `SHAppBarMessage`: every work area we set goes through `leave()`. |
 | `app_icon.rs` | The app-icon size rule, kept free of Windows calls so it can be tested on any host. |
 | `appmenu/` | the right click menu of a button and moving the bar between monitors. |
 | `apps/` | programs, shortcuts, package ids and their icons. |

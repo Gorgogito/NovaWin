@@ -230,6 +230,10 @@ pub(super) unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, l
         WM_SETTINGCHANGE if wp == 0x14 && mac_dock() => {
             SetTimer(hwnd, 43, 700, None);
         }
+        appbars::APPBARS_CHANGED => {
+            reset_drift_gate();
+            fix_work_area_drift(hwnd);
+        }
         WM_SETTINGCHANGE if wp == SPI_SETWORKAREA as usize => {
             if work_area_drifted() && may_fix_drift() { fix_work_area_drift(hwnd); }
         }
@@ -242,8 +246,8 @@ pub(super) unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, l
             ab.cbSize = size_of::<APPBARDATA>() as u32;
             ab.hWnd = hwnd;
             SHAppBarMessage(ABM_REMOVE, &mut ab);
-            let [l, t, r, b] = barmon::rect();
-            set_work_area(RECT { left: l, top: t, right: r, bottom: b }); // ours: give the strip back
+            let m = barmon::rect();
+            set_work_area(second::rect(appbars::leave(m, m))); // ours: give the strip back
             second::release();
             release_host(hwnd);
             show_taskbar(OLD_STATE.get());

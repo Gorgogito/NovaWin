@@ -273,6 +273,7 @@ fn layout_grid(list: HWND, persist_new: bool) {
 
 // ---------- moving icons ----------
 
+pub mod sink;
 mod drag;
 mod place;
 mod wallpaper;

@@ -2,6 +2,7 @@
 
 use super::*;
 use super::wnd::proc;
+use crate::appbars::leave;
 
 /// The bar's rectangle on the monitor `m` in real pixels: the window is per-monitor aware.
 pub(super) unsafe fn real_bar(m: [i32; 4]) -> [i32; 4] {
@@ -98,14 +99,14 @@ pub(super) fn height() -> i32 {
 pub(crate) unsafe fn drifted(primary: Option<([i32; 4], [i32; 4])>) -> bool {
     let bar_list = if enabled() { with_bar() } else { Vec::new() };
     let barred: Vec<[i32; 4]> = bar_list.iter().map(|&(m, _)| m).collect();
-    let mut others: Vec<([i32; 4], [i32; 4], i32)> = bar_list
+    let mut others: Vec<([i32; 4], [i32; 4])> = bar_list
         .into_iter()
-        .map(|(m, w)| (m, w, strip(m, real_bar(m))))
+        .map(|(m, w)| (leave(m, work(m, strip(m, real_bar(m)), at_top())), w))
         .collect();
     for (m, w) in free_work_areas(&barred) {
-        others.push((m, w, 0)); // whole monitor: nothing reserves a strip there
+        others.push((leave(m, m), w)); // whole monitor: our bars reserve nothing there
     }
-    workarea::drifted(primary, &others, at_top())
+    workarea::drifted(primary, &others)
 }
 
 /// Repair lost strips without changing z-order or repainting bars on unaffected monitors.
@@ -118,11 +119,12 @@ pub(crate) unsafe fn repair_work_areas() {
     }
     for (m, current) in list {
         let b = real_bar(m);
-        let want = work(m, strip(m, b), at_top());
+        let want = leave(m, work(m, strip(m, b), at_top()));
         if current != want { set_work_area(rect(want)); }
     }
     for (m, current) in free_work_areas(&barred) {
-        if current != m { set_work_area(rect(m)); }
+        let want = leave(m, m);
+        if current != want { set_work_area(rect(want)); }
     }
 }
 
@@ -158,19 +160,24 @@ pub(crate) unsafe fn sync() {
         let ctx = SetThreadDpiAwarenessContext(PER_MONITOR_V2 as _);
         SetWindowPos(w, HWND_TOPMOST, b[0], b[1], b[2] - b[0], b[3] - b[1], SWP_NOACTIVATE);
         SetThreadDpiAwarenessContext(ctx);
-        set_work_area(rect(work(m, strip(m, b), at_top())));
+        set_work_area(rect(leave(m, work(m, strip(m, b), at_top()))));
         InvalidateRect(w, null(), 0);
     }
     // Monitors without a NovaWin bar and without a visible Explorer taskbar (the primary with the main bar on another
     // monitor and "A bar on every monitor" off, or a display set to have no taskbar): give them their whole area back.
     for (m, _) in free_work_areas(&want) {
-        set_work_area(rect(m));
+        set_work_area(rect(leave(m, m)));
     }
     update(BAR.load(Relaxed) as HWND);
 }
 
-/// The work area reserved by a secondary bar, if the monitor has one.
+/// The work area of a monitor with a secondary bar, less the other programs' docked bars.
 pub(crate) unsafe fn reserved_work_area(m: [i32; 4]) -> Option<[i32; 4]> {
+    own_work_area(m).map(|w| leave(m, w))
+}
+
+/// What a secondary bar leaves of its monitor, if the monitor has one.
+pub(crate) unsafe fn own_work_area(m: [i32; 4]) -> Option<[i32; 4]> {
     if i18n::style::autohide() || !bars().iter().any(|b| b.1 == m) {
         return None;
     }
@@ -239,7 +246,7 @@ pub(crate) unsafe fn release() {
 /// Also for `--restore`: a killed bar's strips are still reserved.
 pub(crate) unsafe fn restore_work_areas() {
     for m in others() {
-        set_work_area(rect(m));
+        set_work_area(rect(leave(m, m)));
     }
 }
 
