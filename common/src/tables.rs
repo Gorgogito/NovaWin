@@ -9,7 +9,7 @@ pub fn extra(en: &str, or: &'static str) -> &'static str {
 
 /// Localize a NovaWin Start menu shortcut without changing its path or pin identity.
 pub fn start_name(stem: &str) -> &str {
-    let ours = stem.starts_with("NovaWin ") || ["Photo viewer", "Task manager"].contains(&stem);
+    let ours = stem.starts_with("NovaWin ") || ["Photo viewer", "Task manager", "Rust Explorer"].contains(&stem);
     if ours && matches!(crate::lang!(), Lang::ZhTw | Lang::Es) {
         return text(crate::lang!(), stem).unwrap_or(stem);
     }
@@ -115,6 +115,7 @@ pub fn text(l: Lang, en: &str) -> Option<&'static str> {
             "NovaWin Disk" => "NovaWin Disco",
             "NovaWin Settings" => "NovaWin Configuración",
             "NovaWin Explorer" => "NovaWin Explorador",
+            "Rust Explorer" => "NovaWin Explorador de archivos",
             "NovaWin Shortcuts" => "NovaWin Atajos",
             "NovaWin Updater" => "NovaWin Actualizador",
             "Task manager" => "Administrador de tareas",
@@ -133,7 +134,7 @@ pub fn text(l: Lang, en: &str) -> Option<&'static str> {
             "Photo viewer" => "Visor de fotos",
             "Shortcuts" => "Atajos",
             "Shortcut settings for every installed NovaWin tool: global and in-window keys, with conflict checks." => "Configuración de atajos para cada herramienta NovaWin instalada: teclas globales y de ventana, con comprobación de conflictos.",
-            "Nothing in the system is changed: a file in Program Files and a 'NovaWin Shortcuts' Start menu shortcut." => "No se cambia nada del sistema: un archivo en Program Files y un acceso directo «NovaWin Shortcuts» en el menú Inicio.",
+            "Nothing in the system is changed: a file in Program Files and a 'NovaWin Shortcuts' Start menu shortcut." => "No se cambia nada del sistema: un archivo en Program Files y un acceso directo «NovaWin Atajos» en el menú Inicio.",
             "File manager" => "Administrador de archivos",
             "Notepad, Calculator & co." => "Bloc de notas, Calculadora y más",
             "Own Notepad, Calculator, Registry Editor, Event Viewer, Device Manager, Disk Management, media player and notifications: 'NovaWin ...' Start menu shortcuts." => "Bloc de notas, Calculadora, Editor del Registro, Visor de eventos, Administrador de dispositivos, Administración de discos, reproductor multimedia y notificaciones propios: accesos directos «NovaWin ...» en el menú Inicio.",
@@ -176,7 +177,7 @@ pub fn text(l: Lang, en: &str) -> Option<&'static str> {
             "Sleep" => "Suspender",
             "Smileys & emotion" => "Emoticonos y emociones",
             "Start" => "Inicio",
-            "Start menu shortcut 'Rust Explorer' was not created" => "no se creó el acceso directo «Rust Explorer» del menú Inicio",
+            "Start menu shortcut 'Rust Explorer' was not created" => "no se creó el acceso directo «NovaWin Explorador de archivos» del menú Inicio",
             "Symbols" => "Símbolos",
             "System" => "Sistema",
             "Terminal" => "Terminal",

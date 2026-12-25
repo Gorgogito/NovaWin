@@ -193,7 +193,7 @@ pub(crate) fn rx_install() -> Result<(), String> {
             remove_dword(RX_SETUP_PENDING)?;
         }
         // the bar's Start panel and the search list Start Menu shortcuts only: without one rust-explorer has no entry (and no icon) there
-        soft(t!("ярлык «Rust Explorer» в меню Пуск не создан", "Start menu shortcut 'Rust Explorer' was not created", ja: "スタート メニューのショートカット「Rust Explorer」を作成できませんでした", pt: "O atalho 'Rust Explorer' do menu Iniciar não foi criado", zh: "开始菜单快捷方式「Rust Explorer」未创建", es: "no se creó el acceso directo «Rust Explorer» del menú Inicio", de: "Die Startmenü-Verknüpfung „Rust Explorer“ wurde nicht erstellt", fr: "le raccourci « Rust Explorer » du menu Démarrer n’a pas été créé", tr: "Başlat menüsünde 'Rust Explorer' oluşturamadım", tw: "未建立「開始」功能表捷徑「Rust Explorer」", uk: "ярлик «Rust Explorer» у меню «Пуск» не створено"), shortcut(&start_lnk("Rust Explorer"), &fm, ""));
+        soft(t!("ярлык «Rust Explorer» в меню Пуск не создан", "Start menu shortcut 'Rust Explorer' was not created", ja: "スタート メニューのショートカット「Rust Explorer」を作成できませんでした", pt: "O atalho 'Rust Explorer' do menu Iniciar não foi criado", zh: "开始菜单快捷方式「Rust Explorer」未创建", es: "no se creó el acceso directo «NovaWin Explorador de archivos» del menú Inicio", de: "Die Startmenü-Verknüpfung „Rust Explorer“ wurde nicht erstellt", fr: "le raccourci « Rust Explorer » du menu Démarrer n’a pas été créé", tr: "Başlat menüsünde 'Rust Explorer' oluşturamadım", tw: "未建立「開始」功能表捷徑「Rust Explorer」", uk: "ярлик «Rust Explorer» у меню «Пуск» не створено"), start_link("Rust Explorer", &fm, ""));
         // Start it now, with the user's normal token. The logon task does exactly that (the user's limited token, --overlay);
         // `explorer.exe <shortcut>` is only the fallback: with Explorer not the shell it shows "File system error
         // (-2147219195)" instead of opening the shortcut.
@@ -277,7 +277,7 @@ pub(crate) fn rx_uninstall() -> Result<(), String> {
     let _ = fs::remove_file(rx_lnk());
     // Complete the shell hand-off even if a service failed to return to its saved state.
     service_restore?;
-    let _ = fs::remove_file(start_lnk("Rust Explorer"));
+    soft("Rust Explorer", start_unlink("Rust Explorer", &rx_dir().join("rust-explorer.exe"), ""));
     let remove_snapshot = run("reg", &["delete", RX_STATE, "/f"]);
     if has_snapshot || saved_sid.is_some() {
         remove_snapshot?;

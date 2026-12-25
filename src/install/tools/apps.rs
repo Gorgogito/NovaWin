@@ -57,7 +57,7 @@ pub(crate) fn files_install() -> Result<(), String> {
         i18n::proc::kill_exe(&dst);
         fs::create_dir_all(files_dir()).map_err(|e| e.to_string())?;
         put(&d.join("rust-explorer.exe"), &dst)?;
-        soft("NovaWin Explorer", shortcut(&start_lnk("NovaWin Explorer"), &dst, ""));
+        soft("NovaWin Explorer", start_link("NovaWin Explorer", &dst, ""));
         Ok(())
     })
 }

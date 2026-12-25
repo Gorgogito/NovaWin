@@ -67,7 +67,7 @@ pub(crate) fn updater_sync() {
     } else {
         let _ = crate::task::stop(TASK); // fails when the watcher is not running; what matters is that home() goes below
         let _ = crate::task::delete(TASK);
-        let _ = fs::remove_file(start_lnk(UPDATER_LNK));
+        unlink_updater();
         let _ = fs::remove_file(i18n::install::updater_exe());
         notify_ui::unregister_toast();
         let _ = run("reg", &["delete", ARP, "/f"]);
@@ -111,6 +111,13 @@ pub(crate) fn set_autoupdate(on: bool) -> Result<String, String> {
     }
 }
 
+/// The shortcut starts the updater or, without that file, the installer: either may be the one it was made for.
+fn unlink_updater() {
+    for exe in [i18n::install::updater_exe(), self_exe()] {
+        soft(UPDATER_LNK, start_unlink(UPDATER_LNK, &exe, "--updater"));
+    }
+}
+
 /// Keeps `NovaWin Updater.exe` and its Start Menu shortcut mutually exclusive with `rust-settings`:
 /// - When `rust-settings` IS installed: removes `NovaWin Updater.exe` (or moves it aside to `.old` if running)
 ///   and deletes the `NovaWin Updater` Start Menu shortcut so Settings handles all updates.
@@ -119,7 +126,7 @@ pub(crate) fn set_autoupdate(on: bool) -> Result<String, String> {
 pub(crate) fn sync_updater_presence(source_exe: &Path) {
     let upd_exe = i18n::install::updater_exe();
     if i18n::install::settings_installed() {
-        let _ = fs::remove_file(start_lnk(UPDATER_LNK));
+        unlink_updater();
         if upd_exe.is_file() && fs::remove_file(&upd_exe).is_err() {
             let old = PathBuf::from(format!("{}.old", upd_exe.display()));
             let _ = fs::remove_file(&old);
@@ -141,7 +148,7 @@ pub(crate) fn sync_updater_presence(source_exe: &Path) {
         soft("NovaWin Updater.exe", r);
     }
     let target = if upd_exe.is_file() { upd_exe } else { self_exe() };
-    soft(UPDATER_LNK, shortcut(&start_lnk(UPDATER_LNK), &target, "--updater"));
+    soft(UPDATER_LNK, start_link(UPDATER_LNK, &target, "--updater"));
     notify_ui::refresh_toast_if_registered();
 }
 

@@ -12,6 +12,10 @@ pub(crate) const WT_LINKS: [(&str, &str, &str); 8] = [
     ("Уведомления NovaWin", "NovaWin Notifications", "notify"),
 ];
 
+/// The shortcuts of the other programs (English names).
+#[cfg(test)]
+const APP_LINKS: [&str; 7] = ["NovaWin Disk", "NovaWin Settings", "NovaWin Explorer", "NovaWin Shortcuts", "NovaWin Updater", "Task manager", "Photo viewer"];
+
 pub(crate) fn names(ru: &'static str, en: &'static str) -> Vec<&'static str> {
     // A pin may use an earlier UI language. Keep the two original names and
     // follow the installer's language cycle, including future additions.
@@ -30,6 +34,17 @@ pub(crate) fn names(ru: &'static str, en: &'static str) -> Vec<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn every_program_has_its_own_spanish_name() {
+        let mut all: std::collections::HashSet<_> = WT_LINKS.iter().filter_map(|(_, en, _)| tables::text(Lang::Es, en)).collect();
+        for en in APP_LINKS.into_iter().chain(["Rust Explorer"]) {
+            let name = tables::text(Lang::Es, en).unwrap_or_else(|| panic!("{en}: no Spanish name"));
+            assert!(!name.contains(['/', '\\', ':', '*', '?', '"', '<', '>', '|']), "{name}");
+            assert!(all.insert(name), "duplicate shortcut: {name}");
+            assert!(names(en, en).contains(&name) && names(en, en).contains(&en));
+        }
+    }
 
     #[test]
     fn every_language_has_a_known_shortcut_for_each_tool() {

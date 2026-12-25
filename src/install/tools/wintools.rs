@@ -49,13 +49,8 @@ fn wt_restore() -> Result<(), String> {
 
 fn wt_links(remove: bool) {
     let exe = wt_dir().join("wintools.exe");
-    let quote = |p: &Path| format!("'{}'", p.display().to_string().replace('\'', "''"));
     for (i, (ru, en, tool)) in WT_LINKS.into_iter().enumerate() {
-        let preferred = start_lnk(i18n::tables::extra(en, t!(ru, en)));
-        let names = wintools_links::names(ru, en).into_iter().map(|n| quote(&start_lnk(n))).collect::<Vec<_>>().join(",");
-        let script = format!("& {{\n{}\n}} {} '{tool}' {i} {} @({names}) ${remove}",
-            include_str!("../wintools-link.ps1"), quote(&exe), quote(&preferred));
-        soft(en, run("powershell", &["-NoProfile", "-NonInteractive", "-Command", &script]));
+        soft(en, link_any(i18n::tables::extra(en, t!(ru, en)), &wintools_links::names(ru, en), &exe, tool, i, remove));
     }
 }
 

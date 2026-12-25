@@ -49,6 +49,13 @@ try {
     try { Set-TestLink $names[1] $false } catch { $conflict = $true }
     if (!$conflict) { throw 'Expected a name conflict' }
     if (((Get-FileHash -LiteralPath $names[0..1]).Hash -join ',') -ne $hashes) { throw 'Unrelated shortcut changed' }
+    # The other programs start without an argument. A shortcut made under the English name is kept, and removed by any name.
+    foreach ($path in $names[0..1]) { [IO.File]::Delete($path) }
+    & $script $exe '' 0 $names[0] $names $false
+    & $script $exe '' 0 $names[7] $names $false
+    if (@(Get-ChildItem -LiteralPath $dir -Force).Count -ne 1 -or !(Test-Path -LiteralPath $names[0])) { throw 'Second shortcut after a language switch' }
+    & $script $exe '' 0 $names[7] $names $true
+    if (@(Get-ChildItem -LiteralPath $dir -Force).Count) { throw 'Shortcut without an argument left behind' }
     "Shortcut checks passed ($($names.Count) languages)"
 } finally {
     foreach ($path in $names + @($stage)) { [IO.File]::Delete($path) }
