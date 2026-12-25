@@ -24,8 +24,7 @@
   <a href="#裝了些什麼">包含內容</a> ·
   <a href="#基準測試">基準測試</a> ·
   <a href="#社群">社群</a> ·
-  <a href="https://discord.gg/5H4r7kBsxP">Discord</a> ·
-  <a href="CODE_SIGNING.md">程式碼簽署政策</a>
+  <a href="https://discord.gg/5H4r7kBsxP">Discord</a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">簡體中文</a> · <b>繁體中文（台灣）</b> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.es.md">Español</a></p>
@@ -102,7 +101,7 @@ Windows 搜尋是可選項：在精簡過的 Windows 上（例如已移除 Windo
 
 如果 UAC 要求的是**另一個管理員**的密碼，那麼依使用者儲存的設定（啟動項、排程工作、PowerShell 設定檔、搜尋權限）仍然寫到目前登入的使用者名稱下，而不是你輸入密碼的管理員帳戶。安裝程式判斷不出目前使用者時，會在改動任何東西之前停下。
 
-**自動更新：** 首次安裝後，排程工作 `NovaWin-update`（以 SYSTEM 執行，不彈 UAC）會在開機時和每天一次檢查最新版本。它下載新的 `NovaWin.exe`（以及版本單獨附帶的程式），以專案金鑰簽署的清單逐一驗證檔案（遭竄改或未簽署的版本會被拒絕）；然後新的 `NovaWin.exe` 會替換與其內建版本不同的已安裝程式。只替換已經安裝過的檔案。正在執行的程式會在下次啟動（重新登入或重新開機）時更新至新版本。日誌：`%ProgramData%\plugin-launcher\install.log`（`autoupdate:` 開頭的行）。若要停用，請在「工作排程器」裡停用 `NovaWin-update` 任務；**全部移除**會刪除這個任務。
+**自動更新：** 首次安裝後，排程工作 `NovaWin-update`（以 SYSTEM 執行，不彈 UAC）會在開機時和每小時檢查最新版本。它下載新的 `NovaWin.exe`（以及版本單獨附帶的程式），以專案金鑰簽署的清單逐一驗證檔案（遭竄改或未簽署的版本會被拒絕）；然後新的 `NovaWin.exe` 會替換與其內建版本不同的已安裝程式。只替換已經安裝過的檔案。正在執行的程式會在下次啟動（重新登入或重新開機）時更新至新版本。日誌：`%ProgramData%\plugin-launcher\install.log`（`autoupdate:` 開頭的行）。若要停用，請在「工作排程器」裡停用 `NovaWin-update` 任務；**全部移除**會刪除這個任務。
 
 **手動更新：** 從 releases 頁面下載新的 `NovaWin.exe`，以系統管理員身分執行，選要更新或安裝的元件。更新時已安裝的 `rust-explorer` 預設保持勾選。你的設定和儲存下來的 Windows 原始設定值都會保留。
 

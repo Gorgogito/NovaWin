@@ -156,7 +156,7 @@ fn local_time(s: &str) -> String {
             return s.to_string();
         }
     }
-    format!("{}-{:02}-{:02} {:02}:{:02}:{:02}", l.wYear, l.wMonth, l.wDay, l.wHour, l.wMinute, l.wSecond)
+    novawin_common::dates::shown(novawin_common::lang!(), &format!("{}-{:02}-{:02} {:02}:{:02}:{:02}", l.wYear, l.wMonth, l.wDay, l.wHour, l.wMinute, l.wSecond))
 }
 
 fn level(n: &str) -> &'static str {

@@ -114,7 +114,7 @@ fn projects(recs: &HashMap<u32, Rec>, tot: &HashMap<u32, u64>, drive: char) -> V
 /// Old installers and archives lying in Downloads (top level only).
 fn old_downloads() -> Option<Item> {
     const EXT: [&str; 7] = ["exe", "msi", "msix", "iso", "zip", "rar", "7z"];
-    let dl = env::var_os("USERPROFILE").map(|h| PathBuf::from(h).join("Downloads"))?;
+    let dl = novawin_common::launch::user_folder(novawin_common::launch::UserFolder::Downloads);
     let paths: Vec<PathBuf> = fs::read_dir(&dl).ok()?.flatten().filter(|e| {
         let p = e.path();
         e.metadata().is_ok_and(|m| m.is_file() && quiet_for(&m, 90)) && p.extension().is_some_and(|x| EXT.contains(&x.to_string_lossy().to_lowercase().as_str()))

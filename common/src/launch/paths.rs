@@ -79,6 +79,30 @@ pub fn program_files_dir() -> String {
     s
 }
 
+/// A folder of the user that Windows or OneDrive can move away from the profile folder.
+#[derive(Clone, Copy)]
+pub enum UserFolder { Desktop, Downloads, Pictures, Videos }
+
+/// Where that folder really is; its usual place in the profile when Windows does not say.
+pub fn user_folder(which: UserFolder) -> std::path::PathBuf {
+    use windows_sys::Win32::{System::Com::CoTaskMemFree, UI::Shell::{FOLDERID_Desktop, FOLDERID_Downloads, FOLDERID_Pictures, FOLDERID_Videos, SHGetKnownFolderPath}};
+    use std::os::windows::ffi::OsStringExt;
+    let (id, name) = match which {
+        UserFolder::Desktop => (FOLDERID_Desktop, "Desktop"),
+        UserFolder::Downloads => (FOLDERID_Downloads, "Downloads"),
+        UserFolder::Pictures => (FOLDERID_Pictures, "Pictures"),
+        UserFolder::Videos => (FOLDERID_Videos, "Videos"),
+    };
+    let mut p: *mut u16 = std::ptr::null_mut();
+    let found = unsafe { SHGetKnownFolderPath(&id, 0, std::ptr::null_mut(), &mut p) } == 0 && !p.is_null();
+    let path = found.then(|| {
+        let n = unsafe { (0..).take_while(|&i| *p.add(i) != 0).count() };
+        std::ffi::OsString::from_wide(unsafe { std::slice::from_raw_parts(p, n) }).into()
+    });
+    unsafe { CoTaskMemFree(p as *mut _) }; // to be freed even after a failure; null is fine
+    path.unwrap_or_else(|| std::path::PathBuf::from(std::env::var_os("USERPROFILE").unwrap_or_default()).join(name))
+}
+
 /// `%ProgramData%` as Windows reports it, not as the launcher environment says.
 pub fn program_data_dir() -> String {
     use windows_sys::Win32::{System::Com::CoTaskMemFree, UI::Shell::{FOLDERID_ProgramData, SHGetKnownFolderPath}};

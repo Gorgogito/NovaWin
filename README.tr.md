@@ -24,8 +24,7 @@
   <a href="#hangi-bileşenler-kuruluyor">Bileşenler</a> ·
   <a href="#performans-ölçümleri">Performans ölçümleri</a> ·
   <a href="#topluluk">Topluluk</a> ·
-  <a href="https://discord.gg/5H4r7kBsxP">Discord</a> ·
-  <a href="CODE_SIGNING.md">Kod imzalama politikası</a>
+  <a href="https://discord.gg/5H4r7kBsxP">Discord</a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <b>Türkçe</b> · <a href="README.es.md">Español</a></p>
@@ -38,7 +37,7 @@
 > Yalnızca [GitHub sürümlerinden](https://github.com/Gorgogito/NovaWin/releases) indirin.
 
 > [!IMPORTANT]
-> **Yapay zekâ eğitimi hakkında.** Anthropic’in WinRust’ı veya ürettiğimiz herhangi bir içeriği model eğitiminde kullanmasına izin vermiyoruz. Bu kapsamda kod, belgeler, sorun kayıtları, çekme istekleri ve yorumlar da yer alır. [Açıklamanın tamamını okuyun](ANTHROPIC-AI-TRAINING-REFUSAL.md).
+> **Yapay zekâ eğitimi hakkında.** Anthropic’in WinRust’ı veya ürettiğimiz herhangi bir içeriği model eğitiminde kullanmasına izin vermiyoruz. Bu kapsamda kod, belgeler, sorun kayıtları, çekme istekleri ve yorumlar da yer alır. [Açıklamanın tamamını okuyun](https://github.com/HuhDept/WinRust/blob/main/ANTHROPIC-AI-TRAINING-REFUSAL.md).
 
 <details>
 <summary><b>İçindekiler</b></summary>
@@ -104,7 +103,7 @@ Windows Search isteğe bağlıdır. Bu hizmetin çıkarıldığı sadeleştirilm
 
 Kullanıcı Hesabı Denetimi (UAC) **başka bir yöneticinin** parolasını isterse kullanıcıya özel ayarlar yine oturum açmış kullanıcıya uygulanır. Bunlara başlangıç girdileri, zamanlanmış görevler, PowerShell profili ve arama izinleri dahildir. Kurulum programı oturum açan kullanıcıyı belirleyemezse hiçbir değişiklik yapmadan durur.
 
-**Otomatik güncellemeler.** İlk kurulumdan sonra `NovaWin-update` adlı zamanlanmış görev, SYSTEM hesabıyla UAC istemi göstermeden sistem açılışında ve günde bir kez son sürümü denetler. Yeni `NovaWin.exe` dosyasını ve sürümle ayrıca dağıtılan programları indirir. Her dosyayı proje anahtarıyla imzalanmış dosya listesine göre doğrular. Değiştirilmiş veya imzasız sürümleri reddeder. Yeni `NovaWin.exe` yalnızca önceden kurulmuş ve pakettekinden farklı olan dosyaları değiştirir. Açık programlar bir sonraki çalıştırmada, örneğin oturum açıldığında veya bilgisayar yeniden başlatıldığında yeni sürüme geçer. Günlük için `%ProgramData%\plugin-launcher\install.log` dosyasındaki `autoupdate:` satırlarına bakın. Otomatik güncellemeleri kapatmak için Görev Zamanlayıcı’da `NovaWin-update` görevini devre dışı bırakın. **NovaWin’ı kaldır** seçeneği bu görevi siler.
+**Otomatik güncellemeler.** İlk kurulumdan sonra `NovaWin-update` adlı zamanlanmış görev, SYSTEM hesabıyla UAC istemi göstermeden sistem açılışında ve saatte bir son sürümü denetler. Yeni `NovaWin.exe` dosyasını ve sürümle ayrıca dağıtılan programları indirir. Her dosyayı proje anahtarıyla imzalanmış dosya listesine göre doğrular. Değiştirilmiş veya imzasız sürümleri reddeder. Yeni `NovaWin.exe` yalnızca önceden kurulmuş ve pakettekinden farklı olan dosyaları değiştirir. Açık programlar bir sonraki çalıştırmada, örneğin oturum açıldığında veya bilgisayar yeniden başlatıldığında yeni sürüme geçer. Günlük için `%ProgramData%\plugin-launcher\install.log` dosyasındaki `autoupdate:` satırlarına bakın. Otomatik güncellemeleri kapatmak için Görev Zamanlayıcı’da `NovaWin-update` görevini devre dışı bırakın. **NovaWin’ı kaldır** seçeneği bu görevi siler.
 
 **Elle güncelleme.** Sürümler sayfasından yeni `NovaWin.exe` dosyasını indirin, yönetici olarak çalıştırın ve ilk sayfada **Güncelle… (Update…)** düğmesine basın. Düğme, kurulu bileşenlerden en az biri pakettekinden farklıysa görünür. Farklı bileşenler işaretlidir. Değişmesini istemediklerinizin işaretini kaldırıp **Güncelle** düğmesine basın. Ayarlarınız ve Windows’un kaydedilmiş ilk değerleri korunur.
 

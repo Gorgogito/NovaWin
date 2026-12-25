@@ -69,7 +69,7 @@ impl Snap {
                 let tools: Vec<_> = sc::TOOLS.into_iter().filter(|t| t.is_installed()).collect();
                 sc::ALL.iter().filter(|a| tools.contains(&a.tool()) && !sc::get(**a).is_none()).count()
             },
-            checked: wu::last_check(),
+            checked: wu::last_check().map(|day| novawin_common::dates::shown(lang!(), &day)),
         }
     }
 }

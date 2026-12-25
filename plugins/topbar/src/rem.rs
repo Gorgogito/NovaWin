@@ -187,7 +187,7 @@ fn is_due(at: When, n: When) -> bool {
 
 /// The missed ones nobody was told about: they fell due after `told`, the last look before `n`.
 fn missed_since(rows: &[Rem], told: When, n: When) -> Vec<String> {
-    rows.iter().filter(|r| r.at > told && missed(r.at, n)).map(|r| format!("{:04}-{:02}-{:02} {:02}:{:02}  {}", r.at.0, r.at.1, r.at.2, r.at.3, r.at.4, r.text)).collect()
+    rows.iter().filter(|r| r.at > told && missed(r.at, n)).map(|r| novawin_common::dates::shown(lang!(), &format!("{:04}-{:02}-{:02} {:02}:{:02}  {}", r.at.0, r.at.1, r.at.2, r.at.3, r.at.4, r.text))).collect()
 }
 
 /// Says by the clock, for a few seconds and without taking the keyboard, which reminders were missed: after the start of the

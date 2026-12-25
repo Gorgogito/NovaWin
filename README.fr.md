@@ -24,8 +24,7 @@
   <a href="#composants-installés">Composants</a> ·
   <a href="#banc-dessai">Banc d’essai</a> ·
   <a href="#communauté">Communauté</a> ·
-  <a href="https://discord.gg/5H4r7kBsxP">Discord</a> ·
-  <a href="CODE_SIGNING.md">Code signing policy</a>
+  <a href="https://discord.gg/5H4r7kBsxP">Discord</a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <a href="README.ko.md">한국어</a> · <b>Français</b> · <a href="README.tr.md">Türkçe</a> · <a href="README.es.md">Español</a></p>
@@ -102,7 +101,7 @@ Windows Search est facultatif : sur une version allégée de Windows (par exempl
 
 Si l’UAC demande le mot de passe **d’un autre administrateur**, les paramètres propres à l’utilisateur (éléments de démarrage, tâches planifiées, profil PowerShell, autorisations de recherche) restent associés à l’utilisateur connecté, et non à l’administrateur dont les identifiants sont saisis. Si l’installateur ne parvient pas à identifier cet utilisateur, il s’arrête avant toute modification.
 
-**Mises à jour automatiques :** après la première installation, une tâche planifiée `NovaWin-update` (exécutée en tant que SYSTEM, sans demande UAC) vérifie la dernière version au démarrage puis une fois par jour. Elle télécharge le nouveau `NovaWin.exe` (et tout programme publié séparément avec une version), puis vérifie chaque fichier à l’aide du manifeste signé avec la clé du projet ; une version altérée ou non signée est refusée. Le nouveau `NovaWin.exe` remplace ensuite les programmes installés qui diffèrent de ceux qu’il contient. Seuls les fichiers déjà installés sont remplacés. Un programme en cours d’exécution adopte la nouvelle version à son prochain démarrage (ouverture de session ou redémarrage). Journal : `%ProgramData%\plugin-launcher\install.log` (lignes `autoupdate:`). Pour désactiver cette fonction, désactivez la tâche `NovaWin-update` dans le Planificateur de tâches ; **Remove NovaWin** la supprime.
+**Mises à jour automatiques :** après la première installation, une tâche planifiée `NovaWin-update` (exécutée en tant que SYSTEM, sans demande UAC) vérifie la dernière version au démarrage puis toutes les heures. Elle télécharge le nouveau `NovaWin.exe` (et tout programme publié séparément avec une version), puis vérifie chaque fichier à l’aide du manifeste signé avec la clé du projet ; une version altérée ou non signée est refusée. Le nouveau `NovaWin.exe` remplace ensuite les programmes installés qui diffèrent de ceux qu’il contient. Seuls les fichiers déjà installés sont remplacés. Un programme en cours d’exécution adopte la nouvelle version à son prochain démarrage (ouverture de session ou redémarrage). Journal : `%ProgramData%\plugin-launcher\install.log` (lignes `autoupdate:`). Pour désactiver cette fonction, désactivez la tâche `NovaWin-update` dans le Planificateur de tâches ; **Remove NovaWin** la supprime.
 
 **Mise à jour manuelle :** téléchargez le nouveau `NovaWin.exe` depuis la page des versions, exécutez-le en tant qu’administrateur et cliquez sur **Update…** sur la première page : tous les composants installés sont cochés, décochez ceux qui doivent rester tels quels puis cliquez sur **Update**. Vos paramètres et les valeurs Windows d’origine sauvegardées sont conservés.
 

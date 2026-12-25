@@ -144,11 +144,17 @@ unsafe extern "system" fn style_child(h: HWND, _: LPARAM) -> i32 {
     unsafe { GetClassNameW(h, name.as_mut_ptr(), 64) };
     let class = from_w(&name).to_ascii_lowercase();
     let theme = match (class.as_str(), style::style().light()) {
+        // DarkMode_CFD has no dark scroll bar: an edit with one takes the theme of the lists
+        ("edit", false) if unsafe { GetWindowLongW(h, GWL_STYLE) } as u32 & WS_VSCROLL != 0 => "DarkMode_Explorer",
         ("edit" | "combobox", false) => "DarkMode_CFD",
         (_, false) => "DarkMode_Explorer",
         _ => "Explorer",
     };
     unsafe { SetWindowTheme(h, w(theme).as_ptr(), null()) };
+    if unsafe { GetWindowLongW(h, GWL_EXSTYLE) } as u32 & WS_EX_CLIENTEDGE != 0 {
+        unsafe { SetWindowSubclass(h, Some(edges::edge_proc), 3, 0) };
+        edges::refresh(h);
+    }
     match class.as_str() {
         "richedit50w" => colour(h),
         "syslistview32" => {
@@ -219,6 +225,7 @@ fn restyle(main: HWND) {
 }
 
 
+mod edges;
 mod paint;
 use paint::{draw_button, draw_menu, header_proc, measure_menu};
 
@@ -252,6 +259,11 @@ unsafe extern "system" fn window_proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM,
                 if let Some(r) = draw_button(&*(lp as *const NMCUSTOMDRAW)) {
                     return r;
                 }
+            }
+            WM_NCPAINT | WM_NCACTIVATE => {
+                let r = DefSubclassProc(h, msg, wp, lp);
+                edges::menu_line(h);
+                return r;
             }
             _ => {}
         }

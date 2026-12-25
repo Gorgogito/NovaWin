@@ -14,7 +14,7 @@
 
 mod paths;
 
-pub use paths::{file_command_lines, is_program, program_data_dir, program_files_dir, system_program};
+pub use paths::{file_command_lines, is_program, program_data_dir, program_files_dir, system_program, user_folder, UserFolder};
 
 use paths::{cpl_target, exe_target, ext_of, line_params, quoted_arg, script_line, shortcut_line};
 use std::{path::Path, process::Command};

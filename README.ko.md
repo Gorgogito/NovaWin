@@ -24,8 +24,7 @@
   <a href="#설치되는-구성-요소">설치되는 구성 요소</a> ·
   <a href="#벤치마크">벤치마크</a> ·
   <a href="#커뮤니티">커뮤니티</a> ·
-  <a href="https://discord.gg/5H4r7kBsxP">Discord</a> ·
-  <a href="CODE_SIGNING.md">Code signing policy</a>
+  <a href="https://discord.gg/5H4r7kBsxP">Discord</a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <b>한국어</b> · <a href="README.fr.md">Français</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.es.md">Español</a></p>
@@ -102,7 +101,7 @@ Windows Search는 선택 사항입니다. Windows Search 서비스가 없는 경
 
 UAC에서 **다른 관리자 계정**의 암호를 입력하더라도 시작 프로그램, 예약 작업, PowerShell 프로필, 검색 권한 등 사용자별 설정은 로그인한 사용자에게 적용됩니다. 설치 프로그램이 로그인 사용자를 확인하지 못하면 변경을 시작하기 전에 중단합니다.
 
-**자동 업데이트:** 최초 설치 후 `NovaWin-update` 예약 작업이 SYSTEM 권한으로 UAC 확인 없이 부팅 시와 하루 한 번 최신 릴리스를 확인합니다. 새 `NovaWin.exe`(릴리스에서 별도로 제공하는 프로그램이 있으면 해당 프로그램도)를 다운로드하고 프로젝트 키로 서명된 매니페스트와 대조합니다. 변조되었거나 서명되지 않은 릴리스는 거부됩니다. 새 `NovaWin.exe`는 내장된 버전과 다른 설치 프로그램만 교체합니다. 이미 설치된 파일만 교체하며, 실행 중인 프로그램은 다음 실행(로그인 또는 재부팅) 때 새 버전으로 전환됩니다. 로그: `%ProgramData%\plugin-launcher\install.log` (`autoupdate:`로 시작하는 줄). 자동 업데이트를 끄려면 작업 스케줄러에서 `NovaWin-update` 작업을 비활성화하세요. **Remove NovaWin**를 실행하면 이 작업도 삭제됩니다.
+**자동 업데이트:** 최초 설치 후 `NovaWin-update` 예약 작업이 SYSTEM 권한으로 UAC 확인 없이 부팅 시와 매시간 최신 릴리스를 확인합니다. 새 `NovaWin.exe`(릴리스에서 별도로 제공하는 프로그램이 있으면 해당 프로그램도)를 다운로드하고 프로젝트 키로 서명된 매니페스트와 대조합니다. 변조되었거나 서명되지 않은 릴리스는 거부됩니다. 새 `NovaWin.exe`는 내장된 버전과 다른 설치 프로그램만 교체합니다. 이미 설치된 파일만 교체하며, 실행 중인 프로그램은 다음 실행(로그인 또는 재부팅) 때 새 버전으로 전환됩니다. 로그: `%ProgramData%\plugin-launcher\install.log` (`autoupdate:`로 시작하는 줄). 자동 업데이트를 끄려면 작업 스케줄러에서 `NovaWin-update` 작업을 비활성화하세요. **Remove NovaWin**를 실행하면 이 작업도 삭제됩니다.
 
 **수동 업데이트:** 릴리스 페이지에서 새 `NovaWin.exe`를 다운로드해 관리자 권한으로 실행한 뒤 첫 화면에서 **Update…**를 누르세요. 설치된 구성 요소가 모두 체크되어 있으니 그대로 둘 항목만 체크를 해제하고 **Update**를 누르면 됩니다. 설정과 저장된 Windows 원래 값은 유지됩니다.
 

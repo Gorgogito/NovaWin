@@ -24,8 +24,7 @@
   <a href="#o-que-é-instalado">O que é instalado</a> ·
   <a href="#benchmark">Benchmark</a> ·
   <a href="#comunidade">Comunidade</a> ·
-  <a href="https://discord.gg/5H4r7kBsxP">Discord</a> ·
-  <a href="CODE_SIGNING.md">Code signing policy</a>
+  <a href="https://discord.gg/5H4r7kBsxP">Discord</a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <b>Português (Brasil)</b> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.es.md">Español</a></p>
@@ -102,7 +101,7 @@ A Pesquisa do Windows é opcional: em um Windows enxugado (por exemplo, uma imag
 
 Se o UAC pedir a senha de **outro administrador**, as configurações por usuário (itens de inicialização, tarefas agendadas, perfil do PowerShell, permissões de pesquisa) ainda vão para o usuário que está conectado, não para o administrador que você digitou. Se o instalador não conseguir identificar quem é, ele para antes de alterar qualquer coisa.
 
-**Atualizações automáticas:** após a primeira instalação, uma tarefa agendada `NovaWin-update` (executa como SYSTEM, sem pedido do UAC) verifica a última versão na inicialização e uma vez por dia. Ela baixa o novo `NovaWin.exe` (e qualquer programa que a versão traga separado) e confere cada arquivo com um manifesto assinado com a chave do projeto (uma versão adulterada ou sem assinatura é recusada); depois o novo `NovaWin.exe` substitui os programas instalados que diferem dos que ele traz embutidos. Só arquivos que já estão instalados são substituídos. Um programa em execução passa para a nova versão na próxima vez que iniciar (logon ou reinicialização). Log: `%ProgramData%\plugin-launcher\install.log` (linhas `autoupdate:`). Para desativar, desative a tarefa `NovaWin-update` no Agendador de Tarefas; **Remover tudo** a exclui.
+**Atualizações automáticas:** após a primeira instalação, uma tarefa agendada `NovaWin-update` (executa como SYSTEM, sem pedido do UAC) verifica a última versão na inicialização e a cada hora. Ela baixa o novo `NovaWin.exe` (e qualquer programa que a versão traga separado) e confere cada arquivo com um manifesto assinado com a chave do projeto (uma versão adulterada ou sem assinatura é recusada); depois o novo `NovaWin.exe` substitui os programas instalados que diferem dos que ele traz embutidos. Só arquivos que já estão instalados são substituídos. Um programa em execução passa para a nova versão na próxima vez que iniciar (logon ou reinicialização). Log: `%ProgramData%\plugin-launcher\install.log` (linhas `autoupdate:`). Para desativar, desative a tarefa `NovaWin-update` no Agendador de Tarefas; **Remover tudo** a exclui.
 
 **Atualização manual:** baixe o novo `NovaWin.exe` na página de versões, execute-o como administrador e selecione os componentes que quer atualizar ou instalar. Um `rust-explorer` existente continua selecionado por padrão nas atualizações. Suas configurações e os valores originais do Windows salvos permanecem.
 

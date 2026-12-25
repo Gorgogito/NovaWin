@@ -184,7 +184,7 @@ pub(super) fn current(h: HWND) -> Option<Volume> {
 unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
     match msg {
         WM_CREATE => {
-            LIST.set(list(h, 1, &[(t!("Диск / раздел", "Disk / partition", tw: "磁碟 / 磁碟分割", uk: "Диск / розділ", es: "Disco / partición"), 260), (t!("Буква", "Letter", tw: "代號", uk: "Літера", es: "Letra"), 60), (t!("Метка", "Label", tw: "標籤", uk: "Мітка", es: "Etiqueta"), 150), (t!("Файловая система", "File system", tw: "檔案系統", uk: "Файлова система", es: "Sistema de archivos"), 110), (t!("Размер", "Size", tw: "大小", uk: "Розмір", es: "Tamaño"), 90), (t!("Свободно", "Free", tw: "可用空間", uk: "Вільно", es: "Libre"), 90)]) as isize);
+            LIST.set(list(h, 1, &[(t!("Диск / раздел", "Disk / partition", tw: "磁碟 / 磁碟分割", uk: "Диск / розділ", es: "Disco / partición"), 260), (t!("Буква", "Letter", tw: "代號", uk: "Літера", es: "Letra"), 60), (t!("Метка", "Label", tw: "標籤", uk: "Мітка", es: "Etiqueta"), 150), (t!("Файловая система", "File system", tw: "檔案系統", uk: "Файлова система", es: "Sistema de archivos"), 130), (t!("Размер", "Size", tw: "大小", uk: "Розмір", es: "Tamaño"), 90), (t!("Свободно", "Free", tw: "可用空間", uk: "Вільно", es: "Libre"), 90)]) as isize);
             map::create(h);
             menu(h, &[(t!("Действие", "Action", tw: "動作", uk: "Дія", es: "Acción"), &[
                 (1, t!("Открыть", "Open", tw: "開啟", uk: "Відкрити", es: "Abrir")),

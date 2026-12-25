@@ -2,7 +2,7 @@
 //! Use it with `#[macro_use] extern crate novawin_common;` at the crate root.
 //!
 //! The language of %ProgramData%\NovaWin\lang.txt ("en", "ru", "ja", "pt", "zh", ..., "uk", written by the language list in the
-//! installer and in rust-settings); until one is picked, the Windows display language (English if untranslated).
+//! installer and in rust-settings); until one is picked, Spanish (Peru).
 //! Every program follows a switch live: the file is read again at most once a second, and the switch broadcasts the
 //! "style changed" message (`style::msg()`, which makes windows repaint and re-read it at once).
 use std::path::PathBuf;
@@ -16,6 +16,7 @@ pub mod backbuf;
 pub mod bar_displays;
 pub mod brightness;
 pub mod crash;
+pub mod dates;
 pub mod desktop;
 #[cfg(feature = "dwrite")]
 pub mod dwrite;

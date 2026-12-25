@@ -42,7 +42,7 @@ pub(crate) fn start(r: Rt, sound: bool) {
 
 /// Videos\Screen Recordings, where Windows' own recorder puts them.
 fn new_file() -> Result<PathBuf, String> {
-    let dir = PathBuf::from(std::env::var_os("USERPROFILE").unwrap_or_default()).join(r"Videos\Screen Recordings");
+    let dir = novawin_common::launch::user_folder(novawin_common::launch::UserFolder::Videos).join("Screen Recordings");
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let mut t: SYSTEMTIME = unsafe { zeroed() };
     unsafe { GetLocalTime(&mut t) };

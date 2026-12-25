@@ -79,7 +79,7 @@ impl Menu {
                         if items.is_empty() { menu::item_off(m, 0, "\u{E8B5}", title); continue; }
                         let sub = CreatePopupMenu();
                         for p in items {
-                            let label = format!("{}   ({})", p.date, p.count);
+                            let label = format!("{}   ({})", novawin_common::dates::shown(novawin_common::lang!(), &p.date), p.count);
                             menu::item(sub, FIRST as usize + self.choices.len(), "\u{E8B5}", &label, false);
                             self.choices.push(p);
                         }

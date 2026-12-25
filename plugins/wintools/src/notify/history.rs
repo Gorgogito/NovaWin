@@ -72,6 +72,9 @@ pub fn date_label(date: &str, today: &str, yesterday: &str) -> String {
     if date == yesterday {
         return t!("Вчера", "Yesterday", tw: "昨天", uk: "Учора", es: "Ayer").into();
     }
+    if novawin_common::lang!() == novawin_common::Lang::Es {
+        return novawin_common::dates::shown(novawin_common::Lang::Es, date);
+    }
     let mut f = date.split('-');
     match (f.next(), f.next(), f.next()) {
         (Some(y), Some(m), Some(d)) => format!("{d}.{m}.{y}"),

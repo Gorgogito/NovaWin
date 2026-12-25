@@ -83,7 +83,7 @@ One blocked pair per line: `commit sha256` or `commit | sha256`. `parse_deny_lis
 - Phases 0-3 (spec, manifest, index, submission helpers) are library work in `novawin-common`.
 - Phase 4 adds the issue tool; Phase 5 the store window for programs; Phase 6 themes and wallpapers; Phase 7 the review bot; Phase 8 polish.
 - UI must match NovaWin themes and styles: reuse the `store_win.rs` look (accent, borders, fonts, icon font, square/light settings, touch and wheel scroll).
-- Every user-visible text goes through `t!` / `tf!` with all 12 languages.
+- Every user-visible text goes through `t!` / `tf!` with all 13 languages.
 - Never install store apps as administrator.
 
 ## Task list

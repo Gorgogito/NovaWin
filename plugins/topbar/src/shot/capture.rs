@@ -79,7 +79,7 @@ pub(crate) fn cfg() -> shotcfg::Cfg {
 
 /// The folder screenshots go to.
 pub(crate) fn folder(c: &shotcfg::Cfg) -> PathBuf {
-    if c.folder.is_empty() { PathBuf::from(std::env::var_os("USERPROFILE").unwrap_or_default()).join(r"Pictures\Screenshots") } else { PathBuf::from(&c.folder) }
+    if c.folder.is_empty() { novawin_common::launch::user_folder(novawin_common::launch::UserFolder::Pictures).join("Screenshots") } else { PathBuf::from(&c.folder) }
 }
 
 /// Saves a screen bitmap to the folder, puts it on the clipboard (which then owns it) and uploads it, each as the

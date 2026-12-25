@@ -183,7 +183,7 @@ impl App {
             out += &r.cells.iter().map(|c| esc(c)).collect::<Vec<_>>().join(";");
         }
         let (y, mo, d, h, mi, s) = sys::local_time();
-        let dir = std::env::var_os("USERPROFILE").map(std::path::PathBuf::from).unwrap_or_default().join("Desktop");
+        let dir = novawin_common::launch::user_folder(novawin_common::launch::UserFolder::Desktop);
         let name = format!("rtaskmgr-{}-{y:04}{mo:02}{d:02}-{h:02}{mi:02}{s:02}.csv", page_title(ui.page));
         drop(ui); // the dialog pumps messages: nothing may stay borrowed
         let Some(path) = save_csv_as(self.win.handle.hwnd().unwrap_or(std::ptr::null_mut()) as _, &dir, &name) else { return };

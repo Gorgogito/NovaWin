@@ -22,7 +22,13 @@ try {
     if (-not $p.MainWindowHandle) { throw "$Name showed no window (already running, or it exited)" }
     Start-Sleep -Milliseconds 800 # first paint and the data behind it
     $r = New-Object Shot+RECT
-    [void][Shot]::GetWindowRect($p.MainWindowHandle, [ref]$r)
+    # a slow window (devices) can replace the one seen first, or not have its size yet
+    for ($i = 0; $i -lt 50; $i++) {
+        $p.Refresh()
+        [void][Shot]::GetWindowRect($p.MainWindowHandle, [ref]$r)
+        if ($r.R -gt $r.L -and $r.B -gt $r.T) { break }
+        Start-Sleep -Milliseconds 100
+    }
     $bmp = New-Object System.Drawing.Bitmap ($r.R - $r.L), ($r.B - $r.T)
     $g = [System.Drawing.Graphics]::FromImage($bmp)
     $dc = $g.GetHdc()
